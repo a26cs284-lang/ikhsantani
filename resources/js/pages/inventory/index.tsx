@@ -342,14 +342,14 @@ export default function InventoryIndex({
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Cari nama, SKU, bahan aktif (Mankozeb, Fipronil), atau sasaran hama..."
-                                className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
+                                className={`${luxuryStyles.input} min-h-[42px] py-2 pr-10 pl-10 text-base sm:min-h-[40px] sm:text-sm`}
                             />
                             {searchQuery && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
                                     aria-label="Hapus pencarian"
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                    className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                                 >
                                     <X className="h-3.5 w-3.5" />
                                 </button>
@@ -362,7 +362,7 @@ export default function InventoryIndex({
                                 onClick={() =>
                                     setShowLowStockOnly(!showLowStockOnly)
                                 }
-                                className={`flex min-h-[40px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-none ${
+                                className={`flex min-h-[42px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:min-h-[40px] sm:flex-none ${
                                     showLowStockOnly
                                         ? 'border-amber-500/40 bg-amber-500/15 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/20 dark:text-amber-200'
                                         : 'border-[#DFD8CA] bg-white/90 text-[#4E5752] hover:border-[#C8A96A]/60 hover:text-[#111815] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
@@ -416,7 +416,7 @@ export default function InventoryIndex({
                                 key={cat}
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
-                                className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
+                                className={`min-h-[38px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all sm:min-h-[34px] ${
                                     selectedCategory === cat
                                         ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                         : 'border border-transparent bg-[#F5F1E8] text-[#4E5752] hover:border-[#C8A96A]/40 hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
@@ -431,11 +431,9 @@ export default function InventoryIndex({
                 {/* Mobile & Card View */}
                 <div
                     className={
-                        displayMode === 'table'
-                            ? 'hidden'
-                            : displayMode === 'cards'
-                              ? 'block'
-                              : 'block md:hidden'
+                        displayMode === 'cards'
+                            ? 'block'
+                            : 'block md:hidden'
                     }
                 >
                     <div
@@ -474,7 +472,7 @@ export default function InventoryIndex({
                                     >
                                         <div className="flex items-start justify-between gap-2">
                                             <div className="min-w-0">
-                                                <h3 className="truncate text-sm leading-snug font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                <h3 className="line-clamp-2 text-sm leading-snug font-bold text-[#111815] dark:text-[#FAF7F0]">
                                                     {product.name}
                                                 </h3>
                                                 <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#626A65] dark:text-[#9BA9A2]">
@@ -531,7 +529,8 @@ export default function InventoryIndex({
                                                                 },
                                                             )
                                                         }
-                                                        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-rose-300 hover:text-rose-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC]"
+                                                        aria-label={`Kurangi stok ${product.name}`}
+                                                        className="flex h-10 w-10 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-rose-300 hover:text-rose-600 sm:h-8 sm:w-8 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC]"
                                                     >
                                                         <MinusCircle className="h-4 w-4" />
                                                     </button>
@@ -557,7 +556,8 @@ export default function InventoryIndex({
                                                                 },
                                                             )
                                                         }
-                                                        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-emerald-400 hover:text-emerald-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC] dark:hover:text-emerald-300"
+                                                        aria-label={`Tambah stok ${product.name}`}
+                                                        className="flex h-10 w-10 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-emerald-400 hover:text-emerald-700 sm:h-8 sm:w-8 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC] dark:hover:text-emerald-300"
                                                     >
                                                         <PlusCircle className="h-4 w-4" />
                                                     </button>
@@ -596,7 +596,7 @@ export default function InventoryIndex({
                                                     onClick={() =>
                                                         openEditModal(product)
                                                     }
-                                                    className={`${luxuryStyles.secondaryBtn} px-2.5 py-1.5 text-xs`}
+                                                    className={`${luxuryStyles.secondaryBtn} min-h-[38px] touch-manipulation px-3 py-1.5 text-xs sm:min-h-0 sm:px-2.5`}
                                                 >
                                                     <Edit3 className="h-3.5 w-3.5 text-[#7A6234] dark:text-[#E5C98E]" />
                                                     <span>Edit</span>
@@ -608,7 +608,8 @@ export default function InventoryIndex({
                                                             product,
                                                         )
                                                     }
-                                                    className="rounded-lg p-1.5 text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400"
+                                                    aria-label={`Hapus ${product.name}`}
+                                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg text-rose-600 transition-colors hover:bg-rose-500/10 sm:h-8 sm:w-8 dark:text-rose-400"
                                                 >
                                                     <Trash2 className="h-4 w-4" />
                                                 </button>
@@ -912,12 +913,12 @@ export default function InventoryIndex({
             {isAddModalOpen && (
                 <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                     <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[92vh] w-full max-w-xl animate-in flex-col duration-150 zoom-in-95 fade-in`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[92dvh] w-full max-w-xl animate-in flex-col duration-150 zoom-in-95 fade-in`}
                     >
                         <GoldHairline />
 
-                        <div className="flex shrink-0 items-center justify-between border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
-                            <div>
+                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
+                            <div className="min-w-0">
                                 <h3 className="text-base font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     {editingProduct
                                         ? 'Ubah Data Obat / Pupuk'
@@ -931,7 +932,8 @@ export default function InventoryIndex({
                             <button
                                 type="button"
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                aria-label="Tutup modal produk"
+                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-5 w-5" />
                             </button>
@@ -953,7 +955,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('sku', e.target.value)
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -977,13 +979,34 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <datalist id="product-category-presets">
                                         {categories.map((cat) => (
                                             <option key={cat} value={cat} />
                                         ))}
                                     </datalist>
+                                    <div className="no-scrollbar mt-1.5 flex items-center gap-1 overflow-x-auto pb-0.5 sm:hidden">
+                                        {categories.map((cat) => (
+                                            <button
+                                                key={cat}
+                                                type="button"
+                                                onClick={() =>
+                                                    form.setData(
+                                                        'category',
+                                                        cat,
+                                                    )
+                                                }
+                                                className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                                                    form.data.category === cat
+                                                        ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
+                                                        : 'bg-[#F5F1E8] text-[#4E5752] dark:bg-white/[0.06] dark:text-[#9BA9A2]'
+                                                }`}
+                                            >
+                                                {cat}
+                                            </button>
+                                        ))}
+                                    </div>
                                     <InputError
                                         className="mt-1"
                                         message={form.errors.category}
@@ -1002,7 +1025,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('name', e.target.value)
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 text-sm font-semibold`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base font-semibold sm:min-h-[38px] sm:text-sm`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1024,7 +1047,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1044,7 +1067,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('unit', e.target.value)
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1058,6 +1081,7 @@ export default function InventoryIndex({
                                     </label>
                                     <input
                                         type="number"
+                                        inputMode="numeric"
                                         min="0"
                                         placeholder="Kosongkan jika belum ada"
                                         value={form.data.cost_price ?? ''}
@@ -1069,7 +1093,7 @@ export default function InventoryIndex({
                                                     : Number(e.target.value),
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1083,6 +1107,7 @@ export default function InventoryIndex({
                                     </label>
                                     <input
                                         type="number"
+                                        inputMode="numeric"
                                         min="0"
                                         required
                                         value={form.data.selling_price}
@@ -1092,7 +1117,7 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono font-bold text-[#0F3327] dark:text-[#E5C98E]`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold text-[#0F3327] sm:min-h-[38px] sm:text-xs dark:text-[#E5C98E]`}
                                     />
                                     {form.data.cost_price !== null &&
                                         form.data.selling_price <
@@ -1114,6 +1139,7 @@ export default function InventoryIndex({
                                     </label>
                                     <input
                                         type="number"
+                                        inputMode="numeric"
                                         min="0"
                                         required
                                         value={form.data.stock}
@@ -1123,7 +1149,7 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1137,6 +1163,7 @@ export default function InventoryIndex({
                                     </label>
                                     <input
                                         type="number"
+                                        inputMode="numeric"
                                         min="0"
                                         required
                                         value={form.data.min_stock}
@@ -1146,7 +1173,7 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1168,7 +1195,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1190,7 +1217,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1201,9 +1228,9 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div
-                                    className={`${luxuryStyles.subCard} flex flex-wrap gap-4 p-3 sm:col-span-2`}
+                                    className={`${luxuryStyles.subCard} flex flex-wrap gap-4 px-3 py-2 sm:col-span-2`}
                                 >
-                                    <label className="flex cursor-pointer items-center gap-2 text-[#2A322E] dark:text-[#DFDBD0]">
+                                    <label className="flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 text-[#2A322E] dark:text-[#DFDBD0]">
                                         <input
                                             type="checkbox"
                                             checked={
@@ -1216,7 +1243,7 @@ export default function InventoryIndex({
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="rounded border-[#C7BFB0] text-[#0F3327]"
+                                            className="h-5 w-5 rounded border-[#C7BFB0] text-[#0F3327]"
                                         />
                                         <span>Harga modal masih estimasi</span>
                                     </label>
@@ -1227,14 +1254,14 @@ export default function InventoryIndex({
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-4 py-2`}
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[42px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={form.processing}
-                                    className={`${luxuryStyles.primaryBtn} min-h-[38px] px-5 py-2`}
+                                    className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 px-5 py-2 sm:min-h-[38px] sm:flex-none`}
                                 >
                                     {form.processing
                                         ? 'Menyimpan...'
@@ -1252,7 +1279,7 @@ export default function InventoryIndex({
             {adjustingProduct && (
                 <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                     <div
-                        className={`${luxuryStyles.modalCard} w-full max-w-sm space-y-4 p-5 text-xs`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-5 text-xs`}
                     >
                         <GoldHairline />
 
@@ -1288,14 +1315,14 @@ export default function InventoryIndex({
                             <button
                                 type="button"
                                 onClick={() => setAdjustingProduct(null)}
-                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
+                                className={`${luxuryStyles.secondaryBtn} min-h-[40px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
                             >
                                 Batal
                             </button>
                             <button
                                 type="button"
                                 onClick={handleConfirmStockAdjustment}
-                                className={`${luxuryStyles.primaryBtn} min-h-[38px] px-4 py-2`}
+                                className={`${luxuryStyles.primaryBtn} min-h-[40px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
                             >
                                 Simpan Penyesuaian
                             </button>
@@ -1308,7 +1335,7 @@ export default function InventoryIndex({
             {deletingProduct && (
                 <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                     <div
-                        className={`${luxuryStyles.modalCard} w-full max-w-sm space-y-4 p-5 text-xs`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-5 text-xs`}
                     >
                         <GoldHairline />
 
@@ -1330,14 +1357,14 @@ export default function InventoryIndex({
                             <button
                                 type="button"
                                 onClick={() => setDeletingProduct(null)}
-                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
+                                className={`${luxuryStyles.secondaryBtn} min-h-[40px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
                             >
                                 Batal
                             </button>
                             <button
                                 type="button"
                                 onClick={handleConfirmDelete}
-                                className="min-h-[38px] rounded-xl bg-rose-600 px-4 py-2 font-semibold text-white shadow-xs transition-colors hover:bg-rose-700"
+                                className="min-h-[40px] flex-1 rounded-xl bg-rose-600 px-4 py-2 font-semibold text-white shadow-xs transition-colors hover:bg-rose-700 sm:min-h-[38px] sm:flex-none"
                             >
                                 Hapus Produk
                             </button>
@@ -1351,9 +1378,9 @@ export default function InventoryIndex({
                 <div
                     className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}
                 >
-                    <div className="print-modal-card relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/30 bg-white text-slate-900 shadow-2xl">
-                        <div className="no-print flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-5 py-3.5 text-[#FAF7F0]">
-                            <div>
+                    <div className="print-modal-card relative my-auto flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/30 bg-white text-slate-900 shadow-2xl">
+                        <div className="no-print flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3.5 text-[#FAF7F0] sm:px-5">
+                            <div className="min-w-0 flex-1">
                                 <h3 className="text-sm font-bold sm:text-base">
                                     Daftar Harga Resmi {store.name}
                                 </h3>
@@ -1362,7 +1389,7 @@ export default function InventoryIndex({
                                     Cikajang Garut
                                 </p>
                             </div>
-                            <div className="flex items-center gap-2">
+                            <div className="flex shrink-0 items-center gap-2">
                                 <button
                                     type="button"
                                     onClick={() => window.print()}
@@ -1376,7 +1403,8 @@ export default function InventoryIndex({
                                     onClick={() =>
                                         setIsPrintPriceListOpen(false)
                                     }
-                                    className="rounded-lg p-1.5 text-[#B6C2BC] hover:bg-white/10 hover:text-white"
+                                    aria-label="Tutup daftar harga"
+                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg text-[#B6C2BC] hover:bg-white/10 hover:text-white"
                                 >
                                     <X className="h-5 w-5" />
                                 </button>

@@ -186,7 +186,7 @@ export function IkhsanTaniNavbar() {
                                         ? 'Ganti ke mode terang'
                                         : 'Ganti ke mode gelap'
                                 }
-                                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2.5 text-xs font-medium text-[#3F4743] shadow-2xs transition-all hover:border-[#C8A96A]/60 hover:text-[#111815] focus-visible:ring-2 focus-visible:ring-[#0F3327]/20 focus-visible:outline-none dark:border-white/12 dark:bg-white/[0.05] dark:text-[#CFCAC0] dark:hover:border-[#D4B26E]/45 dark:hover:text-[#FAF7F0]"
+                                className="inline-flex h-10 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2.5 text-xs font-medium text-[#3F4743] shadow-2xs transition-all hover:border-[#C8A96A]/60 hover:text-[#111815] focus-visible:ring-2 focus-visible:ring-[#0F3327]/20 focus-visible:outline-none sm:h-9 dark:border-white/12 dark:bg-white/[0.05] dark:text-[#CFCAC0] dark:hover:border-[#D4B26E]/45 dark:hover:text-[#FAF7F0]"
                             >
                                 {isDark ? (
                                     <>
@@ -218,7 +218,7 @@ export function IkhsanTaniNavbar() {
                                     <DropdownMenuTrigger asChild>
                                         <button
                                             type="button"
-                                            className="flex h-9 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2 py-1 text-xs font-medium text-[#2A322E] shadow-2xs transition-colors hover:border-[#C8A96A]/55 hover:bg-white dark:border-white/12 dark:bg-white/[0.05] dark:text-[#F4F1EA] dark:hover:bg-white/[0.08]"
+                                            className="flex h-10 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2 py-1 text-xs font-medium text-[#2A322E] shadow-2xs transition-colors hover:border-[#C8A96A]/55 hover:bg-white sm:h-9 dark:border-white/12 dark:bg-white/[0.05] dark:text-[#F4F1EA] dark:hover:bg-white/[0.08]"
                                             title={auth.user.name}
                                         >
                                             <Avatar className="h-6 w-6 rounded-full">
@@ -284,7 +284,7 @@ export function IkhsanTaniNavbar() {
                                 <Link
                                     key={item.label}
                                     href={item.href}
-                                    className={`flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
+                                    className={`flex min-h-[46px] touch-manipulation flex-col items-center justify-center rounded-lg py-1.5 transition-colors ${
                                         item.active
                                             ? 'font-bold text-[#0F3327] dark:text-[#E5C98E]'
                                             : 'text-[#4E5752] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -304,27 +304,29 @@ export function IkhsanTaniNavbar() {
                             <Link
                                 key={item.label}
                                 href={item.href}
-                                className={`relative flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
+                                className={`flex min-h-[46px] touch-manipulation flex-col items-center justify-center rounded-lg py-1.5 transition-colors ${
                                     item.active
                                         ? 'font-bold text-[#0F3327] dark:text-[#E5C98E]'
                                         : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
                                 }`}
                             >
-                                <Icon className="h-5 w-5" />
+                                <span className="relative inline-flex items-center justify-center">
+                                    <Icon className="h-5 w-5" />
+                                    {item.badge > 0 && (
+                                        <span
+                                            className={`absolute -top-1.5 -right-2.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] leading-none font-bold text-white shadow-xs ${
+                                                item.badgeTone === 'rose'
+                                                    ? 'bg-rose-500'
+                                                    : 'bg-amber-500'
+                                            }`}
+                                        >
+                                            {item.badge}
+                                        </span>
+                                    )}
+                                </span>
                                 <span className="mt-0.5 text-[10px] leading-tight">
                                     {item.mobileLabel}
                                 </span>
-                                {item.badge > 0 && (
-                                    <span
-                                        className={`absolute top-0.5 right-3 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold text-white ${
-                                            item.badgeTone === 'rose'
-                                                ? 'bg-rose-500'
-                                                : 'bg-amber-500'
-                                        }`}
-                                    >
-                                        {item.badge}
-                                    </span>
-                                )}
                             </Link>
                         );
                     })}

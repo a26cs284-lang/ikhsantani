@@ -1,9 +1,11 @@
-import { useFlashToast } from '@/hooks/use-flash-toast';
 import { useAppearance } from '@/hooks/use-appearance';
+import { useFlashToast } from '@/hooks/use-flash-toast';
+import { useIsMobile } from '@/hooks/use-mobile';
 import { Toaster as Sonner, type ToasterProps } from 'sonner';
 
 function Toaster({ ...props }: ToasterProps) {
     const { appearance } = useAppearance();
+    const isMobile = useIsMobile();
 
     useFlashToast();
 
@@ -11,7 +13,9 @@ function Toaster({ ...props }: ToasterProps) {
         <Sonner
             theme={appearance}
             className="toaster group"
-            position="bottom-right"
+            position={isMobile ? 'top-center' : 'bottom-right'}
+            offset={isMobile ? { top: 72 } : undefined}
+            mobileOffset={isMobile ? { top: 72 } : undefined}
             style={
                 {
                     '--normal-bg': 'var(--popover)',

@@ -104,14 +104,14 @@ export default function AdvisoriesIndex({
                             value={searchProblem}
                             onChange={(e) => setSearchProblem(e.target.value)}
                             placeholder="Cari keluhan: daun gosong, ulat grayak, patek, kutu kebul..."
-                            className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
+                            className={`${luxuryStyles.input} min-h-[42px] py-2 pr-10 pl-10 text-base sm:min-h-[40px] sm:text-sm`}
                         />
                         {searchProblem && (
                             <button
                                 type="button"
                                 onClick={() => setSearchProblem('')}
                                 aria-label="Hapus pencarian"
-                                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-3.5 w-3.5" />
                             </button>
@@ -124,7 +124,7 @@ export default function AdvisoriesIndex({
                                 key={crop}
                                 type="button"
                                 onClick={() => setSelectedCrop(crop)}
-                                className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
+                                className={`min-h-[38px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all sm:min-h-[34px] ${
                                     selectedCrop === crop
                                         ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                         : 'bg-[#F5F1E8] text-[#4E5752] hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
@@ -246,7 +246,7 @@ export default function AdvisoriesIndex({
                                                     >
                                                         <div>
                                                             <div className="mb-1 flex items-start justify-between gap-2">
-                                                                <span className="line-clamp-1 text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                                <span className="line-clamp-2 text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
                                                                     {
                                                                         product.name
                                                                     }
@@ -286,7 +286,7 @@ export default function AdvisoriesIndex({
                                                                             },
                                                                         },
                                                                     )}
-                                                                    className={`${luxuryStyles.primaryBtn} px-2.5 py-1.5 text-[11px]`}
+                                                                    className={`${luxuryStyles.primaryBtn} min-h-[36px] touch-manipulation px-3 py-1.5 text-xs sm:min-h-0 sm:px-2.5 sm:text-[11px]`}
                                                                 >
                                                                     <ShoppingCart className="h-3 w-3" />
                                                                     <span>

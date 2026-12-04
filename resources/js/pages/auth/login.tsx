@@ -98,7 +98,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     {canResetPassword && (
                                         <TextLink
                                             href={request()}
-                                            className="text-xs font-medium text-[#6C562C] no-underline transition-colors hover:text-[#0F3327] hover:underline dark:text-[#D4B26E] dark:hover:text-[#E8CE96]"
+                                            className="inline-flex min-h-[36px] items-center text-xs font-medium text-[#6C562C] no-underline transition-colors hover:text-[#0F3327] hover:underline sm:min-h-0 dark:text-[#D4B26E] dark:hover:text-[#E8CE96]"
                                             tabIndex={5}
                                         >
                                             Forgot password?

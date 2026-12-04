@@ -7,9 +7,9 @@ export const luxuryStyles = {
     card: 'relative overflow-hidden rounded-2xl border border-[#E5DFD2] bg-white/95 shadow-[0_18px_45px_-18px_rgba(15,23,20,0.08)] backdrop-blur-xl transition-all duration-200 dark:border-white/10 dark:bg-[#111715]/92 dark:shadow-[0_20px_50px_-15px_rgba(0,0,0,0.6)]',
     subCard:
         'rounded-xl border border-[#EDE7DA] bg-[#FCFBF8]/80 transition-all dark:border-white/[0.08] dark:bg-white/[0.025]',
-    input: 'w-full rounded-xl border border-[#DDD6C8] bg-[#FCFBF8] text-[#141A17] shadow-2xs transition-all duration-200 placeholder:text-[#969D98] focus:border-[#0F3327] focus:bg-white focus:ring-[3px] focus:ring-[#0F3327]/12 focus:outline-none dark:border-white/12 dark:bg-white/[0.04] dark:text-[#F5F2EB] dark:placeholder:text-[#6D7670] dark:focus:border-[#D4B26E] dark:focus:bg-white/[0.06] dark:focus:ring-[#D4B26E]/18',
+    input: 'w-full rounded-xl border border-[#DDD6C8] bg-[#FCFBF8] text-base text-[#141A17] shadow-2xs transition-all duration-200 placeholder:text-[#969D98] focus:border-[#0F3327] focus:bg-white focus:ring-[3px] focus:ring-[#0F3327]/12 focus:outline-none sm:text-sm dark:border-white/12 dark:bg-white/[0.04] dark:text-[#F5F2EB] dark:placeholder:text-[#6D7670] dark:focus:border-[#D4B26E] dark:focus:bg-white/[0.06] dark:focus:ring-[#D4B26E]/18',
     authInput:
-        'h-10 rounded-xl border-[#DDD6C8] bg-[#FCFBF8] text-sm text-[#141A17] shadow-xs transition-all duration-200 placeholder:text-[#969D98] focus-visible:border-[#0F3327] focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-[#0F3327]/12 aria-invalid:border-red-500/80 aria-invalid:ring-red-500/15 dark:border-white/12 dark:bg-white/[0.035] dark:text-[#F5F2EB] dark:placeholder:text-[#6D7670] dark:focus-visible:border-[#D4B26E] dark:focus-visible:bg-white/[0.06] dark:focus-visible:ring-[#D4B26E]/18',
+        'h-10 rounded-xl border-[#DDD6C8] bg-[#FCFBF8] text-base text-[#141A17] shadow-xs transition-all duration-200 placeholder:text-[#969D98] focus-visible:border-[#0F3327] focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-[#0F3327]/12 aria-invalid:border-red-500/80 aria-invalid:ring-red-500/15 sm:text-sm dark:border-white/12 dark:bg-white/[0.035] dark:text-[#F5F2EB] dark:placeholder:text-[#6D7670] dark:focus-visible:border-[#D4B26E] dark:focus-visible:bg-white/[0.06] dark:focus-visible:ring-[#D4B26E]/18',
     primaryBtn:
         'inline-flex items-center justify-center gap-1.5 rounded-xl border border-[#0F3327]/15 bg-gradient-to-b from-[#164234] to-[#0C281F] font-semibold text-[#FAF7F0] shadow-[0_8px_20px_-8px_rgba(12,40,31,0.55)] transition-all hover:from-[#1B4E3E] hover:to-[#0F3327] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-55 dark:border-[#DFC180]/30 dark:from-[#E1C382] dark:to-[#C49F57] dark:text-[#0C1410] dark:hover:from-[#E9CE93] dark:hover:to-[#CEAA63]',
     goldBtn:
@@ -19,9 +19,9 @@ export const luxuryStyles = {
     heroGhostBtn:
         'inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] font-medium text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#C8A96A]/45 hover:bg-white/[0.1]',
     modalBackdrop:
-        'fixed inset-0 z-50 flex items-center justify-center bg-[#060E0B]/70 p-3 backdrop-blur-sm sm:p-4',
+        'fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#060E0B]/70 p-3 backdrop-blur-sm sm:p-4',
     modalCard:
-        'relative overflow-hidden rounded-2xl border border-[#C8A96A]/25 bg-white/98 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/12 dark:bg-[#111715]/96 dark:text-[#F4F1EA]',
+        'relative my-auto overflow-hidden rounded-2xl border border-[#C8A96A]/25 bg-white/98 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/12 dark:bg-[#111715]/96 dark:text-[#F4F1EA]',
     tableHeaderRow:
         'border-b border-[#E5DFD2] bg-[#F7F4EE]/90 text-[11px] font-semibold tracking-[0.08em] text-[#626A65] uppercase dark:border-white/10 dark:bg-white/[0.04] dark:text-[#9BA9A2]',
     pillGroup:

@@ -237,14 +237,14 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder="Cari nama petani, dusun (Cihideung, Simpang), komoditas, atau no. nota..."
-                            className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
+                            className={`${luxuryStyles.input} min-h-[42px] py-2 pr-10 pl-10 text-base sm:min-h-[40px] sm:text-sm`}
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => setSearchQuery('')}
                                 aria-label="Hapus pencarian"
-                                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-3.5 w-3.5" />
                             </button>
@@ -280,7 +280,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                 key={tab.id}
                                 type="button"
                                 onClick={() => setStatusFilter(tab.id)}
-                                className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
+                                className={`min-h-[38px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all sm:min-h-[34px] ${
                                     statusFilter === tab.id
                                         ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                         : 'bg-[#F5F1E8] text-[#4E5752] hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
@@ -324,7 +324,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             >
                                 <div className="flex items-start justify-between gap-2">
                                     <div className="min-w-0">
-                                        <h3 className="truncate text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                        <h3 className="text-sm font-bold break-words text-[#111815] dark:text-[#FAF7F0]">
                                             {debt.customerName}
                                         </h3>
                                         <div className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
@@ -343,6 +343,22 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                     </span>
                                                 </>
                                             )}
+                                        </div>
+                                        <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-[11px] text-[#737B75] dark:text-[#9BA9A2]">
+                                            <span>{debt.invoiceNumber}</span>
+                                            <span aria-hidden="true">·</span>
+                                            <span>{debt.date}</span>
+                                            {debt.customerPhone &&
+                                                debt.customerPhone !== '-' && (
+                                                    <>
+                                                        <span aria-hidden="true">
+                                                            ·
+                                                        </span>
+                                                        <span>
+                                                            {debt.customerPhone}
+                                                        </span>
+                                                    </>
+                                                )}
                                         </div>
                                     </div>
 
@@ -363,12 +379,18 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     </span>
                                 </div>
 
+                                {debt.notes && (
+                                    <p className="rounded-xl border border-[#E5DFD2]/80 bg-[#FAF7F1] px-3 py-1.5 text-[11px] text-[#4E5752] italic dark:border-white/10 dark:bg-white/[0.03] dark:text-[#B6C2BC]">
+                                        &quot;{debt.notes}&quot;
+                                    </p>
+                                )}
+
                                 <div className="space-y-1.5">
-                                    <div className="flex justify-between text-[11px]">
+                                    <div className="flex justify-between gap-2 text-[11px]">
                                         <span className="text-[#626A65] dark:text-[#9BA9A2]">
                                             Sisa Utang:
                                         </span>
-                                        <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-300">
+                                        <span className="font-mono text-xs font-bold text-rose-700 tabular-nums dark:text-rose-300">
                                             {formatRupiah(debt.remainingAmount)}
                                         </span>
                                     </div>
@@ -378,7 +400,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                             style={{ width: `${pctPaid}%` }}
                                         />
                                     </div>
-                                    <div className="flex justify-between font-mono text-[10px] text-[#737B75] dark:text-[#9BA9A2]">
+                                    <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 font-mono text-[10px] text-[#737B75] dark:text-[#9BA9A2]">
                                         <span>
                                             Terbayar:{' '}
                                             {formatRupiah(debt.paidAmount)} (
@@ -391,9 +413,9 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
+                                <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
                                     <div className="flex items-center gap-1 text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                        <Calendar className="h-3 w-3 text-[#7A6234] dark:text-[#E5C98E]" />
+                                        <Calendar className="h-3 w-3 shrink-0 text-[#7A6234] dark:text-[#E5C98E]" />
                                         <span>
                                             Tempo:{' '}
                                             <strong className="text-[#111815] dark:text-[#FAF7F0]">
@@ -409,7 +431,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                 onClick={() =>
                                                     openPaymentModal(debt)
                                                 }
-                                                className={`${luxuryStyles.primaryBtn} min-h-[34px] px-3 py-1.5 text-xs`}
+                                                className={`${luxuryStyles.primaryBtn} min-h-[38px] touch-manipulation px-3.5 py-1.5 text-xs`}
                                             >
                                                 Catat Bayar
                                             </button>
@@ -418,8 +440,9 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                         <button
                                             type="button"
                                             onClick={() => setHistoryDebt(debt)}
-                                            className={`${luxuryStyles.secondaryBtn} min-h-[34px] min-w-[34px] p-1.5`}
+                                            className={`${luxuryStyles.secondaryBtn} flex h-9 w-9 touch-manipulation items-center justify-center p-1.5`}
                                             title="Riwayat"
+                                            aria-label={`Riwayat cicilan ${debt.customerName}`}
                                         >
                                             <History className="h-4 w-4" />
                                         </button>
@@ -434,8 +457,9 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                             debt,
                                                         )
                                                     }
-                                                    className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border border-emerald-700/20 bg-emerald-500/12 p-1.5 text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:text-emerald-300"
+                                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-xl border border-emerald-700/20 bg-emerald-500/12 p-1.5 text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:text-emerald-300"
                                                     title="Kirim WhatsApp"
+                                                    aria-label={`Kirim pengingat WhatsApp ke ${debt.customerName}`}
                                                 >
                                                     <MessageCircle className="h-4 w-4" />
                                                 </button>
@@ -655,16 +679,16 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
             {activePaymentDebt && (
                 <div className={luxuryStyles.modalBackdrop}>
                     <div
-                        className={`${luxuryStyles.modalCard} w-full max-w-md animate-in space-y-4 p-5 text-xs duration-150 zoom-in-95 fade-in`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in`}
                     >
                         <GoldHairline />
 
-                        <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3 dark:border-white/10">
-                            <div>
+                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
+                            <div className="min-w-0">
                                 <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Catat Pembayaran Bon Petani
                                 </h3>
-                                <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                <p className="truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                     {activePaymentDebt.customerName} (
                                     {activePaymentDebt.invoiceNumber})
                                 </p>
@@ -672,174 +696,185 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             <button
                                 type="button"
                                 onClick={() => setActivePaymentDebt(null)}
-                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                aria-label="Tutup modal pembayaran"
+                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-4 w-4" />
                             </button>
                         </div>
 
-                        <div
-                            className={`${luxuryStyles.subCard} space-y-1.5 p-3.5 font-mono`}
-                        >
-                            <div className="flex justify-between text-[#626A65] dark:text-[#9BA9A2]">
-                                <span>Total Bon Awal:</span>
-                                <span>
-                                    {formatRupiah(
-                                        activePaymentDebt.totalAmount,
-                                    )}
-                                </span>
-                            </div>
-                            <div className="flex justify-between text-[#626A65] dark:text-[#9BA9A2]">
-                                <span>Sudah Dibayar:</span>
-                                <span className="text-emerald-700 dark:text-emerald-300">
-                                    {formatRupiah(activePaymentDebt.paidAmount)}
-                                </span>
-                            </div>
-                            <div className="flex justify-between border-t border-[#E5DFD2] pt-1.5 text-sm font-bold text-rose-700 dark:border-white/10 dark:text-rose-300">
-                                <span>Sisa Piutang Saat Ini:</span>
-                                <span>
-                                    {formatRupiah(
-                                        activePaymentDebt.remainingAmount,
-                                    )}
-                                </span>
-                            </div>
-                        </div>
-
-                        <form
-                            onSubmit={handleRecordPayment}
-                            className="space-y-3"
-                        >
-                            <div>
-                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                    Nominal Pembayaran Diterima (Rp) *
-                                </label>
-                                <input
-                                    type="number"
-                                    required
-                                    min="1"
-                                    max={activePaymentDebt.remainingAmount}
-                                    value={paymentForm.data.amount}
-                                    onChange={(e) =>
-                                        paymentForm.setData(
-                                            'amount',
-                                            Number(e.target.value),
-                                        )
-                                    }
-                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono text-sm font-bold`}
-                                />
-                                <InputError
-                                    className="mt-1"
-                                    message={paymentForm.errors.amount}
-                                />
-
-                                <div className="mt-2 flex flex-wrap items-center gap-2">
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            paymentForm.setData(
-                                                'amount',
-                                                activePaymentDebt.remainingAmount,
-                                            )
-                                        }
-                                        className="rounded-lg border border-emerald-700/20 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:text-emerald-300"
-                                    >
-                                        Lunasi Seluruh Sisa (
+                        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+                            <div
+                                className={`${luxuryStyles.subCard} space-y-1.5 p-3.5 font-mono`}
+                            >
+                                <div className="flex justify-between gap-2 text-[#626A65] dark:text-[#9BA9A2]">
+                                    <span>Total Bon Awal:</span>
+                                    <span>
+                                        {formatRupiah(
+                                            activePaymentDebt.totalAmount,
+                                        )}
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-2 text-[#626A65] dark:text-[#9BA9A2]">
+                                    <span>Sudah Dibayar:</span>
+                                    <span className="text-emerald-700 dark:text-emerald-300">
+                                        {formatRupiah(
+                                            activePaymentDebt.paidAmount,
+                                        )}
+                                    </span>
+                                </div>
+                                <div className="flex justify-between gap-2 border-t border-[#E5DFD2] pt-1.5 text-sm font-bold text-rose-700 dark:border-white/10 dark:text-rose-300">
+                                    <span>Sisa Piutang Saat Ini:</span>
+                                    <span>
                                         {formatRupiah(
                                             activePaymentDebt.remainingAmount,
                                         )}
-                                        )
-                                    </button>
-                                    {activePaymentDebt.remainingAmount >
-                                        100000 && (
+                                    </span>
+                                </div>
+                            </div>
+
+                            <form
+                                onSubmit={handleRecordPayment}
+                                className="space-y-3"
+                            >
+                                <div>
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                        Nominal Pembayaran Diterima (Rp) *
+                                    </label>
+                                    <input
+                                        type="number"
+                                        inputMode="numeric"
+                                        required
+                                        min="1"
+                                        max={activePaymentDebt.remainingAmount}
+                                        value={paymentForm.data.amount}
+                                        onChange={(e) =>
+                                            paymentForm.setData(
+                                                'amount',
+                                                Number(e.target.value),
+                                            )
+                                        }
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold sm:min-h-[38px] sm:text-sm`}
+                                    />
+                                    <InputError
+                                        className="mt-1"
+                                        message={paymentForm.errors.amount}
+                                    />
+
+                                    <div className="mt-2 flex flex-wrap items-center gap-2">
                                         <button
                                             type="button"
                                             onClick={() =>
                                                 paymentForm.setData(
                                                     'amount',
-                                                    Math.round(
-                                                        activePaymentDebt.remainingAmount /
-                                                            2,
-                                                    ),
+                                                    activePaymentDebt.remainingAmount,
                                                 )
                                             }
-                                            className={`${luxuryStyles.secondaryBtn} px-2.5 py-1 text-[11px]`}
+                                            className="min-h-[36px] touch-manipulation rounded-lg border border-emerald-700/20 bg-emerald-500/12 px-3 py-1.5 text-[11px] font-semibold text-[#0F3327] transition-colors hover:bg-emerald-500/20 sm:min-h-0 sm:px-2.5 sm:py-1 dark:border-emerald-400/25 dark:text-emerald-300"
                                         >
-                                            Bayar 50%
+                                            Lunasi Seluruh Sisa (
+                                            {formatRupiah(
+                                                activePaymentDebt.remainingAmount,
+                                            )}
+                                            )
                                         </button>
-                                    )}
+                                        {activePaymentDebt.remainingAmount >
+                                            100000 && (
+                                            <button
+                                                type="button"
+                                                onClick={() =>
+                                                    paymentForm.setData(
+                                                        'amount',
+                                                        Math.round(
+                                                            activePaymentDebt.remainingAmount /
+                                                                2,
+                                                        ),
+                                                    )
+                                                }
+                                                className={`${luxuryStyles.secondaryBtn} min-h-[36px] touch-manipulation px-3 py-1.5 text-[11px] sm:min-h-0 sm:px-2.5 sm:py-1`}
+                                            >
+                                                Bayar 50%
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
-                            </div>
 
-                            <div>
-                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                    Metode Pembayaran
-                                </label>
-                                <select
-                                    value={paymentForm.data.payment_method}
-                                    onChange={(e) =>
-                                        paymentForm.setData(
-                                            'payment_method',
-                                            e.target.value as DebtPaymentMethod,
-                                        )
-                                    }
-                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
-                                >
-                                    <option
-                                        value="cash"
-                                        className="dark:bg-[#111715]"
+                                <div>
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                        Metode Pembayaran
+                                    </label>
+                                    <select
+                                        value={paymentForm.data.payment_method}
+                                        onChange={(e) =>
+                                            paymentForm.setData(
+                                                'payment_method',
+                                                e.target
+                                                    .value as DebtPaymentMethod,
+                                            )
+                                        }
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     >
-                                        Tunai di Toko
-                                    </option>
-                                    <option
-                                        value="transfer"
-                                        className="dark:bg-[#111715]"
+                                        <option
+                                            value="cash"
+                                            className="dark:bg-[#111715]"
+                                        >
+                                            Tunai di Toko
+                                        </option>
+                                        <option
+                                            value="transfer"
+                                            className="dark:bg-[#111715]"
+                                        >
+                                            Transfer Bank / QRIS
+                                        </option>
+                                    </select>
+                                    <InputError
+                                        className="mt-1"
+                                        message={
+                                            paymentForm.errors.payment_method
+                                        }
+                                    />
+                                </div>
+
+                                <div>
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                        Catatan Pembayaran
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={paymentForm.data.note}
+                                        onChange={(e) =>
+                                            paymentForm.setData(
+                                                'note',
+                                                e.target.value,
+                                            )
+                                        }
+                                        placeholder="Misal: Pelunasan setelah timbang panen kentang"
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
+                                    />
+                                </div>
+
+                                <div className="flex items-center justify-end gap-2 pt-2">
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setActivePaymentDebt(null)
+                                        }
+                                        className={`${luxuryStyles.secondaryBtn} min-h-[42px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
                                     >
-                                        Transfer Bank / QRIS
-                                    </option>
-                                </select>
-                                <InputError
-                                    className="mt-1"
-                                    message={paymentForm.errors.payment_method}
-                                />
-                            </div>
-
-                            <div>
-                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                    Catatan Pembayaran
-                                </label>
-                                <input
-                                    type="text"
-                                    value={paymentForm.data.note}
-                                    onChange={(e) =>
-                                        paymentForm.setData(
-                                            'note',
-                                            e.target.value,
-                                        )
-                                    }
-                                    placeholder="Misal: Pelunasan setelah timbang panen kentang"
-                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
-                                />
-                            </div>
-
-                            <div className="flex items-center justify-end gap-2 pt-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setActivePaymentDebt(null)}
-                                    className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
-                                >
-                                    Batal
-                                </button>
-                                <button
-                                    type="submit"
-                                    disabled={paymentForm.processing}
-                                    className={`${luxuryStyles.primaryBtn} min-h-[38px] px-4 py-2`}
-                                >
-                                    {paymentForm.processing
-                                        ? 'Menyimpan...'
-                                        : 'Konfirmasi Pembayaran'}
-                                </button>
-                            </div>
-                        </form>
+                                        Batal
+                                    </button>
+                                    <button
+                                        type="submit"
+                                        disabled={paymentForm.processing}
+                                        className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
+                                    >
+                                        {paymentForm.processing
+                                            ? 'Menyimpan...'
+                                            : 'Konfirmasi Pembayaran'}
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
             )}
@@ -848,16 +883,16 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
             {historyDebt && (
                 <div className={luxuryStyles.modalBackdrop}>
                     <div
-                        className={`${luxuryStyles.modalCard} w-full max-w-md animate-in space-y-4 p-5 text-xs duration-150 zoom-in-95 fade-in`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in`}
                     >
                         <GoldHairline />
 
-                        <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3 dark:border-white/10">
-                            <div>
-                                <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
+                            <div className="min-w-0">
+                                <h3 className="truncate text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Riwayat Cicilan: {historyDebt.customerName}
                                 </h3>
-                                <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                <p className="truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                     No. Nota: {historyDebt.invoiceNumber}
                                     {historyDebt.cropType
                                         ? ` · ${historyDebt.cropType}`
@@ -867,13 +902,14 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             <button
                                 type="button"
                                 onClick={() => setHistoryDebt(null)}
-                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                aria-label="Tutup riwayat cicilan"
+                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-4 w-4" />
                             </button>
                         </div>
 
-                        <div className="max-h-[300px] space-y-2 overflow-y-auto">
+                        <div className="flex-1 space-y-2 overflow-y-auto p-5">
                             {historyDebt.payments.length === 0 ? (
                                 <p className="py-6 text-center text-[#626A65] italic dark:text-[#9BA9A2]">
                                     Belum ada pembayaran yang dicatat untuk bon
@@ -883,7 +919,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                 historyDebt.payments.map((payment) => (
                                     <div
                                         key={payment.id}
-                                        className={`${luxuryStyles.subCard} flex items-center justify-between p-3`}
+                                        className={`${luxuryStyles.subCard} flex items-center justify-between gap-2 p-3`}
                                     >
                                         <div>
                                             <div className="font-mono font-bold text-[#111815] dark:text-[#FAF7F0]">
@@ -908,11 +944,11 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             )}
                         </div>
 
-                        <div className="flex justify-end pt-1">
+                        <div className="flex shrink-0 justify-end border-t border-[#EFEAE0] px-5 py-3.5 dark:border-white/10">
                             <button
                                 type="button"
                                 onClick={() => setHistoryDebt(null)}
-                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-4 py-2`}
+                                className={`${luxuryStyles.secondaryBtn} min-h-[40px] w-full px-4 py-2 sm:min-h-[38px] sm:w-auto`}
                             >
                                 Tutup
                             </button>

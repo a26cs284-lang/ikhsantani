@@ -53,7 +53,7 @@ export default function AuthLuxuryLayout({
     const isDark = resolvedAppearance === 'dark';
 
     return (
-        <div className="relative h-dvh w-full overflow-hidden bg-[#0B1B15] text-[#141A17] antialiased transition-colors duration-300 lg:bg-[#F7F4EE] dark:text-[#F4F1EA] lg:dark:bg-[#090D0B]">
+        <div className="relative min-h-dvh w-full overflow-x-clip bg-[#0B1B15] text-[#141A17] antialiased transition-colors duration-300 lg:h-dvh lg:overflow-hidden lg:bg-[#F7F4EE] dark:text-[#F4F1EA] lg:dark:bg-[#090D0B]">
             {/* Ambient background glow for desktop form canvas */}
             <div
                 aria-hidden="true"
@@ -63,7 +63,7 @@ export default function AuthLuxuryLayout({
                 <div className="absolute -bottom-32 left-[20%] h-[380px] w-[380px] rounded-full bg-[#164A39]/10 blur-[120px] dark:bg-[#164A39]/20" />
             </div>
 
-            <div className="relative mx-auto grid h-full w-full lg:grid-cols-12">
+            <div className="relative mx-auto grid min-h-dvh w-full lg:h-full lg:grid-cols-12">
                 {/* Left Editorial Showcase Panel (Desktop) */}
                 <aside className="relative hidden h-full flex-col justify-between overflow-hidden border-r border-[#C8A96A]/15 bg-[#0B1B15] p-8 text-[#F6F3EC] lg:col-span-5 lg:flex xl:col-span-6 xl:p-11">
                     <EditorialBackdrop />
@@ -149,7 +149,7 @@ export default function AuthLuxuryLayout({
                 </aside>
 
                 {/* Right Authentication Form Canvas */}
-                <main className="relative flex h-full flex-col justify-between overflow-y-auto px-4 py-4 sm:px-8 sm:py-5 lg:col-span-7 lg:overflow-hidden lg:px-10 xl:col-span-6">
+                <main className="relative flex min-h-dvh flex-col justify-between px-4 py-4 sm:px-8 sm:py-5 lg:col-span-7 lg:h-full lg:min-h-0 lg:overflow-y-auto lg:px-10 xl:col-span-6">
                     <EditorialBackdrop className="lg:hidden" />
 
                     {/* Top Utility Header */}
@@ -181,7 +181,7 @@ export default function AuthLuxuryLayout({
                                     ? 'Switch to light mode'
                                     : 'Switch to dark mode'
                             }
-                            className="inline-flex h-8 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-[#F5F2EB] shadow-xs backdrop-blur-md transition-all hover:border-[#D4B26E]/50 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#D4B26E]/25 focus-visible:outline-none lg:border-[#DFD8CA] lg:bg-white/85 lg:text-[#3F4743] lg:hover:border-[#C8A96A]/60 lg:hover:text-[#111815] lg:focus-visible:ring-[#0F3327]/15 lg:dark:border-white/10 lg:dark:bg-white/[0.05] lg:dark:text-[#CFCAC0] lg:dark:hover:border-[#D4B26E]/40 lg:dark:hover:text-[#F6F3EC] lg:dark:focus-visible:ring-[#D4B26E]/20"
+                            className="inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-[#F5F2EB] shadow-xs backdrop-blur-md transition-all hover:border-[#D4B26E]/50 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#D4B26E]/25 focus-visible:outline-none lg:h-8 lg:border-[#DFD8CA] lg:bg-white/85 lg:text-[#3F4743] lg:hover:border-[#C8A96A]/60 lg:hover:text-[#111815] lg:focus-visible:ring-[#0F3327]/15 lg:dark:border-white/10 lg:dark:bg-white/[0.05] lg:dark:text-[#CFCAC0] lg:dark:hover:border-[#D4B26E]/40 lg:dark:hover:text-[#F6F3EC] lg:dark:focus-visible:ring-[#D4B26E]/20"
                         >
                             {isDark ? (
                                 <>

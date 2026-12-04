@@ -48,7 +48,7 @@ export function OfficialReceiptModal({
 
     return (
         <div className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}>
-            <div className="print-modal-card relative flex max-h-[92vh] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-white text-slate-900 shadow-2xl duration-150 zoom-in-95 fade-in">
+            <div className="print-modal-card relative my-auto flex max-h-[92dvh] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-white text-slate-900 shadow-2xl duration-150 zoom-in-95 fade-in">
                 <div className="no-print relative flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-5 py-3.5 text-[#FAF7F0]">
                     <GoldHairline />
                     <span className="text-xs font-semibold tracking-[0.14em] text-[#E8D2A0] uppercase">
@@ -57,7 +57,8 @@ export function OfficialReceiptModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded-lg p-1 text-[#B6C2BC] hover:bg-white/10 hover:text-white"
+                        aria-label="Tutup nota"
+                        className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg text-[#B6C2BC] hover:bg-white/10 hover:text-white"
                     >
                         <X className="h-5 w-5" />
                     </button>
@@ -76,27 +77,31 @@ export function OfficialReceiptModal({
                         </p>
                     </div>
 
-                    <div className="space-y-0.5 border-b border-dashed border-slate-300 pb-2 text-[11px]">
-                        <div className="flex justify-between">
-                            <span>No. Nota:</span>
-                            <span className="font-bold">
+                    <div className="space-y-1 border-b border-dashed border-slate-300 pb-2 text-[11px]">
+                        <div className="flex justify-between gap-3">
+                            <span className="shrink-0">No. Nota:</span>
+                            <span className="text-right font-bold break-all">
                                 {transaction.invoiceNumber}
                             </span>
                         </div>
-                        <div className="flex justify-between">
-                            <span>Tanggal:</span>
-                            <span>{transaction.date}</span>
+                        <div className="flex justify-between gap-3">
+                            <span className="shrink-0">Tanggal:</span>
+                            <span className="text-right">
+                                {transaction.date}
+                            </span>
                         </div>
-                        <div className="flex justify-between">
-                            <span>Pelanggan:</span>
-                            <span className="font-bold">
+                        <div className="flex justify-between gap-3">
+                            <span className="shrink-0">Pelanggan:</span>
+                            <span className="text-right font-bold break-words">
                                 {transaction.customerName} (
                                 {transaction.customerVillage ?? 'Cikajang'})
                             </span>
                         </div>
-                        <div className="flex justify-between">
-                            <span>Kasir:</span>
-                            <span>{transaction.cashierName}</span>
+                        <div className="flex justify-between gap-3">
+                            <span className="shrink-0">Kasir:</span>
+                            <span className="text-right break-words">
+                                {transaction.cashierName}
+                            </span>
                         </div>
                     </div>
 

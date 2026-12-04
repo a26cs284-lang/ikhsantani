@@ -245,10 +245,10 @@ export default function Dashboard({
                     </div>
 
                     {/* Primary Luxury Action Group */}
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
                         <Link
                             href={pos.index()}
-                            className="group flex min-h-[42px] flex-1 touch-manipulation items-center justify-center gap-2 rounded-xl border border-[#DFC180]/35 bg-gradient-to-b from-[#E1C382] to-[#C49F57] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[#0C1410] shadow-[0_10px_26px_-8px_rgba(212,178,110,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:from-[#E9CE93] hover:to-[#CEAA63] active:scale-[0.99] sm:flex-none"
+                            className="group col-span-2 flex min-h-[44px] touch-manipulation items-center justify-center gap-2 rounded-xl border border-[#DFC180]/35 bg-gradient-to-b from-[#E1C382] to-[#C49F57] px-4 py-2.5 text-xs font-semibold whitespace-nowrap text-[#0C1410] shadow-[0_10px_26px_-8px_rgba(212,178,110,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] transition-all hover:from-[#E9CE93] hover:to-[#CEAA63] active:scale-[0.99] sm:col-span-1 sm:min-h-[42px]"
                         >
                             <ShoppingCart className="h-4 w-4" />
                             <span>Buka Kasir Penjualan</span>
@@ -256,7 +256,7 @@ export default function Dashboard({
 
                         <Link
                             href={inventory.index()}
-                            className="flex min-h-[42px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-4 py-2.5 text-xs font-medium whitespace-nowrap text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#C8A96A]/40 hover:bg-white/[0.1] sm:flex-none"
+                            className="flex min-h-[42px] touch-manipulation items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3.5 py-2.5 text-xs font-medium whitespace-nowrap text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#C8A96A]/40 hover:bg-white/[0.1]"
                         >
                             <Plus className="h-3.5 w-3.5 text-[#E5C98E]" />
                             <span>Kelola Stok</span>
@@ -326,11 +326,11 @@ export default function Dashboard({
                         <span className="text-xs font-semibold text-[#626A65] dark:text-[#9BA9A2]">
                             Nilai Aset Stok
                         </span>
-                        <div className="inline-flex rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] p-0.5 text-[10px] font-semibold dark:border-white/10 dark:bg-white/[0.04]">
+                        <div className="inline-flex rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] p-0.5 text-[11px] font-semibold dark:border-white/10 dark:bg-white/[0.04]">
                             <button
                                 type="button"
                                 onClick={() => setStockValueView('cost')}
-                                className={`rounded-md px-2 py-0.5 transition-colors ${
+                                className={`min-h-[30px] touch-manipulation rounded-md px-2.5 py-1 transition-colors sm:min-h-0 sm:py-0.5 ${
                                     stockValueView === 'cost'
                                         ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
                                         : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -341,7 +341,7 @@ export default function Dashboard({
                             <button
                                 type="button"
                                 onClick={() => setStockValueView('selling')}
-                                className={`rounded-md px-2 py-0.5 transition-colors ${
+                                className={`min-h-[30px] touch-manipulation rounded-md px-2.5 py-1 transition-colors sm:min-h-0 sm:py-0.5 ${
                                     stockValueView === 'selling'
                                         ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
                                         : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -549,13 +549,13 @@ export default function Dashboard({
 
                             <div className="flex flex-wrap items-center gap-2">
                                 {lowStockProducts.length > 0 && (
-                                    <div className="inline-flex rounded-xl border border-[#E5DFD2] bg-[#F7F4EE] p-0.5 text-[11px] font-medium dark:border-white/10 dark:bg-white/[0.04]">
+                                    <div className="no-scrollbar inline-flex max-w-full overflow-x-auto rounded-xl border border-[#E5DFD2] bg-[#F7F4EE] p-0.5 text-[11px] font-medium dark:border-white/10 dark:bg-white/[0.04]">
                                         <button
                                             type="button"
                                             onClick={() =>
                                                 setStockFilter('all')
                                             }
-                                            className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                            className={`min-h-[34px] touch-manipulation rounded-lg px-2.5 py-1.5 whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                                                 stockFilter === 'all'
                                                     ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
                                                     : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -568,7 +568,7 @@ export default function Dashboard({
                                             onClick={() =>
                                                 setStockFilter('out')
                                             }
-                                            className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                            className={`min-h-[34px] touch-manipulation rounded-lg px-2.5 py-1.5 whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                                                 stockFilter === 'out'
                                                     ? 'bg-rose-600 font-semibold text-white'
                                                     : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -581,7 +581,7 @@ export default function Dashboard({
                                             onClick={() =>
                                                 setStockFilter('low')
                                             }
-                                            className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                            className={`min-h-[34px] touch-manipulation rounded-lg px-2.5 py-1.5 whitespace-nowrap transition-colors sm:min-h-0 sm:py-1 ${
                                                 stockFilter === 'low'
                                                     ? 'bg-amber-600 font-semibold text-white'
                                                     : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -594,7 +594,7 @@ export default function Dashboard({
 
                                 <Link
                                     href={inventory.index()}
-                                    className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-semibold text-[#0F3327] transition-colors hover:bg-[#0F3327]/8 dark:text-[#E5C98E] dark:hover:bg-white/[0.05]"
+                                    className="inline-flex min-h-[34px] items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-[#0F3327] transition-colors hover:bg-[#0F3327]/8 sm:min-h-0 sm:py-1 dark:text-[#E5C98E] dark:hover:bg-white/[0.05]"
                                 >
                                     <span>Semua Produk</span>
                                     <ArrowUpRight className="h-3.5 w-3.5" />
@@ -664,16 +664,25 @@ export default function Dashboard({
                                                     )
                                                 }
                                                 aria-expanded={isExpanded}
-                                                className="flex w-full items-center justify-between gap-3 p-3.5 text-left"
+                                                className="flex w-full touch-manipulation flex-col gap-2.5 p-3.5 text-left sm:flex-row sm:items-center sm:justify-between sm:gap-3"
                                             >
                                                 <div className="min-w-0 flex-1">
-                                                    <div className="flex flex-wrap items-center gap-2">
-                                                        <span className="truncate text-sm font-semibold text-[#111815] dark:text-[#FAF7F0]">
-                                                            {product.name}
-                                                        </span>
-                                                        <span className="rounded bg-[#EFEAE0] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4E5752] dark:bg-white/10 dark:text-[#B6C2BC]">
-                                                            {product.sku}
-                                                        </span>
+                                                    <div className="flex items-start justify-between gap-2">
+                                                        <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                                                            <span className="line-clamp-2 text-sm font-semibold text-[#111815] sm:truncate dark:text-[#FAF7F0]">
+                                                                {product.name}
+                                                            </span>
+                                                            <span className="shrink-0 rounded bg-[#EFEAE0] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4E5752] dark:bg-white/10 dark:text-[#B6C2BC]">
+                                                                {product.sku}
+                                                            </span>
+                                                        </div>
+                                                        <ChevronDown
+                                                            className={`mt-0.5 h-4 w-4 shrink-0 text-[#737B75] transition-transform duration-200 sm:hidden dark:text-[#9BA9A2] ${
+                                                                isExpanded
+                                                                    ? 'rotate-180'
+                                                                    : ''
+                                                            }`}
+                                                        />
                                                     </div>
                                                     <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#626A65] dark:text-[#9BA9A2]">
                                                         <span>
@@ -688,9 +697,9 @@ export default function Dashboard({
                                                     </div>
                                                 </div>
 
-                                                <div className="flex shrink-0 items-center gap-3">
-                                                    <div className="text-right">
-                                                        <div className="flex items-center justify-end gap-1.5">
+                                                <div className="flex w-full items-center justify-between gap-3 sm:w-auto sm:shrink-0 sm:justify-end">
+                                                    <div className="flex w-full flex-row-reverse items-center justify-between gap-3 sm:block sm:w-auto sm:text-right">
+                                                        <div className="flex shrink-0 items-center justify-end gap-1.5">
                                                             <span
                                                                 className={`rounded-md px-2 py-0.5 font-mono text-xs font-bold ${
                                                                     product.stock ===
@@ -711,7 +720,7 @@ export default function Dashboard({
                                                                 }
                                                             </span>
                                                         </div>
-                                                        <div className="mt-1.5 h-1 w-24 overflow-hidden rounded-full bg-[#E5DFD2] dark:bg-white/10">
+                                                        <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#E5DFD2] sm:mt-1.5 sm:h-1 sm:w-24 sm:flex-none dark:bg-white/10">
                                                             <div
                                                                 className={`h-full rounded-full ${
                                                                     product.stock ===
@@ -727,7 +736,7 @@ export default function Dashboard({
                                                     </div>
 
                                                     <ChevronDown
-                                                        className={`h-4 w-4 shrink-0 text-[#737B75] transition-transform duration-200 dark:text-[#9BA9A2] ${
+                                                        className={`hidden h-4 w-4 shrink-0 text-[#737B75] transition-transform duration-200 sm:block dark:text-[#9BA9A2] ${
                                                             isExpanded
                                                                 ? 'rotate-180'
                                                                 : ''
@@ -846,7 +855,7 @@ export default function Dashboard({
                                 <button
                                     type="button"
                                     onClick={() => setCategoryMetric('units')}
-                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                    className={`min-h-[34px] touch-manipulation rounded-lg px-3 py-1.5 transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
                                         categoryMetric === 'units'
                                             ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
                                             : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -857,7 +866,7 @@ export default function Dashboard({
                                 <button
                                     type="button"
                                     onClick={() => setCategoryMetric('count')}
-                                    className={`rounded-lg px-2.5 py-1 transition-colors ${
+                                    className={`min-h-[34px] touch-manipulation rounded-lg px-3 py-1.5 transition-colors sm:min-h-0 sm:px-2.5 sm:py-1 ${
                                         categoryMetric === 'count'
                                             ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
                                             : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
@@ -1174,7 +1183,7 @@ export default function Dashboard({
                                                         )}
                                                         target="_blank"
                                                         rel="noopener noreferrer"
-                                                        className="inline-flex items-center gap-1 rounded-lg border border-emerald-700/20 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:bg-emerald-400/15 dark:text-emerald-300"
+                                                        className="inline-flex min-h-[34px] touch-manipulation items-center gap-1 rounded-lg border border-emerald-700/20 bg-emerald-500/12 px-2.5 py-1.5 text-[11px] font-semibold text-[#0F3327] transition-colors hover:bg-emerald-500/20 sm:min-h-0 sm:py-1 dark:border-emerald-400/25 dark:bg-emerald-400/15 dark:text-emerald-300"
                                                     >
                                                         <MessageCircle className="h-3 w-3" />
                                                         <span>Ingatkan WA</span>

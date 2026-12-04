@@ -382,14 +382,14 @@ export default function PosIndex({
                                         setSearchQuery(e.target.value)
                                     }
                                     placeholder="Cari obat tanaman, SKU, atau bahan aktif..."
-                                    className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
+                                    className={`${luxuryStyles.input} min-h-[42px] py-2 pr-10 pl-10 text-base sm:min-h-[40px] sm:text-sm`}
                                 />
                                 {searchQuery && (
                                     <button
                                         type="button"
                                         onClick={() => setSearchQuery('')}
                                         aria-label="Hapus pencarian"
-                                        className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                        className="absolute top-1/2 right-2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                                     >
                                         <X className="h-3.5 w-3.5" />
                                     </button>
@@ -402,7 +402,7 @@ export default function PosIndex({
                                         key={cat}
                                         type="button"
                                         onClick={() => setSelectedCategory(cat)}
-                                        className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
+                                        className={`min-h-[38px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all sm:min-h-[34px] ${
                                             selectedCategory === cat
                                                 ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                                 : 'bg-[#F5F1E8] text-[#4E5752] hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
@@ -414,7 +414,7 @@ export default function PosIndex({
                             </div>
                         </div>
 
-                        <div className="grid max-h-[640px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-h-[640px] lg:overflow-y-auto lg:pr-1">
                             {filteredProducts.map((product) => {
                                 const inCart = cart.find(
                                     (item) => item.product.id === product.id,
@@ -496,7 +496,7 @@ export default function PosIndex({
                         </div>
 
                         {cartItemsCount > 0 && mobilePosTab === 'catalog' && (
-                            <div className="sticky bottom-20 z-30 animate-in pt-2 duration-150 fade-in slide-in-from-bottom-2 lg:hidden">
+                            <div className="sticky bottom-[76px] z-30 animate-in pt-2 duration-150 fade-in slide-in-from-bottom-2 sm:bottom-4 lg:hidden">
                                 <button
                                     type="button"
                                     onClick={() => setMobilePosTab('cart')}
@@ -558,7 +558,7 @@ export default function PosIndex({
                             )}
                         </div>
 
-                        <div className="max-h-[280px] space-y-2 divide-y divide-[#EFEAE0] overflow-y-auto pr-1 dark:divide-white/10">
+                        <div className="space-y-2 divide-y divide-[#EFEAE0] lg:max-h-[280px] lg:overflow-y-auto lg:pr-1 dark:divide-white/10">
                             {cart.length === 0 ? (
                                 <div className="py-10 text-center">
                                     <ShoppingCart className="mx-auto mb-2 h-8 w-8 text-[#C8A96A]/50" />
@@ -574,7 +574,7 @@ export default function PosIndex({
                                         onClick={() =>
                                             setMobilePosTab('catalog')
                                         }
-                                        className={`${luxuryStyles.secondaryBtn} mt-3 px-4 py-1.5 text-xs lg:hidden`}
+                                        className={`${luxuryStyles.secondaryBtn} mt-3 min-h-[38px] px-4 py-2 text-xs lg:hidden`}
                                     >
                                         Buka Katalog Produk
                                     </button>
@@ -583,71 +583,96 @@ export default function PosIndex({
                                 cart.map((item) => (
                                     <div
                                         key={item.product.id}
-                                        className="flex items-center justify-between gap-2 pt-2.5 pb-2"
+                                        className="flex flex-col gap-2.5 pt-3 pb-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2 sm:pt-2.5 sm:pb-2"
                                     >
-                                        <div className="min-w-0 flex-1">
-                                            <div className="truncate text-xs font-semibold text-[#111815] dark:text-[#FAF7F0]">
-                                                {item.product.name}
+                                        <div className="flex min-w-0 items-start justify-between gap-2 sm:flex-1">
+                                            <div className="min-w-0 flex-1">
+                                                <div className="line-clamp-2 text-sm font-semibold text-[#111815] sm:truncate sm:text-xs dark:text-[#FAF7F0]">
+                                                    {item.product.name}
+                                                </div>
+                                                <div className="mt-0.5 font-mono text-xs text-[#626A65] sm:text-[11px] dark:text-[#9BA9A2]">
+                                                    {formatRupiah(
+                                                        item.product
+                                                            .sellingPrice,
+                                                    )}{' '}
+                                                    / {item.product.unit}
+                                                </div>
                                             </div>
-                                            <div className="font-mono text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                                {formatRupiah(
-                                                    item.product.sellingPrice,
-                                                )}{' '}
-                                                / {item.product.unit}
-                                            </div>
-                                        </div>
 
-                                        <div className="flex shrink-0 items-center gap-1">
                                             <button
                                                 type="button"
                                                 onClick={() =>
-                                                    updateQuantity(
+                                                    removeFromCart(
                                                         item.product.id,
-                                                        item.quantity - 1,
                                                     )
                                                 }
-                                                className="flex h-7 min-h-[32px] w-7 min-w-[32px] touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#2A322E] transition-colors hover:border-[#C8A96A] sm:h-7 sm:w-7 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#FAF7F0]"
-                                                title="Kurangi"
+                                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#969D98] hover:bg-rose-500/10 hover:text-rose-600 sm:hidden dark:hover:text-rose-400"
+                                                title="Hapus"
+                                                aria-label={`Hapus ${item.product.name}`}
                                             >
-                                                <Minus className="h-3.5 w-3.5" />
+                                                <Trash2 className="h-4 w-4" />
                                             </button>
-                                            <span className="w-7 text-center font-mono text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                                {item.quantity}
-                                            </span>
+                                        </div>
+
+                                        <div className="flex items-center justify-between gap-2 sm:shrink-0 sm:justify-end">
+                                            <div className="flex shrink-0 items-center gap-1.5 sm:gap-1">
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        updateQuantity(
+                                                            item.product.id,
+                                                            item.quantity - 1,
+                                                        )
+                                                    }
+                                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#2A322E] transition-colors hover:border-[#C8A96A] sm:h-7 sm:w-7 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#FAF7F0]"
+                                                    title="Kurangi"
+                                                    aria-label={`Kurangi jumlah ${item.product.name}`}
+                                                >
+                                                    <Minus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                                                </button>
+                                                <span className="w-8 text-center font-mono text-sm font-bold text-[#111815] sm:w-7 sm:text-xs dark:text-[#FAF7F0]">
+                                                    {item.quantity}
+                                                </span>
+                                                <button
+                                                    type="button"
+                                                    onClick={() =>
+                                                        updateQuantity(
+                                                            item.product.id,
+                                                            item.quantity + 1,
+                                                        )
+                                                    }
+                                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#2A322E] transition-colors hover:border-[#C8A96A] sm:h-7 sm:w-7 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#FAF7F0]"
+                                                    title="Tambah"
+                                                    aria-label={`Tambah jumlah ${item.product.name}`}
+                                                >
+                                                    <Plus className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
+                                                </button>
+                                            </div>
+
+                                            <div className="min-w-[82px] shrink-0 text-right sm:min-w-[75px]">
+                                                <div className="font-mono text-sm font-bold text-[#111815] tabular-nums sm:text-xs dark:text-[#FAF7F0]">
+                                                    {formatRupiah(
+                                                        item.product
+                                                            .sellingPrice *
+                                                            item.quantity,
+                                                    )}
+                                                </div>
+                                            </div>
+
                                             <button
                                                 type="button"
                                                 onClick={() =>
-                                                    updateQuantity(
+                                                    removeFromCart(
                                                         item.product.id,
-                                                        item.quantity + 1,
                                                     )
                                                 }
-                                                className="flex h-7 min-h-[32px] w-7 min-w-[32px] touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#2A322E] transition-colors hover:border-[#C8A96A] sm:h-7 sm:w-7 dark:border-white/10 dark:bg-white/[0.06] dark:text-[#FAF7F0]"
-                                                title="Tambah"
+                                                className="hidden touch-manipulation rounded-md p-1.5 text-[#969D98] hover:bg-rose-500/10 hover:text-rose-600 sm:inline-flex dark:hover:text-rose-400"
+                                                title="Hapus"
+                                                aria-label={`Hapus ${item.product.name}`}
                                             >
-                                                <Plus className="h-3.5 w-3.5" />
+                                                <Trash2 className="h-3.5 w-3.5" />
                                             </button>
                                         </div>
-
-                                        <div className="min-w-[75px] shrink-0 text-right">
-                                            <div className="font-mono text-xs font-bold text-[#111815] tabular-nums dark:text-[#FAF7F0]">
-                                                {formatRupiah(
-                                                    item.product.sellingPrice *
-                                                        item.quantity,
-                                                )}
-                                            </div>
-                                        </div>
-
-                                        <button
-                                            type="button"
-                                            onClick={() =>
-                                                removeFromCart(item.product.id)
-                                            }
-                                            className="touch-manipulation rounded-md p-1.5 text-[#969D98] hover:bg-rose-500/10 hover:text-rose-600 dark:hover:text-rose-400"
-                                            title="Hapus"
-                                        >
-                                            <Trash2 className="h-3.5 w-3.5" />
-                                        </button>
                                     </div>
                                 ))
                             )}
@@ -687,7 +712,7 @@ export default function PosIndex({
                                     onChange={(e) =>
                                         setCustomerName(e.target.value)
                                     }
-                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 text-xs font-semibold`}
+                                    className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base font-semibold sm:min-h-[38px] sm:text-xs`}
                                 />
                                 <InputError
                                     className="mt-1"
@@ -706,7 +731,7 @@ export default function PosIndex({
                                         onChange={(e) =>
                                             setCustomerVillage(e.target.value)
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-2.5 py-2 text-xs`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-2.5 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     >
                                         {VILLAGE_PRESETS.map((v) => (
                                             <option
@@ -732,7 +757,7 @@ export default function PosIndex({
                                             onChange={(e) =>
                                                 setCustomVillage(e.target.value)
                                             }
-                                            className={`${luxuryStyles.input} mt-1.5 min-h-[36px] px-2.5 py-1.5 text-xs`}
+                                            className={`${luxuryStyles.input} mt-1.5 min-h-[40px] px-2.5 py-1.5 text-base sm:min-h-[36px] sm:text-xs`}
                                         />
                                     )}
                                 </div>
@@ -742,13 +767,14 @@ export default function PosIndex({
                                         No. WhatsApp Petani
                                     </label>
                                     <input
-                                        type="text"
+                                        type="tel"
+                                        inputMode="tel"
                                         placeholder="08xxxxxxxxxx"
                                         value={customerPhone}
                                         onChange={(e) =>
                                             setCustomerPhone(e.target.value)
                                         }
-                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono text-xs`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                 </div>
                             </div>
@@ -765,13 +791,13 @@ export default function PosIndex({
                                             setAmountPaid(totalAmount);
                                             setClientError(null);
                                         }}
-                                        className={`flex min-h-[40px] touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition-all ${
+                                        className={`flex min-h-[44px] touch-manipulation flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-all sm:min-h-[40px] sm:flex-row sm:gap-1.5 sm:text-xs ${
                                             paymentMethod === 'cash'
                                                 ? 'border-[#0F3327] bg-[#0B1B15] text-[#FAF7F0] shadow-xs dark:border-[#C8A96A]/45 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                                 : 'border-[#E5DFD2] bg-[#FCFBF8] text-[#4E5752] hover:border-[#C8A96A]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-[#9BA9A2]'
                                         }`}
                                     >
-                                        <Banknote className="h-3.5 w-3.5" />
+                                        <Banknote className="h-3.5 w-3.5 shrink-0" />
                                         <span>Tunai</span>
                                     </button>
 
@@ -782,13 +808,13 @@ export default function PosIndex({
                                             setAmountPaid(totalAmount);
                                             setClientError(null);
                                         }}
-                                        className={`flex min-h-[40px] touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition-all ${
+                                        className={`flex min-h-[44px] touch-manipulation flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-semibold transition-all sm:min-h-[40px] sm:flex-row sm:gap-1.5 sm:text-xs ${
                                             paymentMethod === 'transfer'
                                                 ? 'border-[#0F3327] bg-[#0B1B15] text-[#FAF7F0] shadow-xs dark:border-[#C8A96A]/45 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
                                                 : 'border-[#E5DFD2] bg-[#FCFBF8] text-[#4E5752] hover:border-[#C8A96A]/50 dark:border-white/10 dark:bg-white/[0.04] dark:text-[#9BA9A2]'
                                         }`}
                                     >
-                                        <Landmark className="h-3.5 w-3.5" />
+                                        <Landmark className="h-3.5 w-3.5 shrink-0" />
                                         <span>Transfer</span>
                                     </button>
 
@@ -799,13 +825,13 @@ export default function PosIndex({
                                             setAmountPaid(0);
                                             setClientError(null);
                                         }}
-                                        className={`flex min-h-[40px] touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-2 py-2 text-xs font-semibold transition-all ${
+                                        className={`flex min-h-[44px] touch-manipulation flex-col items-center justify-center gap-1 rounded-xl border px-2 py-2 text-[11px] font-semibold whitespace-nowrap transition-all sm:min-h-[40px] sm:flex-row sm:gap-1.5 sm:text-xs ${
                                             paymentMethod === 'debt'
                                                 ? 'border-amber-600 bg-amber-600 text-white shadow-xs'
                                                 : 'border-[#E5DFD2] bg-[#FCFBF8] text-[#4E5752] hover:border-amber-500/40 dark:border-white/10 dark:bg-white/[0.04] dark:text-[#9BA9A2]'
                                         }`}
                                     >
-                                        <CreditCard className="h-3.5 w-3.5" />
+                                        <CreditCard className="h-3.5 w-3.5 shrink-0" />
                                         <span>Tempo (Bon)</span>
                                     </button>
                                 </div>
@@ -824,13 +850,14 @@ export default function PosIndex({
                                             onClick={() =>
                                                 setAmountPaid(totalAmount)
                                             }
-                                            className="rounded px-1.5 py-0.5 text-[11px] font-semibold text-[#0F3327] hover:underline dark:text-[#E5C98E]"
+                                            className="min-h-[32px] touch-manipulation rounded px-2 py-1 text-[11px] font-semibold text-[#0F3327] hover:underline sm:min-h-0 sm:py-0.5 dark:text-[#E5C98E]"
                                         >
                                             Uang Pas
                                         </button>
                                     </div>
                                     <input
                                         type="number"
+                                        inputMode="numeric"
                                         min="0"
                                         value={amountPaid || ''}
                                         onChange={(e) =>
@@ -839,7 +866,7 @@ export default function PosIndex({
                                             )
                                         }
                                         placeholder="Masukkan nominal uang"
-                                        className={`${luxuryStyles.input} min-h-[40px] px-3 py-2 font-mono text-sm font-bold`}
+                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold sm:min-h-[40px] sm:text-sm`}
                                     />
                                     <InputError message={errors.amount_paid} />
 
@@ -854,7 +881,7 @@ export default function PosIndex({
                                                 onClick={() =>
                                                     setAmountPaid(nom)
                                                 }
-                                                className={`${luxuryStyles.secondaryBtn} min-h-[34px] px-2.5 py-1 font-mono text-[11px] whitespace-nowrap`}
+                                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] touch-manipulation px-3 py-1.5 font-mono text-[11px] whitespace-nowrap sm:min-h-[34px] sm:px-2.5 sm:py-1`}
                                             >
                                                 {nom >= 1000000
                                                     ? `${nom / 1000000} Jt`
@@ -881,11 +908,11 @@ export default function PosIndex({
                             )}
 
                             {paymentMethod === 'transfer' && (
-                                <div className="flex items-center justify-between rounded-xl border border-emerald-700/20 bg-emerald-500/10 p-3 text-xs dark:border-emerald-400/25 dark:bg-emerald-400/10">
+                                <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-700/20 bg-emerald-500/10 p-3 text-xs dark:border-emerald-400/25 dark:bg-emerald-400/10">
                                     <span className="font-medium text-[#0F3327] dark:text-emerald-200">
                                         Nominal Transfer / QRIS Lunas:
                                     </span>
-                                    <span className="font-mono text-sm font-bold text-[#0F3327] dark:text-emerald-300">
+                                    <span className="shrink-0 font-mono text-sm font-bold text-[#0F3327] dark:text-emerald-300">
                                         {formatRupiah(totalAmount)}
                                     </span>
                                 </div>
@@ -905,6 +932,7 @@ export default function PosIndex({
                                             </label>
                                             <input
                                                 type="number"
+                                                inputMode="numeric"
                                                 min="0"
                                                 value={amountPaid}
                                                 onChange={(e) =>
@@ -912,7 +940,7 @@ export default function PosIndex({
                                                         Number(e.target.value),
                                                     )
                                                 }
-                                                className={`${luxuryStyles.input} min-h-[38px] px-2.5 py-2 font-mono text-xs`}
+                                                className={`${luxuryStyles.input} min-h-[42px] px-2.5 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
                                             />
                                         </div>
 
@@ -926,7 +954,7 @@ export default function PosIndex({
                                                 onChange={(e) =>
                                                     setDueDate(e.target.value)
                                                 }
-                                                className={`${luxuryStyles.input} min-h-[38px] px-2.5 py-2 text-xs`}
+                                                className={`${luxuryStyles.input} min-h-[42px] px-2.5 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                             />
                                         </div>
                                     </div>
@@ -942,7 +970,7 @@ export default function PosIndex({
                                             onChange={(e) =>
                                                 setCropType(e.target.value)
                                             }
-                                            className={`${luxuryStyles.input} min-h-[36px] px-2.5 py-1.5 text-xs`}
+                                            className={`${luxuryStyles.input} min-h-[40px] px-2.5 py-1.5 text-base sm:min-h-[36px] sm:text-xs`}
                                         />
                                     </div>
 
@@ -963,7 +991,7 @@ export default function PosIndex({
                                     placeholder="Catatan transaksi / komoditas (opsional)..."
                                     value={notes}
                                     onChange={(e) => setNotes(e.target.value)}
-                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 text-xs`}
+                                    className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                 />
                             </div>
 
@@ -988,12 +1016,12 @@ export default function PosIndex({
             {isHistoryOpen && (
                 <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                     <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[85vh] w-full max-w-lg flex-col`}
+                        className={`${luxuryStyles.modalCard} flex max-h-[88dvh] w-full max-w-lg flex-col`}
                     >
                         <GoldHairline />
 
-                        <div className="flex shrink-0 items-center justify-between border-b border-[#EFEAE0] px-5 py-3.5 dark:border-white/10">
-                            <div>
+                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-3.5 dark:border-white/10">
+                            <div className="min-w-0">
                                 <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Riwayat Transaksi Kasir Terakhir
                                 </h3>
@@ -1005,7 +1033,8 @@ export default function PosIndex({
                             <button
                                 type="button"
                                 onClick={() => setIsHistoryOpen(false)}
-                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                aria-label="Tutup riwayat nota"
+                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-5 w-5" />
                             </button>

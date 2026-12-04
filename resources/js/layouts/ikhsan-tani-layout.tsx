@@ -7,7 +7,7 @@ export default function IkhsanTaniLayout({
     children: ReactNode;
 }) {
     return (
-        <div className="relative flex min-h-screen flex-col bg-[#F7F4EE] font-sans text-[#141A17] antialiased transition-colors duration-300 dark:bg-[#090D0B]">
+        <div className="relative flex min-h-screen flex-col overflow-x-clip bg-[#F7F4EE] font-sans text-[#141A17] antialiased transition-colors duration-300 dark:bg-[#090D0B]">
             {/* Ambient background glow matching luxury auth canvas */}
             <div
                 aria-hidden="true"

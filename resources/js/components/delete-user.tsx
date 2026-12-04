@@ -45,7 +45,7 @@ export default function DeleteUser() {
                             Delete account
                         </Button>
                     </DialogTrigger>
-                    <DialogContent className="rounded-2xl border border-[#C8A96A]/25 bg-white/98 dark:border-white/12 dark:bg-[#111715]">
+                    <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#C8A96A]/25 bg-white/98 dark:border-white/12 dark:bg-[#111715]">
                         <DialogTitle>
                             Are you sure you want to delete your account?
                         </DialogTitle>
