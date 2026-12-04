@@ -110,9 +110,7 @@ export function IkhsanTaniNavbar() {
                                 href={dashboard()}
                                 className="group -m-1 flex items-center gap-2.5 rounded-xl p-1 text-left transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3327]/30 dark:focus-visible:ring-[#D4B26E]/40"
                             >
-                                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-[#0B1B15] shadow-[0_6px_18px_-6px_rgba(11,27,21,0.55)] transition-transform duration-200 group-hover:scale-[1.03] dark:bg-white/[0.06]">
-                                    <AppLogoIcon className="size-4.5 fill-current text-[#E8D2A0]" />
-                                </div>
+                                <AppLogoIcon className="size-10 shrink-0 [filter:drop-shadow(0_5px_10px_rgba(11,27,21,0.3))_drop-shadow(0_1px_2px_rgba(200,169,106,0.4))] transition-transform duration-200 group-hover:scale-[1.05] sm:size-11 dark:[filter:drop-shadow(0_5px_14px_rgba(200,169,106,0.44))_drop-shadow(0_2px_4px_rgba(0,0,0,0.7))]" />
                                 <div>
                                     <div className="flex items-center gap-1.5">
                                         <span className="block text-sm leading-tight font-bold tracking-tight whitespace-nowrap text-[#111815] sm:text-base dark:text-[#FAF7F0]">

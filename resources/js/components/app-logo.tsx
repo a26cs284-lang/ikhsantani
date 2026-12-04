@@ -9,10 +9,8 @@ export default function AppLogo() {
 
     return (
         <>
-            <div className="flex aspect-square size-8 items-center justify-center rounded-md bg-sidebar-primary text-sidebar-primary-foreground">
-                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
+            <AppLogoIcon className="size-8 shrink-0 [filter:drop-shadow(0_3px_6px_rgba(11,27,21,0.32))] dark:[filter:drop-shadow(0_3px_8px_rgba(200,169,106,0.38))]" />
+            <div className="ml-1.5 grid flex-1 text-left text-sm">
                 <span className="mb-0.5 truncate leading-tight font-semibold">
                     {appName}
                 </span>

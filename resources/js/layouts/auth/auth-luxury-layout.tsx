@@ -74,8 +74,8 @@ export default function AuthLuxuryLayout({
                             href={home()}
                             className="group inline-flex items-center gap-3.5 focus-visible:outline-none"
                         >
-                            <div className="flex size-10 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-white/[0.06] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
-                                <AppLogoIcon className="size-5 fill-current text-[#E8D2A0]" />
+                            <div className="flex size-11 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-white/[0.06] shadow-[0_8px_24px_-8px_rgba(0,0,0,0.6)] backdrop-blur-md transition-transform duration-300 group-hover:scale-105">
+                                <AppLogoIcon className="size-7 [filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.45))]" />
                             </div>
                             <div className="flex flex-col">
                                 <span className="text-base font-semibold tracking-tight text-[#FAF7F0]">
@@ -141,7 +141,7 @@ export default function AuthLuxuryLayout({
                             </span>
                             <span>Sistem toko siap melayani</span>
                         </div>
-                        <span>
+                        <span suppressHydrationWarning>
                             &copy; {new Date().getFullYear()} {appName}
                         </span>
                     </div>
@@ -157,8 +157,8 @@ export default function AuthLuxuryLayout({
                             href={home()}
                             className="inline-flex items-center gap-2.5 rounded-lg text-sm font-medium text-[#FAF7F0] transition-opacity hover:opacity-90 lg:hidden"
                         >
-                            <span className="flex size-8 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-white/[0.06] shadow-xs backdrop-blur-md">
-                                <AppLogoIcon className="size-4 fill-current text-[#E8D2A0]" />
+                            <span className="flex size-9 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-white/[0.06] shadow-xs backdrop-blur-md">
+                                <AppLogoIcon className="size-6 [filter:drop-shadow(0_2px_6px_rgba(0,0,0,0.4))]" />
                             </span>
                             <span className="flex flex-col leading-tight">
                                 <span className="font-semibold tracking-tight text-[#FAF7F0]">
