@@ -1,14 +1,12 @@
 import { Link } from '@inertiajs/react';
 import {
     BookOpen,
-    ExternalLink,
     LayoutGrid,
     Package,
     ShoppingCart,
     Sparkles,
 } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
-import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -20,7 +18,7 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard, home } from '@/routes';
+import { dashboard } from '@/routes';
 import advisories from '@/routes/advisories';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
@@ -55,14 +53,6 @@ const mainNavItems: NavItem[] = [
     },
 ];
 
-const footerNavItems: NavItem[] = [
-    {
-        title: 'Katalog Petani',
-        href: home(),
-        icon: ExternalLink,
-    },
-];
-
 export function AppSidebar() {
     return (
         <Sidebar collapsible="icon" variant="inset">
@@ -83,7 +73,6 @@ export function AppSidebar() {
             </SidebarContent>
 
             <SidebarFooter>
-                <NavFooter items={footerNavItems} className="mt-auto" />
                 <NavUser />
             </SidebarFooter>
         </Sidebar>

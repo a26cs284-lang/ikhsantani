@@ -3,7 +3,7 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="description" content="Sistem inventaris obat tanaman dan pupuk, kasir POS, pencatatan bon tertunda (utang petani), dan katalog solusi pertanian untuk Toko Obat Tanaman Ikhsan Tani Cikajang Garut.">
+        <meta name="description" content="Sistem inventaris obat tanaman dan pupuk, kasir POS, pencatatan bon tertunda (utang petani), dan katalog solusi pertanian untuk IkhsanTani Cikajang Garut.">
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
@@ -43,7 +43,7 @@
         @viteReactRefresh
         @vite(['resources/css/app.css', 'resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
         <x-inertia::head>
-            <title>{{ config('app.name', 'Toko Obat Tanaman Ikhsan Tani') }}</title>
+            <title>{{ config('app.name', 'IkhsanTani') }}</title>
         </x-inertia::head>
     </head>
     <body class="font-sans antialiased">

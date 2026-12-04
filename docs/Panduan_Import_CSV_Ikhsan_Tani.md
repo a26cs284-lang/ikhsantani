@@ -1,4 +1,4 @@
-# Panduan Struktur CSV & Impor Data — Toko Obat Tanaman Ikhsan Tani
+# Panduan Struktur CSV & Impor Data — IkhsanTani
 
 Dokumen ini merupakan acuan final bagi tim **Data Science (DS)** dan **Fullstack** setelah seluruh penyesuaian skema diterapkan pada migrasi `2026_12_01_000001_update_schema_for_ds_csv_import.php`, `2026_12_01_000002_drop_usage_dosage_from_products_table.php`, `2026_12_01_000003_drop_location_bin_from_products_table.php`, dan `2026_12_01_000004_drop_dummy_flags_from_tables.php`.
 

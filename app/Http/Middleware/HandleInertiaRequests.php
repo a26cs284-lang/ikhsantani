@@ -79,7 +79,7 @@ class HandleInertiaRequests extends Middleware
         }
 
         return [
-            'name' => 'Toko Obat Tanaman Ikhsan Tani',
+            'name' => 'IkhsanTani',
             'owner_name' => 'Bapak Usman Nasution',
             'phone' => '085860274675',
             'email' => 'Usmannasution141@gmail.com',

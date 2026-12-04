@@ -17,6 +17,7 @@ test('ikhsan tani seeder populates complete database structure and relations', f
     $this->seed(DatabaseSeeder::class);
 
     expect(StoreSetting::count())->toBe(1)
+        ->and(StoreSetting::query()->firstOrFail()->name)->toBe('IkhsanTani')
         ->and(Product::count())->toBe(18)
         ->and(Product::lowStock()->count())->toBe(3)
         ->and(Transaction::count())->toBe(3)
@@ -47,6 +48,7 @@ test('ikhsan tani seeder is idempotent when run multiple times', function () {
     $this->seed(DatabaseSeeder::class);
 
     expect(StoreSetting::count())->toBe(1)
+        ->and(StoreSetting::query()->firstOrFail()->name)->toBe('IkhsanTani')
         ->and(Product::count())->toBe(18)
         ->and(Transaction::count())->toBe(3)
         ->and(TransactionItem::count())->toBe(6)

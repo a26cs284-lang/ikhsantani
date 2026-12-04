@@ -1,5 +1,5 @@
 import type { Auth } from '@/types/auth';
-import type { NavCounts, StoreInfo } from '@/types/tanipost';
+import type { NavCounts, StoreInfo } from '@/types/ikhsantani';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {

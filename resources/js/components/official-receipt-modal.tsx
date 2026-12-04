@@ -1,5 +1,6 @@
 import { usePage } from '@inertiajs/react';
 import { MessageCircle, Printer, X } from 'lucide-react';
+import { GoldHairline, luxuryStyles } from '@/components/luxury-ui';
 import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
 import type { Transaction } from '@/types';
 
@@ -29,7 +30,7 @@ export function OfficialReceiptModal({
                   ? `*Metode:* Transfer / QRIS (${formatRupiah(transaction.amountPaid)})`
                   : `*Metode:* Tunai Lunas (${formatRupiah(transaction.amountPaid)})`;
 
-        const message = `*${store.name.toUpperCase()}*\n${store.address}\nTelp: ${store.phone}\n--------------------------------\n*No. Nota:* ${transaction.invoiceNumber}\n*Tanggal:* ${transaction.date}\n*Pelanggan:* ${transaction.customerName} (${transaction.customerVillage ?? '-'})\n--------------------------------\n*Rincian Belanja:*\n${itemsText}\n--------------------------------\n*TOTAL:* *${formatRupiah(transaction.totalAmount)}*\n${paymentInfo}\n--------------------------------\nHatur nuhun parantos balanja di Toko Ikhsan Tani Cikajang.`;
+        const message = `*${store.name.toUpperCase()}*\n${store.address}\nTelp: ${store.phone}\n--------------------------------\n*No. Nota:* ${transaction.invoiceNumber}\n*Tanggal:* ${transaction.date}\n*Pelanggan:* ${transaction.customerName} (${transaction.customerVillage ?? '-'})\n--------------------------------\n*Rincian Belanja:*\n${itemsText}\n--------------------------------\n*TOTAL:* *${formatRupiah(transaction.totalAmount)}*\n${paymentInfo}\n--------------------------------\nHatur nuhun parantos balanja di IkhsanTani Cikajang.`;
 
         window.open(
             buildWhatsAppUrl(transaction.customerPhone, message),
@@ -46,22 +47,23 @@ export function OfficialReceiptModal({
               : 'Tunai';
 
     return (
-        <div className="print-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs sm:p-4">
-            <div className="print-modal-card flex max-h-[92vh] w-full max-w-md animate-in flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl duration-150 zoom-in-95 fade-in">
-                <div className="no-print flex shrink-0 items-center justify-between bg-slate-900 px-5 py-3 text-white">
-                    <span className="text-xs font-semibold tracking-wider uppercase">
+        <div className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}>
+            <div className="print-modal-card relative flex max-h-[92vh] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-white text-slate-900 shadow-2xl duration-150 zoom-in-95 fade-in">
+                <div className="no-print relative flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-5 py-3.5 text-[#FAF7F0]">
+                    <GoldHairline />
+                    <span className="text-xs font-semibold tracking-[0.14em] text-[#E8D2A0] uppercase">
                         Bon Nota {store.name}
                     </span>
                     <button
                         type="button"
                         onClick={onClose}
-                        className="rounded p-1 text-slate-300 hover:text-white"
+                        className="rounded-lg p-1 text-[#B6C2BC] hover:bg-white/10 hover:text-white"
                     >
                         <X className="h-5 w-5" />
                     </button>
                 </div>
 
-                <div className="space-y-4 overflow-y-auto p-5 font-mono text-xs">
+                <div className="space-y-4 overflow-y-auto bg-white p-5 font-mono text-xs text-slate-900">
                     <div className="border-b border-dashed border-slate-300 pb-3 text-center font-sans">
                         <h3 className="text-base font-bold text-slate-900">
                             {store.name.toUpperCase()}
@@ -159,9 +161,7 @@ export function OfficialReceiptModal({
                     </div>
 
                     <div className="space-y-1 border-t border-dashed border-slate-300 pt-3 text-center font-sans text-[11px] text-slate-500">
-                        <p>
-                            Terima kasih telah berbelanja di Toko Ikhsan Tani.
-                        </p>
+                        <p>Terima kasih telah berbelanja di IkhsanTani.</p>
                         <p>
                             Semoga hasil panen berkah dan tanaman terbebas dari
                             hama.
@@ -172,7 +172,7 @@ export function OfficialReceiptModal({
                         <button
                             type="button"
                             onClick={handleShareWhatsApp}
-                            className="flex min-h-[40px] w-full touch-manipulation items-center justify-center gap-1.5 rounded-lg bg-emerald-600 px-3 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 active:bg-emerald-800 sm:flex-1"
+                            className="flex min-h-[40px] w-full touch-manipulation items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-emerald-600 to-emerald-700 px-3 py-2.5 text-xs font-semibold text-white shadow-xs transition-all hover:from-emerald-700 hover:to-emerald-800 sm:flex-1"
                         >
                             <MessageCircle className="h-4 w-4" />
                             <span>Kirim ke WhatsApp</span>
@@ -181,7 +181,7 @@ export function OfficialReceiptModal({
                         <button
                             type="button"
                             onClick={() => window.print()}
-                            className="flex min-h-[40px] w-full touch-manipulation items-center justify-center gap-1.5 rounded-lg bg-slate-900 px-3 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 active:bg-black sm:flex-1"
+                            className={`${luxuryStyles.goldBtn} min-h-[40px] w-full px-3 py-2.5 text-xs sm:flex-1`}
                         >
                             <Printer className="h-4 w-4" />
                             <span>Cetak Nota</span>

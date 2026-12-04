@@ -1,4 +1,4 @@
 export type * from './auth';
 export type * from './navigation';
-export type * from './tanipost';
+export type * from './ikhsantani';
 export type * from './ui';

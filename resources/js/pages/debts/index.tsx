@@ -13,6 +13,11 @@ import {
 import type { FormEvent } from 'react';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
+import {
+    GoldHairline,
+    LuxuryPageHeader,
+    luxuryStyles,
+} from '@/components/luxury-ui';
 import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
 import debtsRoutes from '@/routes/debts';
 import type { DebtPaymentMethod, DebtRecord, DebtStatus } from '@/types';
@@ -49,6 +54,16 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
         payment_method: 'cash',
         note: 'Pelunasan bon panen',
     });
+
+    const statusCounts = useMemo(
+        () => ({
+            all: debts.length,
+            unpaid: debts.filter((d) => d.status === 'unpaid').length,
+            partial: debts.filter((d) => d.status === 'partial').length,
+            paid: debts.filter((d) => d.status === 'paid').length,
+        }),
+        [debts],
+    );
 
     const filteredDebts = useMemo(() => {
         const keyword = searchQuery.trim().toLowerCase();
@@ -109,112 +124,184 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
             : 0;
 
     return (
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-5 sm:space-y-6">
             <Head title="Buku Utang Petani" />
 
-            {/* Header */}
-            <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <div>
-                    <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                        Buku Catatan Bon Petani (Piutang Usaha)
-                    </h1>
-                    <p className="text-xs text-slate-500">
-                        Digitalisasi buku bon kertas Toko Ikhsan Tani agar tidak
-                        ada bon yang tercecer atau terlewat ditagih saat panen.
-                    </p>
-                </div>
-            </div>
-
-            {/* KPI Cards */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
-                    <div className="mb-1 flex items-center justify-between text-xs font-medium text-slate-500">
-                        <span>Total Piutang Belum Lunas</span>
-                        <AlertCircle className="h-4 w-4 text-rose-600" />
+            {/* Signature Luxury Header */}
+            <LuxuryPageHeader
+                eyebrow="Piutang Usaha & Penagihan Panen"
+                title="Buku Catatan Bon Petani"
+                description="Digitalisasi buku bon kertas IkhsanTani agar catatan tempo terpantau rapi, transparan, dan mudah ditagih saat panen."
+                actions={
+                    <div className="rounded-xl border border-[#C8A96A]/30 bg-white/[0.06] px-4 py-2 text-xs backdrop-blur-md">
+                        <span className="block text-[10px] tracking-[0.14em] text-[#C8A96A] uppercase">
+                            Tingkat Pelunasan
+                        </span>
+                        <span className="font-mono text-base font-bold text-[#FAF7F0] tabular-nums">
+                            {collectionRate}%{' '}
+                            <span className="font-sans text-[11px] font-normal text-[#B6C2BC]">
+                                terbayar
+                            </span>
+                        </span>
                     </div>
-                    <div className="font-mono text-xl font-bold text-rose-700 tabular-nums sm:text-2xl">
+                }
+            />
+
+            {/* Luxury KPI Cards */}
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                <div
+                    className={`${luxuryStyles.card} p-5 hover:-translate-y-0.5`}
+                >
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-rose-500/70 to-transparent"
+                    />
+                    <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#626A65] dark:text-[#9BA9A2]">
+                        <span>Total Piutang Belum Lunas</span>
+                        <div className="flex size-7 items-center justify-center rounded-lg border border-rose-500/20 bg-rose-500/10 text-rose-600 dark:text-rose-300">
+                            <AlertCircle className="h-3.5 w-3.5" />
+                        </div>
+                    </div>
+                    <div className="font-mono text-2xl font-bold text-rose-700 tabular-nums dark:text-rose-300">
                         {formatRupiah(summary.totalOutstanding)}
                     </div>
-                    <div className="mt-1 text-xs text-slate-500 sm:mt-2">
-                        Dari <strong>{summary.activeDebtorsCount}</strong>{' '}
+                    <div className="mt-2.5 border-t border-[#EFEAE0] pt-2 text-xs text-[#626A65] dark:border-white/10 dark:text-[#9BA9A2]">
+                        Dari{' '}
+                        <strong className="text-[#111815] dark:text-[#FAF7F0]">
+                            {summary.activeDebtorsCount}
+                        </strong>{' '}
                         petani di Cikajang
                     </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
-                    <div className="mb-1 flex items-center justify-between text-xs font-medium text-slate-500">
+                <div
+                    className={`${luxuryStyles.card} p-5 hover:-translate-y-0.5`}
+                >
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-emerald-600/65 to-transparent"
+                    />
+                    <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#626A65] dark:text-[#9BA9A2]">
                         <span>Total Piutang Terbayar</span>
-                        <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                        <div className="flex size-7 items-center justify-center rounded-lg border border-emerald-700/20 bg-emerald-500/10 text-[#0F3327] dark:text-emerald-300">
+                            <CheckCircle2 className="h-3.5 w-3.5" />
+                        </div>
                     </div>
-                    <div className="font-mono text-xl font-bold text-emerald-700 tabular-nums sm:text-2xl">
+                    <div className="font-mono text-2xl font-bold text-emerald-700 tabular-nums dark:text-emerald-300">
                         {formatRupiah(summary.totalPaid)}
                     </div>
-                    <div className="mt-1 text-xs text-slate-500 sm:mt-2">
+                    <div className="mt-2.5 border-t border-[#EFEAE0] pt-2 text-xs text-[#626A65] dark:border-white/10 dark:text-[#9BA9A2]">
                         Kas masuk dari pelunasan bon
                     </div>
                 </div>
 
-                <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs sm:p-5">
-                    <div className="mb-1 flex items-center justify-between text-xs font-medium text-slate-500">
+                <div
+                    className={`${luxuryStyles.card} p-5 hover:-translate-y-0.5`}
+                >
+                    <GoldHairline />
+                    <div className="mb-2 flex items-center justify-between text-xs font-semibold text-[#626A65] dark:text-[#9BA9A2]">
                         <span>Total Nilai Keseluruhan Bon</span>
-                        <BookOpen className="h-4 w-4 text-slate-500" />
+                        <div className="flex size-7 items-center justify-center rounded-lg border border-[#C8A96A]/30 bg-[#C8A96A]/12 text-[#7A6234] dark:text-[#E5C98E]">
+                            <BookOpen className="h-3.5 w-3.5" />
+                        </div>
                     </div>
-                    <div className="font-mono text-xl font-bold text-slate-900 tabular-nums sm:text-2xl">
+                    <div className="font-mono text-2xl font-bold text-[#111815] tabular-nums dark:text-[#FAF7F0]">
                         {formatRupiah(summary.totalAllDebt)}
                     </div>
-                    <div className="mt-1 text-xs text-slate-500 sm:mt-2">
-                        Tingkat pelunasan: {collectionRate}%
+                    <div className="mt-2.5 space-y-1.5 border-t border-[#EFEAE0] pt-2 dark:border-white/10">
+                        <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#EFEAE0] dark:bg-white/10">
+                            <div
+                                className="h-full rounded-full bg-gradient-to-r from-[#164234] to-[#C8A96A] transition-all duration-500 dark:from-emerald-400 dark:to-[#E5C98E]"
+                                style={{ width: `${collectionRate}%` }}
+                            />
+                        </div>
+                        <div className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                            Tingkat pelunasan:{' '}
+                            <strong className="font-mono text-[#111815] dark:text-[#FAF7F0]">
+                                {collectionRate}%
+                            </strong>
+                        </div>
                     </div>
                 </div>
             </div>
 
             {/* Filter & Search */}
-            <div className="flex flex-col justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4 md:flex-row md:items-center">
-                <div className="relative flex-1">
-                    <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
-                    <input
-                        type="text"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                        placeholder="Cari nama petani, dusun (Cihideung, Simpang), atau no. nota..."
-                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-3 pl-9 text-sm transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
-                    />
-                </div>
+            <div className={`${luxuryStyles.card} p-3.5 sm:p-4`}>
+                <GoldHairline />
 
-                <div className="no-scrollbar flex items-center gap-1 overflow-x-auto pb-1 text-xs">
-                    {(
-                        [
-                            { id: 'all', label: 'Semua Status' },
-                            { id: 'unpaid', label: 'Belum Bayar' },
-                            { id: 'partial', label: 'Dicicil Sebagian' },
-                            { id: 'paid', label: 'Lunas' },
-                        ] as const
-                    ).map((tab) => (
-                        <button
-                            key={tab.id}
-                            type="button"
-                            onClick={() => setStatusFilter(tab.id)}
-                            className={`min-h-[34px] touch-manipulation rounded-lg px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                statusFilter === tab.id
-                                    ? 'bg-slate-900 font-semibold text-white'
-                                    : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
-                            }`}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
+                <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+                    <div className="relative flex-1">
+                        <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737B75] dark:text-[#9BA9A2]" />
+                        <input
+                            type="text"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                            placeholder="Cari nama petani, dusun (Cihideung, Simpang), komoditas, atau no. nota..."
+                            className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
+                        />
+                        {searchQuery && (
+                            <button
+                                type="button"
+                                onClick={() => setSearchQuery('')}
+                                aria-label="Hapus pencarian"
+                                className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                            >
+                                <X className="h-3.5 w-3.5" />
+                            </button>
+                        )}
+                    </div>
+
+                    <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
+                        {(
+                            [
+                                {
+                                    id: 'all',
+                                    label: 'Semua',
+                                    count: statusCounts.all,
+                                },
+                                {
+                                    id: 'unpaid',
+                                    label: 'Belum Bayar',
+                                    count: statusCounts.unpaid,
+                                },
+                                {
+                                    id: 'partial',
+                                    label: 'Dicicil',
+                                    count: statusCounts.partial,
+                                },
+                                {
+                                    id: 'paid',
+                                    label: 'Lunas',
+                                    count: statusCounts.paid,
+                                },
+                            ] as const
+                        ).map((tab) => (
+                            <button
+                                key={tab.id}
+                                type="button"
+                                onClick={() => setStatusFilter(tab.id)}
+                                className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
+                                    statusFilter === tab.id
+                                        ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
+                                        : 'bg-[#F5F1E8] text-[#4E5752] hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
+                                }`}
+                            >
+                                {tab.label} ({tab.count})
+                            </button>
+                        ))}
+                    </div>
                 </div>
             </div>
 
             {/* Mobile Card View */}
             <div className="block space-y-3 md:hidden">
                 {filteredDebts.length === 0 ? (
-                    <div className="rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500">
-                        <BookOpen className="mx-auto mb-2 h-8 w-8 text-slate-300" />
-                        <p className="text-sm font-medium text-slate-700">
+                    <div className={`${luxuryStyles.card} p-8 text-center`}>
+                        <BookOpen className="mx-auto mb-2 h-8 w-8 text-[#C8A96A]/60" />
+                        <p className="text-sm font-semibold text-[#111815] dark:text-[#FAF7F0]">
                             Tidak ada catatan bon yang sesuai
                         </p>
-                        <p className="mt-1 text-xs text-slate-400">
+                        <p className="mt-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
                             Coba sesuaikan pencarian atau filter status.
                         </p>
                     </div>
@@ -233,15 +320,15 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                         return (
                             <div
                                 key={debt.id}
-                                className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                                className={`${luxuryStyles.card} space-y-3 p-4`}
                             >
                                 <div className="flex items-start justify-between gap-2">
-                                    <div>
-                                        <h3 className="text-sm font-bold text-slate-900">
+                                    <div className="min-w-0">
+                                        <h3 className="truncate text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                             {debt.customerName}
                                         </h3>
-                                        <div className="mt-0.5 flex items-center gap-1 text-xs text-slate-500">
-                                            <MapPin className="h-3 w-3 text-slate-400" />
+                                        <div className="mt-0.5 flex flex-wrap items-center gap-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                                            <MapPin className="h-3 w-3 shrink-0 text-[#7A6234] dark:text-[#E5C98E]" />
                                             <span>
                                                 {debt.customerVillage ??
                                                     'Cikajang'}
@@ -251,7 +338,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                     <span aria-hidden="true">
                                                         ·
                                                     </span>
-                                                    <span className="font-medium text-emerald-800">
+                                                    <span className="font-medium text-[#0F3327] dark:text-emerald-300">
                                                         {debt.cropType}
                                                     </span>
                                                 </>
@@ -260,12 +347,12 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     </div>
 
                                     <span
-                                        className={`shrink-0 rounded px-2 py-0.5 text-[11px] font-semibold ${
+                                        className={`shrink-0 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
                                             isPaid
-                                                ? 'bg-emerald-100 text-emerald-800'
+                                                ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
                                                 : isPartial
-                                                  ? 'bg-amber-100 text-amber-900'
-                                                  : 'bg-rose-100 text-rose-800'
+                                                  ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                                  : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                                         }`}
                                     >
                                         {isPaid
@@ -276,22 +363,22 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     </span>
                                 </div>
 
-                                <div className="space-y-1">
+                                <div className="space-y-1.5">
                                     <div className="flex justify-between text-[11px]">
-                                        <span className="text-slate-500">
+                                        <span className="text-[#626A65] dark:text-[#9BA9A2]">
                                             Sisa Utang:
                                         </span>
-                                        <span className="font-mono text-xs font-bold text-rose-700">
+                                        <span className="font-mono text-xs font-bold text-rose-700 dark:text-rose-300">
                                             {formatRupiah(debt.remainingAmount)}
                                         </span>
                                     </div>
-                                    <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                                    <div className="h-2 w-full overflow-hidden rounded-full bg-[#EFEAE0] dark:bg-white/10">
                                         <div
-                                            className="h-2 rounded-full bg-emerald-600 transition-all"
+                                            className="h-2 rounded-full bg-gradient-to-r from-[#164234] to-[#C8A96A] transition-all dark:from-emerald-400 dark:to-[#E5C98E]"
                                             style={{ width: `${pctPaid}%` }}
                                         />
                                     </div>
-                                    <div className="flex justify-between font-mono text-[10px] text-slate-400">
+                                    <div className="flex justify-between font-mono text-[10px] text-[#737B75] dark:text-[#9BA9A2]">
                                         <span>
                                             Terbayar:{' '}
                                             {formatRupiah(debt.paidAmount)} (
@@ -304,12 +391,12 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     </div>
                                 </div>
 
-                                <div className="flex items-center justify-between border-t border-slate-100 pt-2 text-xs text-slate-500">
-                                    <div className="flex items-center gap-1 text-[11px]">
-                                        <Calendar className="h-3 w-3 text-slate-400" />
+                                <div className="flex items-center justify-between border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
+                                    <div className="flex items-center gap-1 text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                        <Calendar className="h-3 w-3 text-[#7A6234] dark:text-[#E5C98E]" />
                                         <span>
                                             Tempo:{' '}
-                                            <strong className="text-slate-800">
+                                            <strong className="text-[#111815] dark:text-[#FAF7F0]">
                                                 {debt.dueDate ?? '-'}
                                             </strong>
                                         </span>
@@ -322,7 +409,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                 onClick={() =>
                                                     openPaymentModal(debt)
                                                 }
-                                                className="min-h-[34px] touch-manipulation rounded-md bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-emerald-800 active:bg-emerald-900"
+                                                className={`${luxuryStyles.primaryBtn} min-h-[34px] px-3 py-1.5 text-xs`}
                                             >
                                                 Catat Bayar
                                             </button>
@@ -331,7 +418,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                         <button
                                             type="button"
                                             onClick={() => setHistoryDebt(debt)}
-                                            className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md p-1.5 text-slate-600 hover:bg-slate-100"
+                                            className={`${luxuryStyles.secondaryBtn} min-h-[34px] min-w-[34px] p-1.5`}
                                             title="Riwayat"
                                         >
                                             <History className="h-4 w-4" />
@@ -347,7 +434,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                             debt,
                                                         )
                                                     }
-                                                    className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-md bg-emerald-50 p-1.5 text-emerald-700 hover:bg-emerald-100"
+                                                    className="flex min-h-[34px] min-w-[34px] items-center justify-center rounded-xl border border-emerald-700/20 bg-emerald-500/12 p-1.5 text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:text-emerald-300"
                                                     title="Kirim WhatsApp"
                                                 >
                                                     <MessageCircle className="h-4 w-4" />
@@ -362,45 +449,49 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
             </div>
 
             {/* Desktop Ledger Table */}
-            <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs md:block">
+            <div className={`${luxuryStyles.card} hidden md:block`}>
+                <GoldHairline />
+
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse text-left text-sm">
                         <thead>
-                            <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-600 uppercase">
-                                <th className="px-4 py-3">
+                            <tr className={luxuryStyles.tableHeaderRow}>
+                                <th className="px-4 py-3.5">
                                     Petani &amp; Lokasi
                                 </th>
-                                <th className="px-4 py-3">
+                                <th className="px-4 py-3.5">
                                     No. Bon &amp; Tanggal
                                 </th>
-                                <th className="px-4 py-3 text-right">
+                                <th className="px-4 py-3.5 text-right">
                                     Total Bon
                                 </th>
-                                <th className="px-4 py-3 text-right">
+                                <th className="px-4 py-3.5 text-right">
                                     Sudah Dibayar
                                 </th>
-                                <th className="px-4 py-3 text-right">
+                                <th className="px-4 py-3.5 text-right">
                                     Sisa Piutang
                                 </th>
-                                <th className="px-4 py-3">Jatuh Tempo</th>
-                                <th className="px-4 py-3 text-center">
+                                <th className="px-4 py-3.5">Jatuh Tempo</th>
+                                <th className="px-4 py-3.5 text-center">
                                     Status
                                 </th>
-                                <th className="px-4 py-3 text-center">Aksi</th>
+                                <th className="px-4 py-3.5 text-center">
+                                    Aksi
+                                </th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-slate-100">
+                        <tbody className="divide-y divide-[#EFEAE0] dark:divide-white/[0.07]">
                             {filteredDebts.length === 0 ? (
                                 <tr>
                                     <td
                                         colSpan={8}
-                                        className="py-12 text-center text-slate-500"
+                                        className="py-12 text-center"
                                     >
-                                        <BookOpen className="mx-auto mb-2 h-8 w-8 text-slate-300" />
-                                        <p className="text-sm font-medium text-slate-700">
+                                        <BookOpen className="mx-auto mb-2 h-8 w-8 text-[#C8A96A]/60" />
+                                        <p className="text-sm font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                             Tidak ada catatan bon yang sesuai
                                         </p>
-                                        <p className="mt-1 text-xs text-slate-400">
+                                        <p className="mt-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
                                             Coba sesuaikan pencarian atau filter
                                             status.
                                         </p>
@@ -414,40 +505,40 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     return (
                                         <tr
                                             key={debt.id}
-                                            className="transition-colors hover:bg-slate-50/70"
+                                            className="transition-colors hover:bg-[#FAF7F1] dark:hover:bg-white/[0.03]"
                                         >
                                             <td className="px-4 py-3.5">
-                                                <div className="font-semibold text-slate-900">
+                                                <div className="font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                                     {debt.customerName}
                                                 </div>
-                                                <div className="text-xs text-slate-500">
+                                                <div className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
                                                     {debt.customerVillage ??
                                                         '-'}
                                                 </div>
                                                 {debt.cropType && (
-                                                    <div className="mt-0.5 text-[11px] font-medium text-emerald-800">
+                                                    <div className="mt-0.5 text-[11px] font-medium text-[#0F3327] dark:text-emerald-300">
                                                         {debt.cropType}
                                                     </div>
                                                 )}
                                                 {debt.customerPhone &&
                                                     debt.customerPhone !==
                                                         '-' && (
-                                                        <div className="font-mono text-[11px] text-slate-400">
+                                                        <div className="font-mono text-[11px] text-[#878E89]">
                                                             {debt.customerPhone}
                                                         </div>
                                                     )}
                                             </td>
 
                                             <td className="px-4 py-3.5 text-xs whitespace-nowrap">
-                                                <span className="block font-mono font-medium text-slate-900">
+                                                <span className="block font-mono font-medium text-[#111815] dark:text-[#FAF7F0]">
                                                     {debt.invoiceNumber}
                                                 </span>
-                                                <span className="text-[11px] text-slate-500">
+                                                <span className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                                     {debt.date}
                                                 </span>
                                                 {debt.notes && (
                                                     <div
-                                                        className="max-w-xs truncate text-[11px] text-slate-500 italic"
+                                                        className="max-w-xs truncate text-[11px] text-[#626A65] italic dark:text-[#9BA9A2]"
                                                         title={debt.notes}
                                                     >
                                                         &quot;{debt.notes}&quot;
@@ -455,11 +546,11 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                 )}
                                             </td>
 
-                                            <td className="px-4 py-3.5 text-right font-mono text-xs whitespace-nowrap text-slate-600 tabular-nums">
+                                            <td className="px-4 py-3.5 text-right font-mono text-xs whitespace-nowrap text-[#626A65] tabular-nums dark:text-[#B6C2BC]">
                                                 {formatRupiah(debt.totalAmount)}
                                             </td>
 
-                                            <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold whitespace-nowrap text-emerald-700 tabular-nums">
+                                            <td className="px-4 py-3.5 text-right font-mono text-xs font-semibold whitespace-nowrap text-emerald-700 tabular-nums dark:text-emerald-300">
                                                 {formatRupiah(debt.paidAmount)}
                                             </td>
 
@@ -467,8 +558,8 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                 <span
                                                     className={
                                                         debt.remainingAmount > 0
-                                                            ? 'text-rose-700'
-                                                            : 'text-slate-400'
+                                                            ? 'text-rose-700 dark:text-rose-300'
+                                                            : 'text-[#969D98]'
                                                     }
                                                 >
                                                     {formatRupiah(
@@ -478,8 +569,8 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                             </td>
 
                                             <td className="px-4 py-3.5 text-xs whitespace-nowrap">
-                                                <div className="flex items-center gap-1.5 text-slate-700">
-                                                    <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                                                <div className="flex items-center gap-1.5 text-[#2A322E] dark:text-[#DFDBD0]">
+                                                    <Calendar className="h-3.5 w-3.5 text-[#7A6234] dark:text-[#E5C98E]" />
                                                     <span>
                                                         {debt.dueDate ?? '-'}
                                                     </span>
@@ -488,12 +579,12 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
 
                                             <td className="px-4 py-3.5 text-center whitespace-nowrap">
                                                 <span
-                                                    className={`inline-block rounded px-2.5 py-0.5 text-xs font-semibold ${
+                                                    className={`inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${
                                                         isPaid
-                                                            ? 'bg-emerald-100 text-emerald-800'
+                                                            ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
                                                             : isPartial
-                                                              ? 'bg-amber-100 text-amber-900'
-                                                              : 'bg-rose-100 text-rose-800'
+                                                              ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                                              : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                                                     }`}
                                                 >
                                                     {isPaid
@@ -514,7 +605,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                                     debt,
                                                                 )
                                                             }
-                                                            className="rounded bg-emerald-700 px-2.5 py-1 text-xs font-semibold text-white transition-colors hover:bg-emerald-800"
+                                                            className={`${luxuryStyles.primaryBtn} px-3 py-1.5 text-xs`}
                                                             title="Catat Pembayaran Petani"
                                                         >
                                                             Catat Bayar
@@ -526,10 +617,10 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                         onClick={() =>
                                                             setHistoryDebt(debt)
                                                         }
-                                                        className="rounded p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800"
+                                                        className="rounded-lg p-1.5 text-[#626A65] transition-colors hover:bg-[#F2EDE2] hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                                                         title="Riwayat Cicilan"
                                                     >
-                                                        <History className="h-3.5 w-3.5" />
+                                                        <History className="h-4 w-4" />
                                                     </button>
 
                                                     {debt.customerPhone &&
@@ -543,10 +634,10 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                                         debt,
                                                                     )
                                                                 }
-                                                                className="rounded p-1.5 text-emerald-700 transition-colors hover:bg-emerald-50"
+                                                                className="rounded-lg p-1.5 text-emerald-700 transition-colors hover:bg-emerald-500/10 dark:text-emerald-300"
                                                                 title="Kirim Pengingat WhatsApp"
                                                             >
-                                                                <MessageCircle className="h-3.5 w-3.5" />
+                                                                <MessageCircle className="h-4 w-4" />
                                                             </button>
                                                         )}
                                                 </div>
@@ -562,14 +653,18 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
 
             {/* Record Payment Modal */}
             {activePaymentDebt && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs sm:p-4">
-                    <div className="w-full max-w-md animate-in space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-xs shadow-xl duration-150 zoom-in-95 fade-in">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <div className={luxuryStyles.modalBackdrop}>
+                    <div
+                        className={`${luxuryStyles.modalCard} w-full max-w-md animate-in space-y-4 p-5 text-xs duration-150 zoom-in-95 fade-in`}
+                    >
+                        <GoldHairline />
+
+                        <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3 dark:border-white/10">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-900">
+                                <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Catat Pembayaran Bon Petani
                                 </h3>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                     {activePaymentDebt.customerName} (
                                     {activePaymentDebt.invoiceNumber})
                                 </p>
@@ -577,14 +672,16 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             <button
                                 type="button"
                                 onClick={() => setActivePaymentDebt(null)}
-                                className="p-1 text-slate-400 hover:text-slate-600"
+                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-4 w-4" />
                             </button>
                         </div>
 
-                        <div className="space-y-1 rounded-lg bg-slate-50 p-3 font-mono">
-                            <div className="flex justify-between text-slate-600">
+                        <div
+                            className={`${luxuryStyles.subCard} space-y-1.5 p-3.5 font-mono`}
+                        >
+                            <div className="flex justify-between text-[#626A65] dark:text-[#9BA9A2]">
                                 <span>Total Bon Awal:</span>
                                 <span>
                                     {formatRupiah(
@@ -592,13 +689,13 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                     )}
                                 </span>
                             </div>
-                            <div className="flex justify-between text-slate-600">
+                            <div className="flex justify-between text-[#626A65] dark:text-[#9BA9A2]">
                                 <span>Sudah Dibayar:</span>
-                                <span className="text-emerald-700">
+                                <span className="text-emerald-700 dark:text-emerald-300">
                                     {formatRupiah(activePaymentDebt.paidAmount)}
                                 </span>
                             </div>
-                            <div className="flex justify-between border-t border-slate-200 pt-1 text-sm font-bold text-rose-700">
+                            <div className="flex justify-between border-t border-[#E5DFD2] pt-1.5 text-sm font-bold text-rose-700 dark:border-white/10 dark:text-rose-300">
                                 <span>Sisa Piutang Saat Ini:</span>
                                 <span>
                                     {formatRupiah(
@@ -613,7 +710,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             className="space-y-3"
                         >
                             <div>
-                                <label className="mb-1 block font-medium text-slate-700">
+                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                     Nominal Pembayaran Diterima (Rp) *
                                 </label>
                                 <input
@@ -628,14 +725,14 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                             Number(e.target.value),
                                         )
                                     }
-                                    className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono text-sm font-bold text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono text-sm font-bold`}
                                 />
                                 <InputError
                                     className="mt-1"
                                     message={paymentForm.errors.amount}
                                 />
 
-                                <div className="mt-1.5 flex items-center gap-2">
+                                <div className="mt-2 flex flex-wrap items-center gap-2">
                                     <button
                                         type="button"
                                         onClick={() =>
@@ -644,7 +741,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                 activePaymentDebt.remainingAmount,
                                             )
                                         }
-                                        className="rounded bg-emerald-50 px-2 py-1 text-[11px] font-semibold text-emerald-800 hover:bg-emerald-100"
+                                        className="rounded-lg border border-emerald-700/20 bg-emerald-500/12 px-2.5 py-1 text-[11px] font-semibold text-[#0F3327] transition-colors hover:bg-emerald-500/20 dark:border-emerald-400/25 dark:text-emerald-300"
                                     >
                                         Lunasi Seluruh Sisa (
                                         {formatRupiah(
@@ -665,7 +762,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                     ),
                                                 )
                                             }
-                                            className="rounded bg-slate-100 px-2 py-1 text-[11px] font-semibold text-slate-600 hover:bg-slate-200"
+                                            className={`${luxuryStyles.secondaryBtn} px-2.5 py-1 text-[11px]`}
                                         >
                                             Bayar 50%
                                         </button>
@@ -674,7 +771,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             </div>
 
                             <div>
-                                <label className="mb-1 block font-medium text-slate-700">
+                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                     Metode Pembayaran
                                 </label>
                                 <select
@@ -685,10 +782,18 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                             e.target.value as DebtPaymentMethod,
                                         )
                                     }
-                                    className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:outline-none"
+                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                 >
-                                    <option value="cash">Tunai di Toko</option>
-                                    <option value="transfer">
+                                    <option
+                                        value="cash"
+                                        className="dark:bg-[#111715]"
+                                    >
+                                        Tunai di Toko
+                                    </option>
+                                    <option
+                                        value="transfer"
+                                        className="dark:bg-[#111715]"
+                                    >
                                         Transfer Bank / QRIS
                                     </option>
                                 </select>
@@ -699,7 +804,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             </div>
 
                             <div>
-                                <label className="mb-1 block font-medium text-slate-700">
+                                <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                     Catatan Pembayaran
                                 </label>
                                 <input
@@ -712,7 +817,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                         )
                                     }
                                     placeholder="Misal: Pelunasan setelah timbang panen kentang"
-                                    className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:outline-none"
+                                    className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                 />
                             </div>
 
@@ -720,14 +825,14 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                 <button
                                     type="button"
                                     onClick={() => setActivePaymentDebt(null)}
-                                    className="min-h-[38px] rounded-lg px-3.5 py-2 text-slate-600 hover:bg-slate-100"
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={paymentForm.processing}
-                                    className="min-h-[38px] rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white shadow-xs hover:bg-emerald-800 active:bg-emerald-900 disabled:opacity-60"
+                                    className={`${luxuryStyles.primaryBtn} min-h-[38px] px-4 py-2`}
                                 >
                                     {paymentForm.processing
                                         ? 'Menyimpan...'
@@ -741,14 +846,18 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
 
             {/* Payment History Modal */}
             {historyDebt && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs sm:p-4">
-                    <div className="w-full max-w-md animate-in space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-xs shadow-xl duration-150 zoom-in-95 fade-in">
-                        <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+                <div className={luxuryStyles.modalBackdrop}>
+                    <div
+                        className={`${luxuryStyles.modalCard} w-full max-w-md animate-in space-y-4 p-5 text-xs duration-150 zoom-in-95 fade-in`}
+                    >
+                        <GoldHairline />
+
+                        <div className="flex items-center justify-between border-b border-[#EFEAE0] pb-3 dark:border-white/10">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-900">
+                                <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Riwayat Cicilan: {historyDebt.customerName}
                                 </h3>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                     No. Nota: {historyDebt.invoiceNumber}
                                     {historyDebt.cropType
                                         ? ` · ${historyDebt.cropType}`
@@ -758,7 +867,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             <button
                                 type="button"
                                 onClick={() => setHistoryDebt(null)}
-                                className="p-1 text-slate-400 hover:text-slate-600"
+                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-4 w-4" />
                             </button>
@@ -766,7 +875,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
 
                         <div className="max-h-[300px] space-y-2 overflow-y-auto">
                             {historyDebt.payments.length === 0 ? (
-                                <p className="py-6 text-center text-slate-400 italic">
+                                <p className="py-6 text-center text-[#626A65] italic dark:text-[#9BA9A2]">
                                     Belum ada pembayaran yang dicatat untuk bon
                                     ini.
                                 </p>
@@ -774,13 +883,13 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                 historyDebt.payments.map((payment) => (
                                     <div
                                         key={payment.id}
-                                        className="flex items-center justify-between rounded-lg border border-slate-100 bg-slate-50 p-2.5"
+                                        className={`${luxuryStyles.subCard} flex items-center justify-between p-3`}
                                     >
                                         <div>
-                                            <div className="font-semibold text-slate-900">
+                                            <div className="font-mono font-bold text-[#111815] dark:text-[#FAF7F0]">
                                                 {formatRupiah(payment.amount)}
                                             </div>
-                                            <div className="text-[11px] text-slate-500">
+                                            <div className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                                 {payment.date} ·{' '}
                                                 {payment.paymentMethod ===
                                                 'cash'
@@ -788,22 +897,22 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                                     : 'Transfer'}
                                             </div>
                                             {payment.note && (
-                                                <div className="text-[11px] text-slate-600 italic">
+                                                <div className="text-[11px] text-[#4E5752] italic dark:text-[#B6C2BC]">
                                                     {payment.note}
                                                 </div>
                                             )}
                                         </div>
-                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
+                                        <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                                     </div>
                                 ))
                             )}
                         </div>
 
-                        <div className="flex justify-end pt-2">
+                        <div className="flex justify-end pt-1">
                             <button
                                 type="button"
                                 onClick={() => setHistoryDebt(null)}
-                                className="min-h-[38px] rounded-lg bg-slate-100 px-4 py-2 font-medium text-slate-800 hover:bg-slate-200"
+                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-4 py-2`}
                             >
                                 Tutup
                             </button>

@@ -5,10 +5,18 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\InventoryController;
 use App\Http\Controllers\PosController;
-use App\Http\Controllers\PublicCatalogController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use Laravel\Fortify\Contracts\LoginViewResponse;
+use Symfony\Component\HttpFoundation\Response;
 
-Route::get('/', PublicCatalogController::class)->name('home');
+Route::get('/', function (Request $request): Response {
+    if ($request->user() !== null) {
+        return redirect()->route('dashboard');
+    }
+
+    return app(LoginViewResponse::class)->toResponse($request);
+})->name('home');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('dashboard', DashboardController::class)->name('dashboard');

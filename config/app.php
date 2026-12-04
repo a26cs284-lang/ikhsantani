@@ -13,7 +13,9 @@ return [
     |
     */
 
-    'name' => env('APP_NAME', 'Ikhsan Tani'),
+    'name' => in_array(env('APP_NAME'), [null, '', 'Laravel'], true)
+        ? 'IkhsanTani'
+        : env('APP_NAME'),
 
     /*
     |--------------------------------------------------------------------------

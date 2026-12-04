@@ -9,6 +9,7 @@ import {
 import type { KeyboardEvent } from 'react';
 import { useState } from 'react';
 import InputError from '@/components/input-error';
+import { luxuryStyles } from '@/components/luxury-ui';
 import PasswordInput from '@/components/password-input';
 import TextLink from '@/components/text-link';
 import { Button } from '@/components/ui/button';
@@ -24,8 +25,7 @@ type Props = {
     canResetPassword: boolean;
 };
 
-const fieldClassName =
-    'h-10 rounded-xl border-[#DDD6C8] bg-[#FCFBF8] text-sm text-[#141A17] shadow-xs transition-all duration-200 placeholder:text-[#969D98] focus-visible:border-[#0F3327] focus-visible:bg-white focus-visible:ring-[3px] focus-visible:ring-[#0F3327]/12 aria-invalid:border-red-500/80 aria-invalid:ring-red-500/15 dark:border-white/12 dark:bg-white/[0.035] dark:text-[#F5F2EB] dark:placeholder:text-[#6D7670] dark:focus-visible:border-[#D4B26E] dark:focus-visible:bg-white/[0.06] dark:focus-visible:ring-[#D4B26E]/18';
+const fieldClassName = luxuryStyles.authInput;
 
 export default function Login({ status, canResetPassword }: Props) {
     const [capsLockActive, setCapsLockActive] = useState(false);
@@ -78,7 +78,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                         autoFocus
                                         tabIndex={1}
                                         autoComplete="email"
-                                        placeholder="name@company.com"
+                                        placeholder="email@ikhsantani.id"
                                         aria-invalid={Boolean(errors.email)}
                                         className={`pl-10 ${fieldClassName}`}
                                     />

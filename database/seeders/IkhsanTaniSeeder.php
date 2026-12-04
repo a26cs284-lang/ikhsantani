@@ -18,7 +18,7 @@ use Illuminate\Database\Seeder;
 class IkhsanTaniSeeder extends Seeder
 {
     /**
-     * Seed data awal Toko Obat Tanaman Ikhsan Tani sesuai dokumen & prototype.
+     * Seed data awal IkhsanTani sesuai dokumen & prototype.
      */
     public function run(): void
     {
@@ -28,7 +28,7 @@ class IkhsanTaniSeeder extends Seeder
         StoreSetting::query()->updateOrCreate(
             ['phone' => '085860274675'],
             [
-                'name' => 'Toko Obat Tanaman Ikhsan Tani',
+                'name' => 'IkhsanTani',
                 'owner_name' => 'Bapak Usman Nasution',
                 'email' => 'Usmannasution141@gmail.com',
                 'address' => 'Kp. Cihideung Sasak, Desa Simpang, Kec. Cikajang, Kab. Garut, Jawa Barat',

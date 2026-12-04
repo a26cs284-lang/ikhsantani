@@ -99,7 +99,7 @@ class InventoryController extends Controller
 
     public function export(): StreamedResponse
     {
-        $filename = 'Daftar_Stok_Toko_Ikhsan_Tani_'.now()->format('Y-m-d').'.csv';
+        $filename = 'Daftar_Stok_IkhsanTani_'.now()->format('Y-m-d').'.csv';
         $products = Product::query()->orderBy('name')->get();
 
         return response()->streamDownload(function () use ($products): void {

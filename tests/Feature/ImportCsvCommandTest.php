@@ -48,7 +48,7 @@ test('app:import-csv imports relational csv tables with nullable columns, custom
         writeCsvTable($dir, 'store_settings', [
             'id', 'name', 'owner_name', 'phone', 'email', 'address', 'business_hours',
         ], [
-            [1, 'Ikhsan Tani', 'Pak Ikhsan', '08123456789', 'owner@ikhsantani.test', 'Cikajang, Garut', '07:00 - 17:00 WIB'],
+            [1, 'IkhsanTani', 'Pak Ikhsan', '08123456789', 'owner@ikhsantani.test', 'Cikajang, Garut', '07:00 - 17:00 WIB'],
         ]);
 
         writeCsvTable($dir, 'products', [

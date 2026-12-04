@@ -3,6 +3,7 @@ import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileCo
 import DeleteUser from '@/components/delete-user';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { luxuryStyles } from '@/components/luxury-ui';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -34,16 +35,21 @@ export default function Profile() {
                     options={{
                         preserveScroll: true,
                     }}
-                    className="space-y-6"
+                    className="space-y-5"
                 >
                     {({ processing, errors }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="name">Name</Label>
+                                <Label
+                                    htmlFor="name"
+                                    className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
+                                >
+                                    Name
+                                </Label>
 
                                 <Input
                                     id="name"
-                                    className="mt-1 block w-full"
+                                    className={luxuryStyles.authInput}
                                     defaultValue={auth.user.name}
                                     name="name"
                                     required
@@ -52,18 +58,23 @@ export default function Profile() {
                                 />
 
                                 <InputError
-                                    className="mt-2"
+                                    className="mt-1"
                                     message={errors.name}
                                 />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="email">Email address</Label>
+                                <Label
+                                    htmlFor="email"
+                                    className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
+                                >
+                                    Email address
+                                </Label>
 
                                 <Input
                                     id="email"
                                     type="email"
-                                    className="mt-1 block w-full"
+                                    className={luxuryStyles.authInput}
                                     defaultValue={auth.user.email}
                                     name="email"
                                     required
@@ -72,15 +83,16 @@ export default function Profile() {
                                 />
 
                                 <InputError
-                                    className="mt-2"
+                                    className="mt-1"
                                     message={errors.email}
                                 />
                             </div>
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-4 pt-1">
                                 <Button
                                     disabled={processing}
                                     data-test="update-profile-button"
+                                    className={`${luxuryStyles.primaryBtn} h-10 px-5 text-sm`}
                                 >
                                     Save
                                 </Button>

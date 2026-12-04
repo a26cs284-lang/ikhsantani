@@ -2,13 +2,14 @@ import { Link, usePage } from '@inertiajs/react';
 import {
     BookOpen,
     ChevronDown,
-    ExternalLink,
     LayoutDashboard,
+    Moon,
     Package,
     ShoppingCart,
     Sparkles,
-    Store,
+    Sun,
 } from 'lucide-react';
+import AppLogoIcon from '@/components/app-logo-icon';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
     DropdownMenu,
@@ -16,22 +17,24 @@ import {
     DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { UserMenuContent } from '@/components/user-menu-content';
+import { useAppearance } from '@/hooks/use-appearance';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
-import { dashboard, home, login } from '@/routes';
+import { resolveAppName } from '@/lib/utils';
+import { dashboard } from '@/routes';
 import advisories from '@/routes/advisories';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
 import pos from '@/routes/pos';
 
-type NavbarProps = {
-    mode: 'admin' | 'public';
-};
-
-export function IkhsanTaniNavbar({ mode }: NavbarProps) {
-    const { auth, navCounts } = usePage().props;
+export function IkhsanTaniNavbar() {
+    const { auth, name, navCounts } = usePage().props;
     const { isCurrentOrParentUrl, isCurrentUrl } = useCurrentUrl();
+    const { resolvedAppearance, updateAppearance } = useAppearance();
     const getInitials = useInitials();
+
+    const appName = resolveAppName(name);
+    const isDark = resolvedAppearance === 'dark';
 
     const lowStockCount = navCounts?.lowStockCount ?? 0;
     const unpaidDebtCount = navCounts?.unpaidDebtCount ?? 0;
@@ -42,30 +45,84 @@ export function IkhsanTaniNavbar({ mode }: NavbarProps) {
     const isDebts = isCurrentOrParentUrl(debts.index());
     const isAdvisories = isCurrentOrParentUrl(advisories.index());
 
+    const navItems = [
+        {
+            label: 'Ringkasan',
+            mobileLabel: 'Ringkasan',
+            href: dashboard(),
+            active: isDashboard,
+            icon: LayoutDashboard,
+            badge: 0,
+            badgeTone: 'amber' as const,
+        },
+        {
+            label: 'Stok & Harga',
+            mobileLabel: 'Stok',
+            href: inventory.index(),
+            active: isInventory,
+            icon: Package,
+            badge: lowStockCount,
+            badgeTone: 'amber' as const,
+        },
+        {
+            label: 'Kasir & Bon',
+            mobileLabel: 'Kasir',
+            href: pos.index(),
+            active: isPos,
+            icon: ShoppingCart,
+            badge: 0,
+            badgeTone: 'amber' as const,
+        },
+        {
+            label: 'Buku Utang',
+            mobileLabel: 'Utang',
+            href: debts.index(),
+            active: isDebts,
+            icon: BookOpen,
+            badge: unpaidDebtCount,
+            badgeTone: 'rose' as const,
+        },
+        {
+            label: 'Solusi Hama',
+            mobileLabel: 'Hama',
+            href: advisories.index(),
+            active: isAdvisories,
+            icon: Sparkles,
+            badge: 0,
+            badgeTone: 'amber' as const,
+        },
+    ];
+
     return (
         <>
-            <header className="no-print sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-md transition-all">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                    <div className="flex h-16 items-center justify-between gap-4">
-                        {/* Zone 1: Brand Wordmark & Local Trust */}
+            <header className="no-print sticky top-0 z-40 border-b border-[#E5DFD2]/90 bg-[#FCFBF8]/90 backdrop-blur-xl transition-colors duration-300 dark:border-white/10 dark:bg-[#0B1411]/90">
+                {/* Subtle champagne-gold top hairline */}
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none h-[2px] w-full bg-gradient-to-r from-transparent via-[#C8A96A]/65 to-transparent"
+                />
+
+                <div className="mx-auto max-w-7xl px-3.5 sm:px-6 lg:px-8">
+                    <div className="flex h-16 items-center justify-between gap-3">
+                        {/* Zone 1: Brand Wordmark */}
                         <div className="flex shrink-0 items-center gap-3">
                             <Link
-                                href={mode === 'admin' ? dashboard() : home()}
-                                className="-m-1 flex items-center gap-2.5 rounded-lg p-1 text-left transition-opacity hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600"
+                                href={dashboard()}
+                                className="group -m-1 flex items-center gap-2.5 rounded-xl p-1 text-left transition-opacity hover:opacity-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F3327]/30 dark:focus-visible:ring-[#D4B26E]/40"
                             >
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-700 text-white shadow-xs">
-                                    <Store className="h-5 w-5 text-emerald-100" />
+                                <div className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-[#C8A96A]/35 bg-[#0B1B15] shadow-[0_6px_18px_-6px_rgba(11,27,21,0.55)] transition-transform duration-200 group-hover:scale-[1.03] dark:bg-white/[0.06]">
+                                    <AppLogoIcon className="size-4.5 fill-current text-[#E8D2A0]" />
                                 </div>
                                 <div>
                                     <div className="flex items-center gap-1.5">
-                                        <span className="block text-base leading-tight font-bold tracking-tight whitespace-nowrap text-slate-900">
-                                            Ikhsan Tani
+                                        <span className="block text-sm leading-tight font-bold tracking-tight whitespace-nowrap text-[#111815] sm:text-base dark:text-[#FAF7F0]">
+                                            {appName}
                                         </span>
-                                        <span className="hidden rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-semibold tracking-wider text-emerald-800 uppercase sm:inline-block">
+                                        <span className="hidden rounded-full border border-[#C8A96A]/35 bg-[#C8A96A]/12 px-2 py-0.5 text-[9px] font-semibold tracking-[0.14em] text-[#7A6234] uppercase sm:inline-block dark:border-[#C8A96A]/30 dark:text-[#E5C98E]">
                                             Cikajang
                                         </span>
                                     </div>
-                                    <span className="block text-[11px] leading-tight font-medium whitespace-nowrap text-slate-500">
+                                    <span className="block text-[10px] leading-tight font-medium tracking-[0.06em] whitespace-nowrap text-[#626A65] dark:text-[#9BA9A2]">
                                         Obat Tanaman &amp; Pupuk
                                     </span>
                                 </div>
@@ -73,324 +130,206 @@ export function IkhsanTaniNavbar({ mode }: NavbarProps) {
                         </div>
 
                         {/* Zone 2: Desktop Navigation Links */}
-                        <nav className="hidden items-center gap-1 text-sm font-medium text-slate-600 lg:flex">
-                            {mode === 'admin' ? (
-                                <>
-                                    <Link
-                                        href={dashboard()}
-                                        prefetch
-                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors ${
-                                            isDashboard
-                                                ? 'bg-emerald-50 font-semibold text-emerald-800'
-                                                : 'hover:bg-slate-100 hover:text-slate-900'
-                                        }`}
-                                    >
-                                        <LayoutDashboard className="h-4 w-4 text-emerald-700" />
-                                        <span>Ringkasan</span>
-                                    </Link>
+                        <nav className="hidden items-center gap-1 rounded-xl border border-[#E6DFD2]/80 bg-[#F5F1E8]/75 p-1 text-xs font-medium lg:flex dark:border-white/10 dark:bg-white/[0.035]">
+                            {navItems.map((item) => {
+                                const Icon = item.icon;
 
+                                return (
                                     <Link
-                                        href={inventory.index()}
+                                        key={item.label}
+                                        href={item.href}
                                         prefetch
-                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors ${
-                                            isInventory
-                                                ? 'bg-emerald-50 font-semibold text-emerald-800'
-                                                : 'hover:bg-slate-100 hover:text-slate-900'
+                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-all duration-150 ${
+                                            item.active
+                                                ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/30 dark:bg-[#C8A96A]/18 dark:text-[#E8D2A0]'
+                                                : 'text-[#4E5752] hover:bg-white/80 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/[0.06] dark:hover:text-[#FAF7F0]'
                                         }`}
                                     >
-                                        <Package className="h-4 w-4 text-emerald-700" />
-                                        <span>Stok &amp; Harga</span>
-                                        {lowStockCount > 0 && (
-                                            <span className="ml-1 rounded bg-amber-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-amber-800">
-                                                {lowStockCount}
+                                        <Icon
+                                            className={`h-3.5 w-3.5 ${
+                                                item.active
+                                                    ? 'text-[#E5C98E]'
+                                                    : 'text-[#1D5B45] dark:text-[#C8A96A]/80'
+                                            }`}
+                                        />
+                                        <span>{item.label}</span>
+                                        {item.badge > 0 && (
+                                            <span
+                                                className={`ml-0.5 rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none font-bold ${
+                                                    item.badgeTone === 'rose'
+                                                        ? 'bg-rose-500/15 text-rose-700 dark:bg-rose-400/20 dark:text-rose-300'
+                                                        : 'bg-amber-500/20 text-amber-800 dark:bg-amber-400/20 dark:text-amber-300'
+                                                }`}
+                                            >
+                                                {item.badge}
                                             </span>
                                         )}
                                     </Link>
-
-                                    <Link
-                                        href={pos.index()}
-                                        prefetch
-                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors ${
-                                            isPos
-                                                ? 'bg-emerald-50 font-semibold text-emerald-800'
-                                                : 'hover:bg-slate-100 hover:text-slate-900'
-                                        }`}
-                                    >
-                                        <ShoppingCart className="h-4 w-4 text-emerald-700" />
-                                        <span>Kasir &amp; Bon</span>
-                                    </Link>
-
-                                    <Link
-                                        href={debts.index()}
-                                        prefetch
-                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors ${
-                                            isDebts
-                                                ? 'bg-emerald-50 font-semibold text-emerald-800'
-                                                : 'hover:bg-slate-100 hover:text-slate-900'
-                                        }`}
-                                    >
-                                        <BookOpen className="h-4 w-4 text-emerald-700" />
-                                        <span>Buku Utang</span>
-                                        {unpaidDebtCount > 0 && (
-                                            <span className="ml-1 rounded bg-rose-100 px-1.5 py-0.5 font-mono text-[11px] font-bold text-rose-800">
-                                                {unpaidDebtCount}
-                                            </span>
-                                        )}
-                                    </Link>
-
-                                    <Link
-                                        href={advisories.index()}
-                                        prefetch
-                                        className={`flex shrink-0 items-center gap-1.5 rounded-lg px-3 py-1.5 whitespace-nowrap transition-colors ${
-                                            isAdvisories
-                                                ? 'bg-emerald-50 font-semibold text-emerald-800'
-                                                : 'hover:bg-slate-100 hover:text-slate-900'
-                                        }`}
-                                    >
-                                        <Sparkles className="h-4 w-4 text-emerald-700" />
-                                        <span>Solusi Hama</span>
-                                    </Link>
-                                </>
-                            ) : (
-                                <span className="rounded-md bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-500">
-                                    Katalog Publik untuk Petani Cikajang &amp;
-                                    Sekitarnya
-                                </span>
-                            )}
+                                );
+                            })}
                         </nav>
 
-                        {/* Zone 3: Primary Action & Mode Switcher */}
+                        {/* Zone 3: Theme Toggle, Primary CTA & User Menu */}
                         <div className="flex shrink-0 items-center gap-2">
-                            {mode === 'admin' ? (
-                                <>
-                                    <Link
-                                        href={home()}
-                                        className="flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1.5 rounded-lg bg-slate-100 px-3 py-2 text-xs font-medium whitespace-nowrap text-slate-700 transition-colors hover:bg-slate-200"
-                                        title="Buka tampilan katalog web untuk petani"
-                                    >
-                                        <ExternalLink className="h-3.5 w-3.5 text-slate-500" />
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    updateAppearance(isDark ? 'light' : 'dark')
+                                }
+                                aria-label={
+                                    isDark
+                                        ? 'Ganti ke mode terang'
+                                        : 'Ganti ke mode gelap'
+                                }
+                                title={
+                                    isDark
+                                        ? 'Ganti ke mode terang'
+                                        : 'Ganti ke mode gelap'
+                                }
+                                className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2.5 text-xs font-medium text-[#3F4743] shadow-2xs transition-all hover:border-[#C8A96A]/60 hover:text-[#111815] focus-visible:ring-2 focus-visible:ring-[#0F3327]/20 focus-visible:outline-none dark:border-white/12 dark:bg-white/[0.05] dark:text-[#CFCAC0] dark:hover:border-[#D4B26E]/45 dark:hover:text-[#FAF7F0]"
+                            >
+                                {isDark ? (
+                                    <>
+                                        <Sun className="size-3.5 text-[#E5C98E]" />
                                         <span className="hidden sm:inline">
-                                            Katalog Petani
+                                            Light
                                         </span>
-                                    </Link>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Moon className="size-3.5 text-[#0F3327]" />
+                                        <span className="hidden sm:inline">
+                                            Dark
+                                        </span>
+                                    </>
+                                )}
+                            </button>
 
-                                    <Link
-                                        href={pos.index()}
-                                        className="flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1.5 rounded-lg bg-emerald-700 px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-emerald-800 active:bg-emerald-900"
+                            <Link
+                                href={pos.index()}
+                                className="hidden min-h-[36px] shrink-0 touch-manipulation items-center gap-1.5 rounded-xl border border-[#0F3327]/15 bg-gradient-to-b from-[#164234] to-[#0C281F] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#FAF7F0] shadow-[0_8px_20px_-8px_rgba(12,40,31,0.55)] transition-all hover:from-[#1B4E3E] hover:to-[#0F3327] active:scale-[0.99] sm:flex dark:border-[#DFC180]/30 dark:from-[#E1C382] dark:to-[#C49F57] dark:text-[#0C1410] dark:hover:from-[#E9CE93] dark:hover:to-[#CEAA63]"
+                            >
+                                <ShoppingCart className="h-3.5 w-3.5" />
+                                <span>Transaksi Kasir</span>
+                            </Link>
+
+                            {auth.user && (
+                                <DropdownMenu>
+                                    <DropdownMenuTrigger asChild>
+                                        <button
+                                            type="button"
+                                            className="flex h-9 items-center gap-1.5 rounded-xl border border-[#DFD8CA] bg-white/90 px-2 py-1 text-xs font-medium text-[#2A322E] shadow-2xs transition-colors hover:border-[#C8A96A]/55 hover:bg-white dark:border-white/12 dark:bg-white/[0.05] dark:text-[#F4F1EA] dark:hover:bg-white/[0.08]"
+                                            title={auth.user.name}
+                                        >
+                                            <Avatar className="h-6 w-6 rounded-full">
+                                                <AvatarFallback className="bg-[#0B1B15] text-[10px] font-bold text-[#E8D2A0] dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]">
+                                                    {getInitials(
+                                                        auth.user.name,
+                                                    )}
+                                                </AvatarFallback>
+                                            </Avatar>
+                                            <ChevronDown className="h-3.5 w-3.5 text-[#737B75] dark:text-[#9BA9A2]" />
+                                        </button>
+                                    </DropdownMenuTrigger>
+                                    <DropdownMenuContent
+                                        className="w-56"
+                                        align="end"
                                     >
-                                        <ShoppingCart className="h-3.5 w-3.5" />
-                                        <span>Transaksi Kasir</span>
-                                    </Link>
-
-                                    {auth.user && (
-                                        <DropdownMenu>
-                                            <DropdownMenuTrigger asChild>
-                                                <button
-                                                    type="button"
-                                                    className="flex min-h-[40px] items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2 py-1 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-50"
-                                                    title={auth.user.name}
-                                                >
-                                                    <Avatar className="h-6 w-6 rounded-full">
-                                                        <AvatarFallback className="bg-emerald-100 text-[10px] font-bold text-emerald-800">
-                                                            {getInitials(
-                                                                auth.user.name,
-                                                            )}
-                                                        </AvatarFallback>
-                                                    </Avatar>
-                                                    <ChevronDown className="h-3.5 w-3.5 text-slate-400" />
-                                                </button>
-                                            </DropdownMenuTrigger>
-                                            <DropdownMenuContent
-                                                className="w-56"
-                                                align="end"
-                                            >
-                                                <UserMenuContent
-                                                    user={auth.user}
-                                                />
-                                            </DropdownMenuContent>
-                                        </DropdownMenu>
-                                    )}
-                                </>
-                            ) : (
-                                <Link
-                                    href={auth.user ? dashboard() : login()}
-                                    className="flex min-h-[40px] shrink-0 touch-manipulation items-center gap-1.5 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-slate-800 active:bg-black"
-                                >
-                                    <Store className="h-3.5 w-3.5" />
-                                    <span>Masuk Kasir Toko</span>
-                                </Link>
+                                        <UserMenuContent user={auth.user} />
+                                    </DropdownMenuContent>
+                                </DropdownMenu>
                             )}
                         </div>
                     </div>
 
                     {/* Tablet Tab Bar (sm to md) */}
-                    {mode === 'admin' && (
-                        <div className="no-scrollbar hidden items-center gap-1.5 overflow-x-auto border-t border-slate-100 py-2.5 text-xs sm:flex lg:hidden">
+                    <div className="no-scrollbar hidden items-center gap-1.5 overflow-x-auto border-t border-[#E6DFD2]/70 py-2.5 text-xs sm:flex lg:hidden dark:border-white/10">
+                        {navItems.map((item) => (
                             <Link
-                                href={dashboard()}
-                                className={`rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                    isDashboard
-                                        ? 'bg-emerald-700 font-semibold text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
+                                key={item.label}
+                                href={item.href}
+                                className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
+                                    item.active
+                                        ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] dark:border dark:border-[#C8A96A]/30 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
+                                        : 'text-[#4E5752] hover:bg-[#F2EDE2] dark:text-[#9BA9A2] dark:hover:bg-white/[0.06]'
                                 }`}
                             >
-                                Ringkasan
-                            </Link>
-                            <Link
-                                href={inventory.index()}
-                                className={`flex items-center gap-1 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                    isInventory
-                                        ? 'bg-emerald-700 font-semibold text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
-                                }`}
-                            >
-                                <span>Stok &amp; Harga</span>
-                                {lowStockCount > 0 && (
-                                    <span className="rounded bg-amber-400 px-1 py-0.5 text-[10px] font-bold text-amber-950">
-                                        {lowStockCount}
+                                <span>{item.label}</span>
+                                {item.badge > 0 && (
+                                    <span
+                                        className={`rounded-full px-1.5 py-0.5 font-mono text-[10px] leading-none font-bold ${
+                                            item.badgeTone === 'rose'
+                                                ? 'bg-rose-500/20 text-rose-700 dark:text-rose-300'
+                                                : 'bg-amber-500/25 text-amber-800 dark:text-amber-300'
+                                        }`}
+                                    >
+                                        {item.badge}
                                     </span>
                                 )}
                             </Link>
-                            <Link
-                                href={pos.index()}
-                                className={`rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                    isPos
-                                        ? 'bg-emerald-700 font-semibold text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
-                                }`}
-                            >
-                                Kasir &amp; Bon
-                            </Link>
-                            <Link
-                                href={debts.index()}
-                                className={`flex items-center gap-1 rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                    isDebts
-                                        ? 'bg-emerald-700 font-semibold text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
-                                }`}
-                            >
-                                <span>Buku Utang</span>
-                                {unpaidDebtCount > 0 && (
-                                    <span className="rounded bg-rose-400 px-1 py-0.5 text-[10px] font-bold text-rose-950">
-                                        {unpaidDebtCount}
-                                    </span>
-                                )}
-                            </Link>
-                            <Link
-                                href={advisories.index()}
-                                className={`rounded-md px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
-                                    isAdvisories
-                                        ? 'bg-emerald-700 font-semibold text-white'
-                                        : 'text-slate-600 hover:bg-slate-100'
-                                }`}
-                            >
-                                Solusi Hama
-                            </Link>
-                        </div>
-                    )}
+                        ))}
+                    </div>
                 </div>
             </header>
 
             {/* Mobile Bottom Navigation Bar */}
-            {mode === 'admin' ? (
-                <nav className="no-print safe-bottom fixed right-0 bottom-0 left-0 z-40 border-t border-slate-200 bg-white/95 px-2 py-1.5 shadow-lg backdrop-blur-md sm:hidden">
-                    <div className="grid grid-cols-5 gap-1">
-                        <Link
-                            href={dashboard()}
-                            className={`flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
-                                isDashboard
-                                    ? 'font-bold text-emerald-700'
-                                    : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <LayoutDashboard className="h-5 w-5" />
-                            <span className="mt-0.5 text-[10px] leading-tight">
-                                Ringkasan
-                            </span>
-                        </Link>
+            <nav className="no-print safe-bottom fixed right-0 bottom-0 left-0 z-40 border-t border-[#E5DFD2] bg-[#FCFBF8]/95 px-2 py-1.5 shadow-[0_-10px_30px_-15px_rgba(11,27,21,0.18)] backdrop-blur-xl sm:hidden dark:border-white/10 dark:bg-[#0B1411]/95">
+                <div className="grid grid-cols-5 gap-1">
+                    {navItems.map((item) => {
+                        const Icon = item.icon;
+                        const isCenterPos = item.mobileLabel === 'Kasir';
 
-                        <Link
-                            href={inventory.index()}
-                            className={`relative flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
-                                isInventory
-                                    ? 'font-bold text-emerald-700'
-                                    : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <Package className="h-5 w-5" />
-                            <span className="mt-0.5 text-[10px] leading-tight">
-                                Stok
-                            </span>
-                            {lowStockCount > 0 && (
-                                <span className="absolute top-0.5 right-3 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500 font-mono text-[9px] font-bold text-white">
-                                    {lowStockCount}
+                        if (isCenterPos) {
+                            return (
+                                <Link
+                                    key={item.label}
+                                    href={item.href}
+                                    className={`flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
+                                        item.active
+                                            ? 'font-bold text-[#0F3327] dark:text-[#E5C98E]'
+                                            : 'text-[#4E5752] hover:text-[#111815] dark:text-[#9BA9A2]'
+                                    }`}
+                                >
+                                    <div className="-mt-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A96A]/40 bg-gradient-to-b from-[#164234] to-[#0C281F] text-[#FAF7F0] shadow-md dark:from-[#E1C382] dark:to-[#C49F57] dark:text-[#0C1410]">
+                                        <Icon className="h-4 w-4" />
+                                    </div>
+                                    <span className="mt-0.5 text-[10px] leading-tight font-semibold">
+                                        {item.mobileLabel}
+                                    </span>
+                                </Link>
+                            );
+                        }
+
+                        return (
+                            <Link
+                                key={item.label}
+                                href={item.href}
+                                className={`relative flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
+                                    item.active
+                                        ? 'font-bold text-[#0F3327] dark:text-[#E5C98E]'
+                                        : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
+                                }`}
+                            >
+                                <Icon className="h-5 w-5" />
+                                <span className="mt-0.5 text-[10px] leading-tight">
+                                    {item.mobileLabel}
                                 </span>
-                            )}
-                        </Link>
-
-                        <Link
-                            href={pos.index()}
-                            className={`flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
-                                isPos
-                                    ? 'font-bold text-emerald-700'
-                                    : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <div className="-mt-2 flex h-8 w-8 items-center justify-center rounded-full bg-emerald-700 text-white shadow-md">
-                                <ShoppingCart className="h-4 w-4" />
-                            </div>
-                            <span className="mt-0.5 text-[10px] leading-tight font-semibold">
-                                Kasir
-                            </span>
-                        </Link>
-
-                        <Link
-                            href={debts.index()}
-                            className={`relative flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
-                                isDebts
-                                    ? 'font-bold text-emerald-700'
-                                    : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <BookOpen className="h-5 w-5" />
-                            <span className="mt-0.5 text-[10px] leading-tight">
-                                Utang
-                            </span>
-                            {unpaidDebtCount > 0 && (
-                                <span className="absolute top-0.5 right-3 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 font-mono text-[9px] font-bold text-white">
-                                    {unpaidDebtCount}
-                                </span>
-                            )}
-                        </Link>
-
-                        <Link
-                            href={advisories.index()}
-                            className={`flex touch-manipulation flex-col items-center justify-center rounded-lg py-1 transition-colors ${
-                                isAdvisories
-                                    ? 'font-bold text-emerald-700'
-                                    : 'text-slate-500 hover:text-slate-800'
-                            }`}
-                        >
-                            <Sparkles className="h-5 w-5" />
-                            <span className="mt-0.5 text-[10px] leading-tight">
-                                Hama
-                            </span>
-                        </Link>
-                    </div>
-                </nav>
-            ) : (
-                <div className="no-print fixed right-0 bottom-0 left-0 z-40 flex items-center justify-between border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-lg backdrop-blur-md sm:hidden">
-                    <span className="text-xs font-medium text-slate-600">
-                        Katalog Petani Ikhsan Tani
-                    </span>
-                    <Link
-                        href={auth.user ? dashboard() : login()}
-                        className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white shadow-xs"
-                    >
-                        Masuk Kasir
-                    </Link>
+                                {item.badge > 0 && (
+                                    <span
+                                        className={`absolute top-0.5 right-3 flex h-4 min-w-4 items-center justify-center rounded-full px-1 font-mono text-[9px] font-bold text-white ${
+                                            item.badgeTone === 'rose'
+                                                ? 'bg-rose-500'
+                                                : 'bg-amber-500'
+                                        }`}
+                                    >
+                                        {item.badge}
+                                    </span>
+                                )}
+                            </Link>
+                        );
+                    })}
                 </div>
-            )}
+            </nav>
         </>
     );
 }

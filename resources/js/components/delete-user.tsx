@@ -3,6 +3,7 @@ import { useRef } from 'react';
 import ProfileController from '@/actions/App/Http/Controllers/Settings/ProfileController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { luxuryStyles } from '@/components/luxury-ui';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import {
@@ -20,16 +21,16 @@ export default function DeleteUser() {
     const passwordInput = useRef<HTMLInputElement>(null);
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 border-t border-[#EFEAE0] pt-8 dark:border-white/10">
             <Heading
                 variant="small"
                 title="Delete account"
                 description="Delete your account and all of its resources"
             />
-            <div className="space-y-4 rounded-lg border border-red-100 bg-red-50 p-4 dark:border-red-200/10 dark:bg-red-700/10">
-                <div className="relative space-y-0.5 text-red-600 dark:text-red-100">
-                    <p className="font-medium">Warning</p>
-                    <p className="text-sm">
+            <div className="space-y-4 rounded-xl border border-rose-500/20 bg-rose-500/8 p-4 dark:border-rose-400/20 dark:bg-rose-500/10">
+                <div className="relative space-y-0.5 text-rose-700 dark:text-rose-200">
+                    <p className="text-sm font-semibold">Warning</p>
+                    <p className="text-xs sm:text-sm">
                         Please proceed with caution, this cannot be undone.
                     </p>
                 </div>
@@ -39,11 +40,12 @@ export default function DeleteUser() {
                         <Button
                             variant="destructive"
                             data-test="delete-user-button"
+                            className="rounded-xl"
                         >
                             Delete account
                         </Button>
                     </DialogTrigger>
-                    <DialogContent>
+                    <DialogContent className="rounded-2xl border border-[#C8A96A]/25 bg-white/98 dark:border-white/12 dark:bg-[#111715]">
                         <DialogTitle>
                             Are you sure you want to delete your account?
                         </DialogTitle>
@@ -79,6 +81,7 @@ export default function DeleteUser() {
                                             ref={passwordInput}
                                             placeholder="Password"
                                             autoComplete="current-password"
+                                            className={luxuryStyles.authInput}
                                         />
 
                                         <InputError message={errors.password} />
@@ -91,6 +94,7 @@ export default function DeleteUser() {
                                                 onClick={() =>
                                                     resetAndClearErrors()
                                                 }
+                                                className="rounded-xl"
                                             >
                                                 Cancel
                                             </Button>
@@ -100,6 +104,7 @@ export default function DeleteUser() {
                                             variant="destructive"
                                             disabled={processing}
                                             asChild
+                                            className="rounded-xl"
                                         >
                                             <button
                                                 type="submit"

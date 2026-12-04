@@ -28,7 +28,7 @@ class ImportStoreCsvCommand extends Command
      *
      * @var string
      */
-    protected $description = 'Import Ikhsan Tani CSV datasets per table with validation and PostgreSQL sequence reset';
+    protected $description = 'Import IkhsanTani CSV datasets per table with validation and PostgreSQL sequence reset';
 
     /**
      * Ordered list of tables respecting foreign key dependencies.

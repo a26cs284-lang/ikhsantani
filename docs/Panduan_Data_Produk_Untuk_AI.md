@@ -7,7 +7,7 @@ Dokumen ini menjadi acuan bersama tim **Fullstack**, **Data Science (DS)**, dan 
 - `product_info_source` (Sumber Referensi Resmi Pengisian oleh DS)
 
 > [!IMPORTANT]
-> Toko Ikhsan Tani murni menjual produk kemasan pabrikan jadi (tidak meracik obat, tidak menetapkan dosis, dan tidak menggunakan kode lokasi rak). Oleh karena itu, kolom `usage_dosage` dan `location_bin` **dihapus total** dari aplikasi, database, maupun panduan CSV ini.
+> IkhsanTani murni menjual produk kemasan pabrikan jadi (tidak meracik obat, tidak menetapkan dosis, dan tidak menggunakan kode lokasi rak). Oleh karena itu, kolom `usage_dosage` dan `location_bin` **dihapus total** dari aplikasi, database, maupun panduan CSV ini.
 
 ---
 

@@ -17,6 +17,11 @@ import {
 import type { FormEvent } from 'react';
 import { useMemo, useState } from 'react';
 import InputError from '@/components/input-error';
+import {
+    GoldHairline,
+    LuxuryPageHeader,
+    luxuryStyles,
+} from '@/components/luxury-ui';
 import { formatIndonesianToday, formatRupiah } from '@/lib/format';
 import inventory from '@/routes/inventory';
 import type { Product, ProductCategory } from '@/types';
@@ -100,6 +105,22 @@ export default function InventoryIndex({
     });
 
     const categoryTabs = useMemo(() => ['Semua', ...categories], [categories]);
+
+    const stockSummary = useMemo(() => {
+        let lowCount = 0;
+        let outCount = 0;
+        for (const p of products) {
+            if (p.stock === 0) outCount++;
+            if (p.stock <= p.minStock) lowCount++;
+        }
+
+        return {
+            total: products.length,
+            lowCount,
+            outCount,
+            healthyCount: Math.max(0, products.length - lowCount),
+        };
+    }, [products]);
 
     const openAddModal = () => {
         form.clearErrors();
@@ -213,73 +234,122 @@ export default function InventoryIndex({
             <div
                 className={
                     isPrintPriceListOpen
-                        ? 'no-print space-y-4 sm:space-y-6'
-                        : 'space-y-4 sm:space-y-6'
+                        ? 'no-print space-y-5 sm:space-y-6'
+                        : 'space-y-5 sm:space-y-6'
                 }
             >
-                {/* Header Section */}
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                    <div>
-                        <h1 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                            Pencatatan Stok &amp; Harga Resmi
-                        </h1>
-                        <p className="mt-0.5 text-xs text-slate-500">
-                            Mencegah kesalahan harga dan memantau stok sarana
-                            pertanian secara transparan.
-                        </p>
-                    </div>
+                {/* Signature Luxury Page Header */}
+                <LuxuryPageHeader
+                    eyebrow="Manajemen Katalog & Harga"
+                    title="Pencatatan Stok & Harga Resmi"
+                    description="Mencegah kesalahan harga dan memantau stok sarana pertanian secara transparan di etalase toko."
+                    actions={
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => setIsPrintPriceListOpen(true)}
+                                className={`${luxuryStyles.heroGhostBtn} min-h-[40px] touch-manipulation px-3.5 py-2 text-xs whitespace-nowrap`}
+                                title="Cetak daftar harga resmi toko"
+                            >
+                                <Printer className="h-3.5 w-3.5 text-[#E5C98E]" />
+                                <span className="hidden sm:inline">
+                                    Cetak Daftar Harga
+                                </span>
+                                <span className="sm:hidden">Cetak</span>
+                            </button>
 
-                    <div className="flex flex-wrap items-center gap-2">
+                            <a
+                                href={inventory.export.url()}
+                                className={`${luxuryStyles.heroGhostBtn} min-h-[40px] touch-manipulation px-3.5 py-2 text-xs whitespace-nowrap`}
+                                title="Download CSV"
+                            >
+                                <Download className="h-3.5 w-3.5 text-[#E5C98E]" />
+                                <span>Export CSV</span>
+                            </a>
+
+                            <button
+                                type="button"
+                                onClick={openAddModal}
+                                className={`${luxuryStyles.goldBtn} min-h-[40px] touch-manipulation px-4 py-2 text-xs whitespace-nowrap`}
+                            >
+                                <Plus className="h-4 w-4" />
+                                <span>Tambah Obat / Pupuk</span>
+                            </button>
+                        </>
+                    }
+                >
+                    <div className="grid grid-cols-2 gap-2.5 text-xs sm:grid-cols-4">
                         <button
                             type="button"
-                            onClick={() => setIsPrintPriceListOpen(true)}
-                            className="flex min-h-[38px] touch-manipulation items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-slate-700 shadow-2xs transition-colors hover:bg-slate-50"
-                            title="Cetak daftar harga resmi toko"
+                            onClick={() => {
+                                setShowLowStockOnly(false);
+                                setSelectedCategory('Semua');
+                            }}
+                            className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2 text-left transition-colors hover:border-[#C8A96A]/40 hover:bg-white/[0.07]"
                         >
-                            <Printer className="h-3.5 w-3.5 text-slate-500" />
-                            <span className="hidden sm:inline">
-                                Cetak Daftar Harga
+                            <span className="text-[#9BA9A2]">Total Item:</span>
+                            <span className="font-mono font-bold text-[#FAF7F0] tabular-nums">
+                                {stockSummary.total}
                             </span>
-                            <span className="sm:hidden">Cetak</span>
                         </button>
 
-                        <a
-                            href={inventory.export.url()}
-                            className="flex min-h-[38px] touch-manipulation items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs font-medium whitespace-nowrap text-slate-700 shadow-2xs transition-colors hover:bg-slate-50"
-                            title="Download CSV"
-                        >
-                            <Download className="h-3.5 w-3.5 text-slate-500" />
-                            <span>CSV</span>
-                        </a>
+                        <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2">
+                            <span className="text-[#9BA9A2]">Stok Aman:</span>
+                            <span className="font-mono font-bold text-emerald-300 tabular-nums">
+                                {stockSummary.healthyCount}
+                            </span>
+                        </div>
 
                         <button
                             type="button"
-                            onClick={openAddModal}
-                            className="flex min-h-[38px] touch-manipulation items-center gap-1.5 rounded-lg bg-emerald-700 px-4 py-2 text-xs font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-emerald-800 active:bg-emerald-900"
+                            onClick={() =>
+                                setShowLowStockOnly(!showLowStockOnly)
+                            }
+                            className={`flex items-center justify-between rounded-xl border px-3 py-2 text-left transition-colors ${
+                                showLowStockOnly
+                                    ? 'border-amber-400/50 bg-amber-400/15'
+                                    : 'border-white/[0.08] bg-white/[0.04] hover:border-amber-400/40'
+                            }`}
                         >
-                            <Plus className="h-4 w-4" />
-                            <span>Tambah Obat / Pupuk</span>
+                            <span className="text-amber-200/90">
+                                Perlu Restok:
+                            </span>
+                            <span className="font-mono font-bold text-amber-300 tabular-nums">
+                                {stockSummary.lowCount}
+                            </span>
                         </button>
+
+                        <div className="flex items-center justify-between rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2">
+                            <span className="text-rose-200/90">
+                                Habis Total:
+                            </span>
+                            <span className="font-mono font-bold text-rose-300 tabular-nums">
+                                {stockSummary.outCount}
+                            </span>
+                        </div>
                     </div>
-                </div>
+                </LuxuryPageHeader>
 
                 {/* Filter & Search Bar */}
-                <div className="space-y-3 rounded-xl border border-slate-200 bg-white p-3 shadow-2xs sm:p-4">
+                <div className={`${luxuryStyles.card} space-y-3 p-3.5 sm:p-4`}>
+                    <GoldHairline />
+
                     <div className="flex flex-col justify-between gap-2.5 sm:flex-row sm:items-center">
                         <div className="relative flex-1">
-                            <Search className="absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-slate-400" />
+                            <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-[#737B75] dark:text-[#9BA9A2]" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                placeholder="Cari nama, bahan aktif (Mankozeb, Fipronil), atau sasaran hama..."
-                                className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 py-2 pr-8 pl-9 text-sm transition-colors focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                placeholder="Cari nama, SKU, bahan aktif (Mankozeb, Fipronil), atau sasaran hama..."
+                                className={`${luxuryStyles.input} min-h-[40px] py-2 pr-9 pl-10 text-sm`}
                             />
                             {searchQuery && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute top-1/2 right-3 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600"
+                                    aria-label="Hapus pencarian"
+                                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-md p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                                 >
                                     <X className="h-3.5 w-3.5" />
                                 </button>
@@ -292,27 +362,33 @@ export default function InventoryIndex({
                                 onClick={() =>
                                     setShowLowStockOnly(!showLowStockOnly)
                                 }
-                                className={`flex min-h-[38px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-medium whitespace-nowrap transition-colors sm:flex-none ${
+                                className={`flex min-h-[40px] flex-1 touch-manipulation items-center justify-center gap-1.5 rounded-xl border px-3.5 py-2 text-xs font-semibold whitespace-nowrap transition-colors sm:flex-none ${
                                     showLowStockOnly
-                                        ? 'border-amber-300 bg-amber-100 font-bold text-amber-900'
-                                        : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                                        ? 'border-amber-500/40 bg-amber-500/15 text-amber-800 dark:border-amber-400/40 dark:bg-amber-400/20 dark:text-amber-200'
+                                        : 'border-[#DFD8CA] bg-white/90 text-[#4E5752] hover:border-[#C8A96A]/60 hover:text-[#111815] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
                                 }`}
                             >
                                 <AlertCircle
-                                    className={`h-3.5 w-3.5 ${showLowStockOnly ? 'text-amber-700' : 'text-slate-400'}`}
+                                    className={`h-3.5 w-3.5 ${
+                                        showLowStockOnly
+                                            ? 'text-amber-600 dark:text-amber-300'
+                                            : 'text-[#737B75] dark:text-[#9BA9A2]'
+                                    }`}
                                 />
                                 <span>Hanya Stok Menipis</span>
                             </button>
 
-                            <div className="hidden items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5 md:flex">
+                            <div
+                                className={`${luxuryStyles.pillGroup} hidden md:inline-flex`}
+                            >
                                 <button
                                     type="button"
                                     onClick={() => setDisplayMode('table')}
-                                    className={`rounded p-1.5 transition-colors ${
+                                    className={`rounded-lg p-2 transition-colors ${
                                         displayMode === 'table' ||
                                         displayMode === 'auto'
-                                            ? 'bg-white font-bold text-emerald-800 shadow-2xs'
-                                            : 'text-slate-500 hover:text-slate-800'
+                                            ? luxuryStyles.pillActive
+                                            : luxuryStyles.pillInactive
                                     }`}
                                     title="Tampilan Tabel"
                                 >
@@ -321,10 +397,10 @@ export default function InventoryIndex({
                                 <button
                                     type="button"
                                     onClick={() => setDisplayMode('cards')}
-                                    className={`rounded p-1.5 transition-colors ${
+                                    className={`rounded-lg p-2 transition-colors ${
                                         displayMode === 'cards'
-                                            ? 'bg-white font-bold text-emerald-800 shadow-2xs'
-                                            : 'text-slate-500 hover:text-slate-800'
+                                            ? luxuryStyles.pillActive
+                                            : luxuryStyles.pillInactive
                                     }`}
                                     title="Tampilan Kartu"
                                 >
@@ -334,16 +410,16 @@ export default function InventoryIndex({
                         </div>
                     </div>
 
-                    <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-1 text-xs">
+                    <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5 text-xs">
                         {categoryTabs.map((cat) => (
                             <button
                                 key={cat}
                                 type="button"
                                 onClick={() => setSelectedCategory(cat)}
-                                className={`min-h-[34px] touch-manipulation rounded-lg px-3 py-1.5 font-medium whitespace-nowrap transition-colors ${
+                                className={`min-h-[34px] touch-manipulation rounded-xl px-3.5 py-1.5 font-medium whitespace-nowrap transition-all ${
                                     selectedCategory === cat
-                                        ? 'bg-emerald-700 font-semibold text-white shadow-2xs'
-                                        : 'bg-slate-50 text-slate-600 hover:bg-slate-100'
+                                        ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
+                                        : 'border border-transparent bg-[#F5F1E8] text-[#4E5752] hover:border-[#C8A96A]/40 hover:text-[#111815] dark:bg-white/[0.04] dark:text-[#9BA9A2] dark:hover:text-[#FAF7F0]'
                                 }`}
                             >
                                 {cat}
@@ -365,18 +441,21 @@ export default function InventoryIndex({
                     <div
                         className={
                             displayMode === 'cards'
-                                ? 'grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3'
+                                ? 'grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3'
                                 : 'space-y-3'
                         }
                     >
                         {filteredProducts.length === 0 ? (
-                            <div className="col-span-full rounded-xl border border-slate-200 bg-white p-8 text-center text-slate-500">
-                                <Package className="mx-auto mb-2 h-10 w-10 text-slate-300" />
-                                <p className="text-sm font-medium text-slate-700">
+                            <div
+                                className={`${luxuryStyles.card} col-span-full p-10 text-center`}
+                            >
+                                <Package className="mx-auto mb-2.5 h-10 w-10 text-[#C8A96A]/60" />
+                                <p className="text-sm font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                     Tidak ada produk yang cocok
                                 </p>
-                                <p className="mt-1 text-xs text-slate-400">
-                                    Coba sesuaikan kata kunci atau filter.
+                                <p className="mt-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                                    Coba sesuaikan kata kunci atau filter
+                                    kategori.
                                 </p>
                             </div>
                         ) : (
@@ -391,15 +470,15 @@ export default function InventoryIndex({
                                 return (
                                     <div
                                         key={product.id}
-                                        className="space-y-3 rounded-xl border border-slate-200 bg-white p-4 shadow-2xs"
+                                        className={`${luxuryStyles.card} space-y-3 p-4 hover:border-[#C8A96A]/55`}
                                     >
                                         <div className="flex items-start justify-between gap-2">
-                                            <div>
-                                                <h3 className="text-sm leading-snug font-bold text-slate-900">
+                                            <div className="min-w-0">
+                                                <h3 className="truncate text-sm leading-snug font-bold text-[#111815] dark:text-[#FAF7F0]">
                                                     {product.name}
                                                 </h3>
-                                                <div className="mt-0.5 flex items-center gap-2 text-xs text-slate-500">
-                                                    <span className="font-mono text-[11px]">
+                                                <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                                                    <span className="rounded bg-[#EFEAE0] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#4E5752] dark:bg-white/10 dark:text-[#B6C2BC]">
                                                         {product.sku}
                                                     </span>
                                                     <span aria-hidden="true">
@@ -413,15 +492,15 @@ export default function InventoryIndex({
                                         </div>
 
                                         {product.activeIngredient && (
-                                            <div className="rounded-lg border border-emerald-100 bg-emerald-50/70 p-2 text-xs font-medium text-emerald-900">
+                                            <div className="rounded-xl border border-emerald-700/15 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-[#0F3327] dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
                                                 Bahan Aktif:{' '}
                                                 {product.activeIngredient}
                                             </div>
                                         )}
 
                                         {product.targetPests && (
-                                            <p className="text-[11px] text-slate-600">
-                                                <span className="font-medium text-slate-800">
+                                            <p className="text-[11px] leading-relaxed text-[#4E5752] dark:text-[#B6C2BC]">
+                                                <span className="font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                                     Sasaran:
                                                 </span>{' '}
                                                 {product.targetPests}
@@ -429,18 +508,18 @@ export default function InventoryIndex({
                                         )}
 
                                         {product.productInfoSource && (
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-[11px] text-[#737B75] dark:text-[#9BA9A2]">
                                                 Sumber Info:{' '}
                                                 {product.productInfoSource}
                                             </p>
                                         )}
 
-                                        <div className="grid grid-cols-2 gap-2 border-t border-slate-100 pt-1 text-xs">
+                                        <div className="grid grid-cols-2 gap-2 border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
                                             <div>
-                                                <span className="block text-[11px] text-slate-400">
+                                                <span className="block text-[11px] text-[#737B75] dark:text-[#9BA9A2]">
                                                     Stok Fisik ({product.unit})
                                                 </span>
-                                                <div className="mt-1 flex items-center gap-1.5">
+                                                <div className="mt-1.5 flex items-center gap-1.5">
                                                     <button
                                                         type="button"
                                                         onClick={() =>
@@ -452,17 +531,17 @@ export default function InventoryIndex({
                                                                 },
                                                             )
                                                         }
-                                                        className="flex h-7 w-7 touch-manipulation items-center justify-center rounded bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                                        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-rose-300 hover:text-rose-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC]"
                                                     >
                                                         <MinusCircle className="h-4 w-4" />
                                                     </button>
                                                     <span
-                                                        className={`rounded px-2 py-0.5 font-mono text-sm font-bold ${
+                                                        className={`rounded-lg px-2 py-0.5 font-mono text-sm font-bold ${
                                                             isOut
-                                                                ? 'bg-rose-100 text-rose-800'
+                                                                ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                                                                 : isLow
-                                                                  ? 'bg-amber-100 text-amber-900'
-                                                                  : 'text-slate-900'
+                                                                  ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                                                  : 'text-[#111815] dark:text-[#FAF7F0]'
                                                         }`}
                                                     >
                                                         {product.stock}
@@ -478,7 +557,7 @@ export default function InventoryIndex({
                                                                 },
                                                             )
                                                         }
-                                                        className="flex h-7 w-7 touch-manipulation items-center justify-center rounded bg-slate-100 text-slate-700 hover:bg-slate-200"
+                                                        className="flex h-8 w-8 touch-manipulation items-center justify-center rounded-lg border border-[#E5DFD2] bg-[#F7F4EE] text-[#4E5752] transition-colors hover:border-emerald-400 hover:text-emerald-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-[#B6C2BC] dark:hover:text-emerald-300"
                                                     >
                                                         <PlusCircle className="h-4 w-4" />
                                                     </button>
@@ -486,15 +565,15 @@ export default function InventoryIndex({
                                             </div>
 
                                             <div className="text-right">
-                                                <span className="block text-[11px] text-slate-400">
+                                                <span className="block text-[11px] text-[#737B75] dark:text-[#9BA9A2]">
                                                     Harga Jual Resmi
                                                 </span>
-                                                <div className="mt-0.5 font-mono text-base font-bold text-slate-900 tabular-nums">
+                                                <div className="mt-0.5 font-mono text-base font-bold text-[#111815] tabular-nums dark:text-[#FAF7F0]">
                                                     {formatRupiah(
                                                         product.sellingPrice,
                                                     )}
                                                 </div>
-                                                <div className="font-mono text-[10px] text-emerald-700">
+                                                <div className="font-mono text-[10px] text-emerald-700 dark:text-emerald-300">
                                                     Modal:{' '}
                                                     {product.costPrice !==
                                                         null && margin !== null
@@ -504,10 +583,10 @@ export default function InventoryIndex({
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center justify-between border-t border-slate-100 pt-2 text-xs">
-                                            <span className="text-[11px] text-slate-500">
+                                        <div className="flex items-center justify-between border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
+                                            <span className="text-[11px] text-[#737B75] dark:text-[#9BA9A2]">
                                                 Batas min:{' '}
-                                                <strong className="font-mono">
+                                                <strong className="font-mono text-[#111815] dark:text-[#FAF7F0]">
                                                     {product.minStock}
                                                 </strong>
                                             </span>
@@ -517,9 +596,9 @@ export default function InventoryIndex({
                                                     onClick={() =>
                                                         openEditModal(product)
                                                     }
-                                                    className="flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-100"
+                                                    className={`${luxuryStyles.secondaryBtn} px-2.5 py-1.5 text-xs`}
                                                 >
-                                                    <Edit3 className="h-3.5 w-3.5" />
+                                                    <Edit3 className="h-3.5 w-3.5 text-[#7A6234] dark:text-[#E5C98E]" />
                                                     <span>Edit</span>
                                                 </button>
                                                 <button
@@ -529,9 +608,9 @@ export default function InventoryIndex({
                                                             product,
                                                         )
                                                     }
-                                                    className="rounded-md p-1.5 text-rose-600 transition-colors hover:bg-rose-50"
+                                                    className="rounded-lg p-1.5 text-rose-600 transition-colors hover:bg-rose-500/10 dark:text-rose-400"
                                                 >
-                                                    <Trash2 className="h-3.5 w-3.5" />
+                                                    <Trash2 className="h-4 w-4" />
                                                 </button>
                                             </div>
                                         </div>
@@ -544,49 +623,51 @@ export default function InventoryIndex({
 
                 {/* Desktop & Tablet Table View */}
                 <div
-                    className={`overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xs ${
+                    className={`${luxuryStyles.card} ${
                         displayMode === 'cards' ? 'hidden' : 'hidden md:block'
                     }`}
                 >
+                    <GoldHairline />
+
                     <div className="overflow-x-auto">
                         <table className="w-full border-collapse text-left text-sm">
                             <thead>
-                                <tr className="border-b border-slate-200 bg-slate-50 text-xs font-semibold tracking-wider text-slate-600 uppercase">
-                                    <th className="px-4 py-3">
+                                <tr className={luxuryStyles.tableHeaderRow}>
+                                    <th className="px-4 py-3.5">
                                         Nama Produk &amp; SKU
                                     </th>
-                                    <th className="px-4 py-3">Kategori</th>
-                                    <th className="px-4 py-3">Kemasan</th>
-                                    <th className="px-4 py-3 text-center">
+                                    <th className="px-4 py-3.5">Kategori</th>
+                                    <th className="px-4 py-3.5">Kemasan</th>
+                                    <th className="px-4 py-3.5 text-center">
                                         Stok Fisik
                                     </th>
-                                    <th className="px-4 py-3 text-right">
+                                    <th className="px-4 py-3.5 text-right">
                                         Harga Modal
                                     </th>
-                                    <th className="px-4 py-3 text-right">
+                                    <th className="px-4 py-3.5 text-right">
                                         Harga Jual Resmi
                                     </th>
-                                    <th className="px-4 py-3 text-right">
+                                    <th className="px-4 py-3.5 text-right">
                                         Margin
                                     </th>
-                                    <th className="px-4 py-3 text-center">
+                                    <th className="px-4 py-3.5 text-center">
                                         Aksi
                                     </th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-100">
+                            <tbody className="divide-y divide-[#EFEAE0] dark:divide-white/[0.07]">
                                 {filteredProducts.length === 0 ? (
                                     <tr>
                                         <td
                                             colSpan={8}
-                                            className="py-12 text-center text-slate-500"
+                                            className="py-12 text-center"
                                         >
-                                            <Package className="mx-auto mb-2 h-10 w-10 text-slate-300" />
-                                            <p className="text-sm font-medium text-slate-700">
+                                            <Package className="mx-auto mb-2 h-10 w-10 text-[#C8A96A]/60" />
+                                            <p className="text-sm font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                                 Tidak ada produk yang cocok
                                                 dengan pencarian
                                             </p>
-                                            <p className="mt-1 text-xs text-slate-400">
+                                            <p className="mt-1 text-xs text-[#626A65] dark:text-[#9BA9A2]">
                                                 Coba sesuaikan kata kunci
                                                 pencarian atau ubah filter
                                                 kategori.
@@ -606,17 +687,17 @@ export default function InventoryIndex({
                                         return (
                                             <tr
                                                 key={product.id}
-                                                className="transition-colors hover:bg-slate-50/70"
+                                                className="transition-colors hover:bg-[#FAF7F1] dark:hover:bg-white/[0.03]"
                                             >
                                                 <td className="px-4 py-3.5">
-                                                    <div className="font-semibold text-slate-900">
+                                                    <div className="font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                                         {product.name}
                                                     </div>
-                                                    <div className="mt-0.5 font-mono text-xs text-slate-500">
+                                                    <div className="mt-0.5 font-mono text-xs text-[#737B75] dark:text-[#9BA9A2]">
                                                         {product.sku}
                                                     </div>
                                                     {product.activeIngredient && (
-                                                        <div className="mt-1 text-[11px] font-medium text-emerald-800">
+                                                        <div className="mt-1 text-[11px] font-medium text-[#0F3327] dark:text-emerald-300">
                                                             Bahan Aktif:{' '}
                                                             {
                                                                 product.activeIngredient
@@ -625,7 +706,7 @@ export default function InventoryIndex({
                                                     )}
                                                     {product.targetPests && (
                                                         <div
-                                                            className="mt-0.5 max-w-xs truncate text-[11px] text-slate-500"
+                                                            className="mt-0.5 max-w-xs truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]"
                                                             title={
                                                                 product.targetPests
                                                             }
@@ -638,7 +719,7 @@ export default function InventoryIndex({
                                                     )}
                                                     {product.productInfoSource && (
                                                         <div
-                                                            className="mt-0.5 max-w-xs truncate text-[11px] text-slate-400"
+                                                            className="mt-0.5 max-w-xs truncate text-[11px] text-[#878E89]"
                                                             title={
                                                                 product.productInfoSource
                                                             }
@@ -652,12 +733,12 @@ export default function InventoryIndex({
                                                 </td>
 
                                                 <td className="px-4 py-3.5 whitespace-nowrap">
-                                                    <span className="block text-xs font-medium text-slate-800">
+                                                    <span className="inline-flex rounded-lg border border-[#E5DFD2] bg-[#FAF7F1] px-2.5 py-1 text-xs font-medium text-[#2A322E] dark:border-white/10 dark:bg-white/[0.05] dark:text-[#DFDBD0]">
                                                         {product.category}
                                                     </span>
                                                 </td>
 
-                                                <td className="px-4 py-3.5 text-xs whitespace-nowrap text-slate-600">
+                                                <td className="px-4 py-3.5 text-xs whitespace-nowrap text-[#626A65] dark:text-[#B6C2BC]">
                                                     {product.unit}
                                                 </td>
 
@@ -674,25 +755,25 @@ export default function InventoryIndex({
                                                                     },
                                                                 )
                                                             }
-                                                            className="p-1 text-slate-400 transition-colors hover:text-rose-600"
+                                                            className="rounded-md p-1 text-[#737B75] transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:text-[#9BA9A2] dark:hover:text-rose-300"
                                                             title="Kurang 1 unit"
                                                         >
                                                             <MinusCircle className="h-4 w-4" />
                                                         </button>
 
-                                                        <div className="min-w-[48px] text-center">
+                                                        <div className="min-w-[52px] text-center">
                                                             <span
-                                                                className={`inline-block rounded px-2 py-0.5 font-mono text-sm font-bold ${
+                                                                className={`inline-block rounded-md px-2 py-0.5 font-mono text-sm font-bold ${
                                                                     isOut
-                                                                        ? 'bg-rose-100 text-rose-800'
+                                                                        ? 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
                                                                         : isLow
-                                                                          ? 'bg-amber-100 text-amber-900'
-                                                                          : 'font-semibold text-slate-900'
+                                                                          ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                                                          : 'font-semibold text-[#111815] dark:text-[#FAF7F0]'
                                                                 }`}
                                                             >
                                                                 {product.stock}
                                                             </span>
-                                                            <div className="font-mono text-[10px] text-slate-400">
+                                                            <div className="font-mono text-[10px] text-[#737B75] dark:text-[#9BA9A2]">
                                                                 min{' '}
                                                                 {
                                                                     product.minStock
@@ -711,7 +792,7 @@ export default function InventoryIndex({
                                                                     },
                                                                 )
                                                             }
-                                                            className="p-1 text-slate-400 transition-colors hover:text-emerald-700"
+                                                            className="rounded-md p-1 text-[#737B75] transition-colors hover:bg-emerald-500/10 hover:text-emerald-700 dark:text-[#9BA9A2] dark:hover:text-emerald-300"
                                                             title="Tambah 1 unit"
                                                         >
                                                             <PlusCircle className="h-4 w-4" />
@@ -719,7 +800,7 @@ export default function InventoryIndex({
                                                     </div>
                                                 </td>
 
-                                                <td className="px-4 py-3.5 text-right font-mono text-xs whitespace-nowrap text-slate-500 tabular-nums">
+                                                <td className="px-4 py-3.5 text-right font-mono text-xs whitespace-nowrap text-[#626A65] tabular-nums dark:text-[#B6C2BC]">
                                                     {product.costPrice !==
                                                     null ? (
                                                         <div>
@@ -729,19 +810,19 @@ export default function InventoryIndex({
                                                                 )}
                                                             </span>
                                                             {product.isCostPriceEstimated && (
-                                                                <span className="block font-sans text-[10px] font-medium text-amber-700">
+                                                                <span className="block font-sans text-[10px] font-semibold text-amber-700 dark:text-amber-300">
                                                                     Estimasi
                                                                 </span>
                                                             )}
                                                         </div>
                                                     ) : (
-                                                        <span className="text-slate-400">
+                                                        <span className="text-[#969D98]">
                                                             -
                                                         </span>
                                                     )}
                                                 </td>
 
-                                                <td className="px-4 py-3.5 text-right font-mono text-sm font-bold whitespace-nowrap text-slate-900 tabular-nums">
+                                                <td className="px-4 py-3.5 text-right font-mono text-sm font-bold whitespace-nowrap text-[#111815] tabular-nums dark:text-[#FAF7F0]">
                                                     {formatRupiah(
                                                         product.sellingPrice,
                                                     )}
@@ -750,13 +831,13 @@ export default function InventoryIndex({
                                                 <td className="px-4 py-3.5 text-right font-mono text-xs whitespace-nowrap tabular-nums">
                                                     {margin !== null ? (
                                                         <>
-                                                            <span className="font-semibold text-emerald-700">
+                                                            <span className="font-semibold text-emerald-700 dark:text-emerald-300">
                                                                 +
                                                                 {formatRupiah(
                                                                     margin.marginRp,
                                                                 )}
                                                             </span>
-                                                            <div className="text-[10px] text-slate-400">
+                                                            <div className="text-[10px] text-[#737B75] dark:text-[#9BA9A2]">
                                                                 (
                                                                 {
                                                                     margin.marginPct
@@ -765,7 +846,7 @@ export default function InventoryIndex({
                                                             </div>
                                                         </>
                                                     ) : (
-                                                        <span className="text-slate-400">
+                                                        <span className="text-[#969D98]">
                                                             -
                                                         </span>
                                                     )}
@@ -780,10 +861,10 @@ export default function InventoryIndex({
                                                                     product,
                                                                 )
                                                             }
-                                                            className="rounded p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-blue-600"
-                                                            title="Ubah Data & Harga"
+                                                            className="rounded-lg p-1.5 text-[#626A65] transition-colors hover:bg-[#F2EDE2] hover:text-[#0F3327] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-[#E5C98E]"
+                                                            title="Ubah Data"
                                                         >
-                                                            <Edit3 className="h-3.5 w-3.5" />
+                                                            <Edit3 className="h-4 w-4" />
                                                         </button>
                                                         <button
                                                             type="button"
@@ -792,10 +873,10 @@ export default function InventoryIndex({
                                                                     product,
                                                                 )
                                                             }
-                                                            className="rounded p-1.5 text-slate-400 transition-colors hover:bg-rose-50 hover:text-rose-600"
-                                                            title="Hapus Produk"
+                                                            className="rounded-lg p-1.5 text-[#626A65] transition-colors hover:bg-rose-500/10 hover:text-rose-600 dark:text-[#9BA9A2] dark:hover:text-rose-400"
+                                                            title="Hapus"
                                                         >
-                                                            <Trash2 className="h-3.5 w-3.5" />
+                                                            <Trash2 className="h-4 w-4" />
                                                         </button>
                                                     </div>
                                                 </td>
@@ -807,16 +888,21 @@ export default function InventoryIndex({
                         </table>
                     </div>
 
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#EFEAE0] bg-[#FAF7F1]/80 px-4 py-3 text-xs text-[#626A65] dark:border-white/10 dark:bg-white/[0.025] dark:text-[#9BA9A2]">
                         <div>
                             Menampilkan{' '}
-                            <strong>{filteredProducts.length}</strong> dari{' '}
-                            <strong>{products.length}</strong> produk sarana
-                            pertanian
+                            <strong className="text-[#111815] dark:text-[#FAF7F0]">
+                                {filteredProducts.length}
+                            </strong>{' '}
+                            dari{' '}
+                            <strong className="text-[#111815] dark:text-[#FAF7F0]">
+                                {products.length}
+                            </strong>{' '}
+                            produk sarana pertanian
                         </div>
-                        <div className="text-[11px] text-slate-400">
-                            *Harga jual resmi Toko Ikhsan Tani Cikajang
-                            (Terkonfirmasi dengan Pak Usman)
+                        <div className="text-[11px] text-[#7A6234] dark:text-[#E5C98E]/80">
+                            *Harga jual resmi IkhsanTani Cikajang (Terkonfirmasi
+                            dengan Pak Usman)
                         </div>
                     </div>
                 </div>
@@ -824,24 +910,28 @@ export default function InventoryIndex({
 
             {/* Add / Edit Product Modal */}
             {isAddModalOpen && (
-                <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs sm:p-4">
-                    <div className="flex max-h-[92vh] w-full max-w-xl animate-in flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-xl duration-150 zoom-in-95 fade-in">
-                        <div className="flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-4">
+                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                    <div
+                        className={`${luxuryStyles.modalCard} flex max-h-[92vh] w-full max-w-xl animate-in flex-col duration-150 zoom-in-95 fade-in`}
+                    >
+                        <GoldHairline />
+
+                        <div className="flex shrink-0 items-center justify-between border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
                             <div>
-                                <h3 className="text-base font-bold text-slate-900">
+                                <h3 className="text-base font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     {editingProduct
                                         ? 'Ubah Data Obat / Pupuk'
                                         : 'Tambah Obat / Pupuk Baru'}
                                 </h3>
-                                <p className="text-xs text-slate-500">
-                                    Data resmi toko sarana pertanian Ikhsan Tani
+                                <p className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                                    Data resmi toko sarana pertanian IkhsanTani
                                     Cikajang
                                 </p>
                             </div>
                             <button
                                 type="button"
                                 onClick={() => setIsAddModalOpen(false)}
-                                className="p-1 text-slate-400 hover:text-slate-600"
+                                className="rounded-lg p-1 text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
                             >
                                 <X className="h-5 w-5" />
                             </button>
@@ -853,7 +943,7 @@ export default function InventoryIndex({
                         >
                             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Kode SKU / Barcode
                                     </label>
                                     <input
@@ -863,7 +953,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('sku', e.target.value)
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -872,7 +962,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Kategori
                                     </label>
                                     <input
@@ -887,7 +977,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                     />
                                     <datalist id="product-category-presets">
                                         {categories.map((cat) => (
@@ -901,7 +991,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Nama Produk Dagang
                                     </label>
                                     <input
@@ -912,7 +1002,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('name', e.target.value)
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-semibold focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 text-sm font-semibold`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -921,7 +1011,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Bahan Aktif
                                     </label>
                                     <input
@@ -934,7 +1024,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -943,7 +1033,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Satuan Kemasan
                                     </label>
                                     <input
@@ -954,7 +1044,7 @@ export default function InventoryIndex({
                                         onChange={(e) =>
                                             form.setData('unit', e.target.value)
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -963,7 +1053,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Harga Modal / Kulakan (Rp, opsional)
                                     </label>
                                     <input
@@ -979,7 +1069,7 @@ export default function InventoryIndex({
                                                     : Number(e.target.value),
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -988,7 +1078,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Harga Jual Resmi Toko (Rp)
                                     </label>
                                     <input
@@ -1002,12 +1092,12 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono font-bold text-emerald-800 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono font-bold text-[#0F3327] dark:text-[#E5C98E]`}
                                     />
                                     {form.data.cost_price !== null &&
                                         form.data.selling_price <
                                             form.data.cost_price && (
-                                            <p className="mt-1 text-[11px] font-medium text-rose-600">
+                                            <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
                                                 Peringatan: Harga jual di bawah
                                                 harga modal (potensi rugi)!
                                             </p>
@@ -1019,7 +1109,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Stok Fisik Saat Ini
                                     </label>
                                     <input
@@ -1033,7 +1123,7 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1042,7 +1132,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div>
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Batas Minimal Stok (Alert)
                                     </label>
                                     <input
@@ -1056,7 +1146,7 @@ export default function InventoryIndex({
                                                 Number(e.target.value),
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 font-mono focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2 font-mono`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1065,7 +1155,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Hama / Penyakit Sasaran Petani
                                     </label>
                                     <input
@@ -1078,7 +1168,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1087,7 +1177,7 @@ export default function InventoryIndex({
                                 </div>
 
                                 <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-slate-700">
+                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
                                         Sumber Informasi Produk (opsional)
                                     </label>
                                     <input
@@ -1100,7 +1190,7 @@ export default function InventoryIndex({
                                                 e.target.value,
                                             )
                                         }
-                                        className="min-h-[38px] w-full rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                                        className={`${luxuryStyles.input} min-h-[38px] px-3 py-2`}
                                     />
                                     <InputError
                                         className="mt-1"
@@ -1110,8 +1200,10 @@ export default function InventoryIndex({
                                     />
                                 </div>
 
-                                <div className="flex flex-wrap gap-4 rounded-lg border border-slate-200 bg-slate-50 p-3 sm:col-span-2">
-                                    <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+                                <div
+                                    className={`${luxuryStyles.subCard} flex flex-wrap gap-4 p-3 sm:col-span-2`}
+                                >
+                                    <label className="flex cursor-pointer items-center gap-2 text-[#2A322E] dark:text-[#DFDBD0]">
                                         <input
                                             type="checkbox"
                                             checked={
@@ -1124,25 +1216,25 @@ export default function InventoryIndex({
                                                     e.target.checked,
                                                 )
                                             }
-                                            className="rounded border-slate-300 text-emerald-700"
+                                            className="rounded border-[#C7BFB0] text-[#0F3327]"
                                         />
                                         <span>Harga modal masih estimasi</span>
                                     </label>
                                 </div>
                             </div>
 
-                            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-slate-200 pt-4">
+                            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#EFEAE0] pt-4 dark:border-white/10">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className="min-h-[38px] rounded-lg px-4 py-2 font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-800"
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-4 py-2`}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={form.processing}
-                                    className="min-h-[38px] rounded-lg bg-emerald-700 px-5 py-2 font-semibold text-white shadow-xs transition-colors hover:bg-emerald-800 active:bg-emerald-900 disabled:opacity-60"
+                                    className={`${luxuryStyles.primaryBtn} min-h-[38px] px-5 py-2`}
                                 >
                                     {form.processing
                                         ? 'Menyimpan...'
@@ -1158,26 +1250,32 @@ export default function InventoryIndex({
 
             {/* Stock Adjustment Confirmation Modal */}
             {adjustingProduct && (
-                <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-sm space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-xs shadow-xl">
-                        <h3 className="text-sm font-bold text-slate-900">
+                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                    <div
+                        className={`${luxuryStyles.modalCard} w-full max-w-sm space-y-4 p-5 text-xs`}
+                    >
+                        <GoldHairline />
+
+                        <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                             Sesuaikan Stok: {adjustingProduct.product.name}
                         </h3>
 
-                        <p className="text-slate-600">
+                        <p className="text-[#626A65] dark:text-[#9BA9A2]">
                             Apakah Anda ingin mengubah jumlah stok fisik barang
                             ini?
                         </p>
 
-                        <div className="flex items-center justify-center gap-3 rounded-lg border border-slate-200 bg-slate-50 py-3 font-mono text-base">
+                        <div
+                            className={`${luxuryStyles.subCard} flex items-center justify-center gap-3 py-3.5 font-mono text-base`}
+                        >
                             <span>
                                 Stok Awal:{' '}
                                 <strong>
                                     {adjustingProduct.product.stock}
                                 </strong>
                             </span>
-                            <span>→</span>
-                            <span className="font-bold text-emerald-700">
+                            <span className="text-[#C8A96A]">→</span>
+                            <span className="font-bold text-emerald-700 dark:text-emerald-300">
                                 {Math.max(
                                     0,
                                     adjustingProduct.product.stock +
@@ -1186,18 +1284,18 @@ export default function InventoryIndex({
                             </span>
                         </div>
 
-                        <div className="flex items-center justify-end gap-2 pt-2">
+                        <div className="flex items-center justify-end gap-2 pt-1">
                             <button
                                 type="button"
                                 onClick={() => setAdjustingProduct(null)}
-                                className="min-h-[38px] rounded-lg px-3.5 py-2 text-slate-600 hover:bg-slate-100"
+                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
                             >
                                 Batal
                             </button>
                             <button
                                 type="button"
                                 onClick={handleConfirmStockAdjustment}
-                                className="min-h-[38px] rounded-lg bg-emerald-700 px-4 py-2 font-semibold text-white shadow-xs hover:bg-emerald-800"
+                                className={`${luxuryStyles.primaryBtn} min-h-[38px] px-4 py-2`}
                             >
                                 Simpan Penyesuaian
                             </button>
@@ -1208,31 +1306,38 @@ export default function InventoryIndex({
 
             {/* Delete Confirmation Modal */}
             {deletingProduct && (
-                <div className="no-print fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-xs">
-                    <div className="w-full max-w-sm space-y-4 rounded-xl border border-slate-200 bg-white p-5 text-xs shadow-xl">
-                        <h3 className="text-sm font-bold text-slate-900">
+                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                    <div
+                        className={`${luxuryStyles.modalCard} w-full max-w-sm space-y-4 p-5 text-xs`}
+                    >
+                        <GoldHairline />
+
+                        <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                             Hapus Produk dari Inventaris?
                         </h3>
-                        <p className="text-slate-600">
+                        <p className="leading-relaxed text-[#626A65] dark:text-[#9BA9A2]">
                             Apakah Anda yakin ingin menghapus produk{' '}
-                            <strong>{deletingProduct.name}</strong> (
+                            <strong className="text-[#111815] dark:text-[#FAF7F0]">
+                                {deletingProduct.name}
+                            </strong>{' '}
+                            (
                             <span className="font-mono">
                                 {deletingProduct.sku}
                             </span>
                             )? Riwayat transaksi lama tetap aman tersimpan.
                         </p>
-                        <div className="flex items-center justify-end gap-2 pt-2">
+                        <div className="flex items-center justify-end gap-2 pt-1">
                             <button
                                 type="button"
                                 onClick={() => setDeletingProduct(null)}
-                                className="min-h-[38px] rounded-lg px-3.5 py-2 text-slate-600 hover:bg-slate-100"
+                                className={`${luxuryStyles.secondaryBtn} min-h-[38px] px-3.5 py-2`}
                             >
                                 Batal
                             </button>
                             <button
                                 type="button"
                                 onClick={handleConfirmDelete}
-                                className="min-h-[38px] rounded-lg bg-rose-600 px-4 py-2 font-semibold text-white shadow-xs hover:bg-rose-700"
+                                className="min-h-[38px] rounded-xl bg-rose-600 px-4 py-2 font-semibold text-white shadow-xs transition-colors hover:bg-rose-700"
                             >
                                 Hapus Produk
                             </button>
@@ -1243,14 +1348,16 @@ export default function InventoryIndex({
 
             {/* Printable Official Price List Modal */}
             {isPrintPriceListOpen && (
-                <div className="print-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-3 backdrop-blur-xs sm:p-4">
-                    <div className="print-modal-card flex max-h-[92vh] w-full max-w-3xl flex-col rounded-xl border border-slate-200 bg-white shadow-2xl">
-                        <div className="no-print flex shrink-0 items-center justify-between border-b border-slate-200 px-5 py-3.5">
+                <div
+                    className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}
+                >
+                    <div className="print-modal-card relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/30 bg-white text-slate-900 shadow-2xl">
+                        <div className="no-print flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-5 py-3.5 text-[#FAF7F0]">
                             <div>
-                                <h3 className="text-sm font-bold text-slate-900 sm:text-base">
+                                <h3 className="text-sm font-bold sm:text-base">
                                     Daftar Harga Resmi {store.name}
                                 </h3>
-                                <p className="text-[11px] text-slate-500">
+                                <p className="text-[11px] text-[#B6C2BC]">
                                     Siap cetak untuk dipajang di etalase toko di
                                     Cikajang Garut
                                 </p>
@@ -1259,7 +1366,7 @@ export default function InventoryIndex({
                                 <button
                                     type="button"
                                     onClick={() => window.print()}
-                                    className="flex min-h-[38px] items-center gap-1.5 rounded-lg bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white hover:bg-slate-800"
+                                    className={`${luxuryStyles.goldBtn} min-h-[38px] px-3.5 py-2 text-xs`}
                                 >
                                     <Printer className="h-4 w-4" />
                                     <span>Cetak</span>
@@ -1269,14 +1376,14 @@ export default function InventoryIndex({
                                     onClick={() =>
                                         setIsPrintPriceListOpen(false)
                                     }
-                                    className="p-1.5 text-slate-400 hover:text-slate-600"
+                                    className="rounded-lg p-1.5 text-[#B6C2BC] hover:bg-white/10 hover:text-white"
                                 >
                                     <X className="h-5 w-5" />
                                 </button>
                             </div>
                         </div>
 
-                        <div className="space-y-4 overflow-y-auto p-4 font-sans text-xs sm:p-6">
+                        <div className="space-y-4 overflow-y-auto bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
                             <div className="border-b-2 border-slate-900 pb-3 text-center">
                                 <h2 className="text-lg font-bold tracking-wider text-slate-900 uppercase sm:text-xl">
                                     {store.name}
