@@ -21,15 +21,15 @@ export default function Security(props: Props) {
 
     return (
         <>
-            <Head title="Security settings" />
+            <Head title="Keamanan Kata Sandi" />
 
-            <h1 className="sr-only">Security settings</h1>
+            <h1 className="sr-only">Keamanan Kata Sandi</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Update password"
-                    description="Ensure your account is using a long, random password to stay secure"
+                    title="Ubah Kata Sandi"
+                    description="Pastikan akun toko menggunakan kata sandi yang aman agar data tetap terlindungi"
                 />
 
                 <Form
@@ -61,7 +61,7 @@ export default function Security(props: Props) {
                                     htmlFor="current_password"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    Current password
+                                    Kata Sandi Saat Ini
                                 </Label>
 
                                 <PasswordInput
@@ -70,7 +70,7 @@ export default function Security(props: Props) {
                                     name="current_password"
                                     className={luxuryStyles.authInput}
                                     autoComplete="current-password"
-                                    placeholder="Current password"
+                                    placeholder="Masukkan kata sandi saat ini"
                                     leadingIcon={<Lock className="size-4" />}
                                 />
 
@@ -82,7 +82,7 @@ export default function Security(props: Props) {
                                     htmlFor="password"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    New password
+                                    Kata Sandi Baru
                                 </Label>
 
                                 <PasswordInput
@@ -91,7 +91,7 @@ export default function Security(props: Props) {
                                     name="password"
                                     className={luxuryStyles.authInput}
                                     autoComplete="new-password"
-                                    placeholder="New password"
+                                    placeholder="Masukkan kata sandi baru"
                                     leadingIcon={<Lock className="size-4" />}
                                     passwordrules={props.passwordRules}
                                 />
@@ -104,7 +104,7 @@ export default function Security(props: Props) {
                                     htmlFor="password_confirmation"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    Confirm password
+                                    Konfirmasi Kata Sandi Baru
                                 </Label>
 
                                 <PasswordInput
@@ -112,7 +112,7 @@ export default function Security(props: Props) {
                                     name="password_confirmation"
                                     className={luxuryStyles.authInput}
                                     autoComplete="new-password"
-                                    placeholder="Confirm password"
+                                    placeholder="Ulangi kata sandi baru"
                                     leadingIcon={<Lock className="size-4" />}
                                     passwordrules={props.passwordRules}
                                 />
@@ -128,7 +128,7 @@ export default function Security(props: Props) {
                                     data-test="update-password-button"
                                     className={`${luxuryStyles.primaryBtn} h-10 px-5 text-sm`}
                                 >
-                                    Save
+                                    Simpan Kata Sandi
                                 </Button>
                             </div>
                         </>
@@ -142,7 +142,7 @@ export default function Security(props: Props) {
 Security.layout = {
     breadcrumbs: [
         {
-            title: 'Security settings',
+            title: 'Keamanan Kata Sandi',
             href: edit(),
         },
     ],

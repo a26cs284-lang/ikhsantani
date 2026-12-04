@@ -15,17 +15,17 @@ import type { NavItem } from '@/types';
 
 const sidebarNavItems: NavItem[] = [
     {
-        title: 'Profile',
+        title: 'Profil Akun',
         href: edit(),
         icon: User,
     },
     {
-        title: 'Security',
+        title: 'Keamanan Sandi',
         href: editSecurity(),
         icon: Shield,
     },
     {
-        title: 'Appearance',
+        title: 'Tampilan',
         href: editAppearance(),
         icon: Palette,
     },
@@ -38,15 +38,15 @@ export default function SettingsLayout({ children }: PropsWithChildren) {
         <div className="space-y-6">
             <LuxuryPageHeader
                 eyebrow="Preferensi & Keamanan Akun"
-                title="Settings"
-                description="Manage your profile, password security, and visual theme settings."
+                title="Pengaturan Akun"
+                description="Kelola data profil pengelola toko, kata sandi keamanan, dan tema tampilan layar."
             />
 
             <div className="flex flex-col gap-6 lg:flex-row lg:items-start">
                 <aside className="w-full lg:w-56 lg:shrink-0">
                     <nav
                         className={`${luxuryStyles.card} flex flex-row gap-1 overflow-x-auto p-1.5 lg:flex-col lg:p-2`}
-                        aria-label="Settings"
+                        aria-label="Pengaturan Akun"
                     >
                         {sidebarNavItems.map((item, index) => {
                             const Icon = item.icon;

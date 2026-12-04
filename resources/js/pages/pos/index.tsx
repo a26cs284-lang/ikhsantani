@@ -307,7 +307,7 @@ export default function PosIndex({
             >
                 {/* Signature Luxury Header */}
                 <LuxuryPageHeader
-                    eyebrow="Point of Sale & Bon Tempo"
+                    eyebrow="Kasir Penjualan & Bon Tempo"
                     title="Kasir Penjualan & Bon Petani"
                     description="Transaksi cepat dengan akurasi harga resmi dan dukungan pembayaran tunai, transfer, maupun tempo utang petani."
                     actions={

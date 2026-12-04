@@ -9,21 +9,21 @@ import type { AuthLayoutProps } from '@/types';
 const highlights = [
     {
         icon: ShieldCheck,
-        title: 'Protected Sessions',
+        title: 'Akses Kasir & Pemilik Aman',
         description:
-            'End-to-end encrypted authentication with strict rate-limiting.',
+            'Sesi masuk terenkripsi dengan pembatasan percobaan login untuk menjaga keamanan data toko.',
     },
     {
         icon: Layers,
-        title: 'Unified Workspace',
+        title: 'Operasional Toko Terpadu',
         description:
-            'Manage operations, insights, and account controls in one place.',
+            'Kelola stok obat tanaman & pupuk, kasir harian, hingga buku bon petani dalam satu tempat.',
     },
     {
         icon: Sparkles,
-        title: 'Refined Experience',
+        title: 'Praktis untuk Pelayanan Cepat',
         description:
-            'Built for speed, clarity, and effortless daily execution.',
+            'Dirancang ringkas dan jelas untuk melayani petani di toko maupun pemantauan lewat HP.',
     },
 ];
 
@@ -82,7 +82,7 @@ export default function AuthLuxuryLayout({
                                     {appName}
                                 </span>
                                 <span className="text-[10px] font-medium tracking-[0.2em] text-[#C8A96A]/85 uppercase">
-                                    Store Operations
+                                    Toko Sarana Pertanian
                                 </span>
                             </div>
                         </Link>
@@ -92,18 +92,17 @@ export default function AuthLuxuryLayout({
                     <div className="relative z-10 my-auto max-w-lg space-y-6 py-4">
                         <div className="inline-flex items-center gap-2 rounded-full border border-[#C8A96A]/30 bg-[#C8A96A]/10 px-3 py-1 text-[11px] font-medium tracking-[0.18em] text-[#E6CE97] uppercase backdrop-blur-sm">
                             <span className="size-1.5 rounded-full bg-[#E6CE97]" />
-                            Private Access Portal
+                            Portal Operasional Toko
                         </div>
 
                         <div className="space-y-3">
                             <h2 className="text-2xl leading-[1.15] font-semibold tracking-tight text-[#FAF7F0] xl:text-[32px]">
-                                Crafted for clarity, built for modern
-                                operations.
+                                Kelola stok, kasir, dan bon petani lebih rapi.
                             </h2>
                             <p className="text-sm leading-relaxed text-[#B6C2BC]">
-                                Sign in to access your unified dashboard,
-                                oversee workflows effortlessly, and stay aligned
-                                with real-time precision.
+                                Masuk untuk mencatat penjualan pupuk dan obat
+                                tanaman, menjaga harga resmi toko, serta memantau
+                                piutang petani secara tertib.
                             </p>
                         </div>
 
@@ -140,7 +139,7 @@ export default function AuthLuxuryLayout({
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
                                 <span className="relative inline-flex size-2 rounded-full bg-emerald-400" />
                             </span>
-                            <span>All systems operational</span>
+                            <span>Sistem toko siap melayani</span>
                         </div>
                         <span>
                             &copy; {new Date().getFullYear()} {appName}
@@ -166,7 +165,7 @@ export default function AuthLuxuryLayout({
                                     {appName}
                                 </span>
                                 <span className="text-[9px] font-medium tracking-[0.18em] text-[#C8A96A]/85 uppercase">
-                                    Store Operations
+                                    Toko Sarana Pertanian
                                 </span>
                             </span>
                         </Link>
@@ -178,20 +177,20 @@ export default function AuthLuxuryLayout({
                             }
                             aria-label={
                                 isDark
-                                    ? 'Switch to light mode'
-                                    : 'Switch to dark mode'
+                                    ? 'Ganti ke mode terang'
+                                    : 'Ganti ke mode gelap'
                             }
                             className="inline-flex h-9 items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3 text-xs font-medium text-[#F5F2EB] shadow-xs backdrop-blur-md transition-all hover:border-[#D4B26E]/50 hover:text-white focus-visible:ring-[3px] focus-visible:ring-[#D4B26E]/25 focus-visible:outline-none lg:h-8 lg:border-[#DFD8CA] lg:bg-white/85 lg:text-[#3F4743] lg:hover:border-[#C8A96A]/60 lg:hover:text-[#111815] lg:focus-visible:ring-[#0F3327]/15 lg:dark:border-white/10 lg:dark:bg-white/[0.05] lg:dark:text-[#CFCAC0] lg:dark:hover:border-[#D4B26E]/40 lg:dark:hover:text-[#F6F3EC] lg:dark:focus-visible:ring-[#D4B26E]/20"
                         >
                             {isDark ? (
                                 <>
                                     <Sun className="size-3.5 text-[#E5C98E]" />
-                                    <span>Light</span>
+                                    <span>Terang</span>
                                 </>
                             ) : (
                                 <>
                                     <Moon className="size-3.5 text-[#E5C98E] lg:text-[#0F3327]" />
-                                    <span>Dark</span>
+                                    <span>Gelap</span>
                                 </>
                             )}
                         </button>
@@ -210,7 +209,7 @@ export default function AuthLuxuryLayout({
                             <div className="mb-5 space-y-2.5">
                                 <div className="inline-flex items-center gap-2 rounded-full border border-[#E6DFD2] bg-[#FAF7F1] px-2.5 py-0.5 text-[10px] font-medium tracking-[0.14em] text-[#7A6234] uppercase dark:border-[#C8A96A]/25 dark:bg-[#C8A96A]/10 dark:text-[#DFC180]">
                                     <span className="size-1.5 rounded-full bg-[#B5924C] dark:bg-[#DFC180]" />
-                                    Account Access
+                                    Akses Akun Pengelola
                                 </div>
 
                                 <div className="space-y-1">
@@ -233,7 +232,7 @@ export default function AuthLuxuryLayout({
                     <footer className="relative z-10 mx-auto flex w-full max-w-[420px] shrink-0 items-center justify-center gap-2 text-center text-xs text-[#9BA9A2] lg:text-[#737B75] lg:dark:text-[#7D8680]">
                         <Lock className="size-3.5 shrink-0 text-[#C8A96A]/85 lg:text-[#9B7E46] lg:dark:text-[#C8A96A]/80" />
                         <span>
-                            Protected by encrypted session authentication
+                            Dilindungi autentikasi sesi terenkripsi
                         </span>
                     </footer>
                 </main>

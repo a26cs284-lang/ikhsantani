@@ -393,7 +393,7 @@ export default function Dashboard({
 
                     <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#EFEAE0] pt-2.5 text-xs dark:border-white/10">
                         <span className="text-[#626A65] dark:text-[#9BA9A2]">
-                            {stats.todayTransactionsCount} Nota · Avg{' '}
+                            {stats.todayTransactionsCount} Nota · Rata-rata{' '}
                             <span className="font-mono font-medium text-[#111815] dark:text-[#F5F2EB]">
                                 {formatRupiah(averageOrderValue)}
                             </span>

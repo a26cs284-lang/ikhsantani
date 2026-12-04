@@ -192,14 +192,14 @@ export function IkhsanTaniNavbar() {
                                     <>
                                         <Sun className="size-3.5 text-[#E5C98E]" />
                                         <span className="hidden sm:inline">
-                                            Light
+                                            Terang
                                         </span>
                                     </>
                                 ) : (
                                     <>
                                         <Moon className="size-3.5 text-[#0F3327]" />
                                         <span className="hidden sm:inline">
-                                            Dark
+                                            Gelap
                                         </span>
                                     </>
                                 )}

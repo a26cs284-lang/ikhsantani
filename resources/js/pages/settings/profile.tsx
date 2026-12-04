@@ -19,15 +19,15 @@ export default function Profile() {
 
     return (
         <>
-            <Head title="Profile settings" />
+            <Head title="Pengaturan Profil" />
 
-            <h1 className="sr-only">Profile settings</h1>
+            <h1 className="sr-only">Pengaturan Profil</h1>
 
             <div className="space-y-6">
                 <Heading
                     variant="small"
-                    title="Profile"
-                    description="Update your name and email address"
+                    title="Profil Pengelola Toko"
+                    description="Perbarui nama pengguna dan alamat email akun toko Anda"
                 />
 
                 <Form
@@ -44,7 +44,7 @@ export default function Profile() {
                                     htmlFor="name"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    Name
+                                    Nama Lengkap
                                 </Label>
 
                                 <Input
@@ -54,7 +54,7 @@ export default function Profile() {
                                     name="name"
                                     required
                                     autoComplete="name"
-                                    placeholder="Full name"
+                                    placeholder="Nama pemilik / kasir toko"
                                 />
 
                                 <InputError
@@ -68,7 +68,7 @@ export default function Profile() {
                                     htmlFor="email"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    Email address
+                                    Alamat Email
                                 </Label>
 
                                 <Input
@@ -79,7 +79,7 @@ export default function Profile() {
                                     name="email"
                                     required
                                     autoComplete="username"
-                                    placeholder="Email address"
+                                    placeholder="email@ikhsantani.id"
                                 />
 
                                 <InputError
@@ -94,7 +94,7 @@ export default function Profile() {
                                     data-test="update-profile-button"
                                     className={`${luxuryStyles.primaryBtn} h-10 px-5 text-sm`}
                                 >
-                                    Save
+                                    Simpan Perubahan
                                 </Button>
                             </div>
                         </>
@@ -110,7 +110,7 @@ export default function Profile() {
 Profile.layout = {
     breadcrumbs: [
         {
-            title: 'Profile settings',
+            title: 'Pengaturan Profil',
             href: edit(),
         },
     ],

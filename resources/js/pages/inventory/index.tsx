@@ -261,10 +261,10 @@ export default function InventoryIndex({
                             <a
                                 href={inventory.export.url()}
                                 className={`${luxuryStyles.heroGhostBtn} min-h-[40px] touch-manipulation px-3.5 py-2 text-xs whitespace-nowrap`}
-                                title="Download CSV"
+                                title="Unduh file CSV"
                             >
                                 <Download className="h-3.5 w-3.5 text-[#E5C98E]" />
-                                <span>Export CSV</span>
+                                <span>Unduh CSV</span>
                             </a>
 
                             <button
@@ -1159,7 +1159,7 @@ export default function InventoryIndex({
 
                                 <div>
                                     <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Batas Minimal Stok (Alert)
+                                        Batas Minimal Stok (Peringatan)
                                     </label>
                                     <input
                                         type="number"

@@ -18,7 +18,7 @@ type Props = {
 export default function ResetPassword({ token, email, passwordRules }: Props) {
     return (
         <>
-            <Head title="Reset password" />
+            <Head title="Atur Ulang Kata Sandi" />
 
             <Form
                 {...update.form()}
@@ -32,7 +32,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 htmlFor="email"
                                 className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                             >
-                                Email
+                                Alamat Email
                             </Label>
                             <div className="relative">
                                 <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#878E89] dark:text-[#78817B]">
@@ -56,7 +56,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 htmlFor="password"
                                 className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                             >
-                                Password
+                                Kata Sandi Baru
                             </Label>
                             <PasswordInput
                                 id="password"
@@ -64,7 +64,7 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 autoComplete="new-password"
                                 className={luxuryStyles.authInput}
                                 autoFocus
-                                placeholder="Password"
+                                placeholder="Masukkan kata sandi baru"
                                 leadingIcon={<Lock className="size-4" />}
                                 passwordrules={passwordRules}
                             />
@@ -76,14 +76,14 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                                 htmlFor="password_confirmation"
                                 className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                             >
-                                Confirm password
+                                Konfirmasi Kata Sandi
                             </Label>
                             <PasswordInput
                                 id="password_confirmation"
                                 name="password_confirmation"
                                 autoComplete="new-password"
                                 className={luxuryStyles.authInput}
-                                placeholder="Confirm password"
+                                placeholder="Ulangi kata sandi baru"
                                 leadingIcon={<Lock className="size-4" />}
                                 passwordrules={passwordRules}
                             />
@@ -101,11 +101,11 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
                             {processing ? (
                                 <>
                                     <Spinner className="size-4" />
-                                    <span>Updating password...</span>
+                                    <span>Menyimpan kata sandi...</span>
                                 </>
                             ) : (
                                 <>
-                                    <span>Reset password</span>
+                                    <span>Simpan Kata Sandi Baru</span>
                                     <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                                 </>
                             )}
@@ -118,6 +118,6 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 }
 
 ResetPassword.layout = {
-    title: 'Reset password',
-    description: 'Please enter your new password below',
+    title: 'Atur ulang kata sandi',
+    description: 'Silakan masukkan kata sandi baru untuk akun toko Anda.',
 };

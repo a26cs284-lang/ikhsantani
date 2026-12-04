@@ -38,7 +38,7 @@ export default function Login({ status, canResetPassword }: Props) {
 
     return (
         <>
-            <Head title="Log in" />
+            <Head title="Masuk Sistem Toko" />
 
             {status && (
                 <div
@@ -64,7 +64,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     htmlFor="email"
                                     className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                 >
-                                    Email address
+                                    Alamat Email
                                 </Label>
                                 <div className="group relative">
                                     <span className="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-[#878E89] transition-colors group-focus-within:text-[#0F3327] dark:text-[#78817B] dark:group-focus-within:text-[#D4B26E]">
@@ -93,7 +93,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                         htmlFor="password"
                                         className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
                                     >
-                                        Password
+                                        Kata Sandi
                                     </Label>
                                     {canResetPassword && (
                                         <TextLink
@@ -101,7 +101,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                             className="inline-flex min-h-[36px] items-center text-xs font-medium text-[#6C562C] no-underline transition-colors hover:text-[#0F3327] hover:underline sm:min-h-0 dark:text-[#D4B26E] dark:hover:text-[#E8CE96]"
                                             tabIndex={5}
                                         >
-                                            Forgot password?
+                                            Lupa kata sandi?
                                         </TextLink>
                                     )}
                                 </div>
@@ -111,7 +111,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                     required
                                     tabIndex={2}
                                     autoComplete="current-password"
-                                    placeholder="Enter your password"
+                                    placeholder="Masukkan kata sandi"
                                     aria-invalid={Boolean(errors.password)}
                                     leadingIcon={<Lock className="size-4" />}
                                     onKeyUp={handlePasswordKeyState}
@@ -122,7 +122,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                 {capsLockActive && (
                                     <p className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">
                                         <AlertCircle className="size-3.5 shrink-0" />
-                                        <span>Caps Lock is currently on</span>
+                                        <span>Tombol Caps Lock sedang aktif</span>
                                     </p>
                                 )}
                                 <InputError message={errors.password} />
@@ -141,7 +141,7 @@ export default function Login({ status, canResetPassword }: Props) {
                                         htmlFor="remember"
                                         className="cursor-pointer text-[13px] font-normal text-[#4E5752] dark:text-[#B3BBB6]"
                                     >
-                                        Keep me signed in
+                                        Tetap masuk di perangkat ini
                                     </Label>
                                 </div>
                             </div>
@@ -157,11 +157,11 @@ export default function Login({ status, canResetPassword }: Props) {
                                 {processing ? (
                                     <>
                                         <Spinner className="size-4" />
-                                        <span>Signing in...</span>
+                                        <span>Sedang masuk...</span>
                                     </>
                                 ) : (
                                     <>
-                                        <span>Sign in to workspace</span>
+                                        <span>Masuk ke Sistem Toko</span>
                                         <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                                     </>
                                 )}
@@ -175,6 +175,7 @@ export default function Login({ status, canResetPassword }: Props) {
 }
 
 Login.layout = {
-    title: 'Welcome back',
-    description: 'Sign in with your credentials to continue to your workspace.',
+    title: 'Selamat datang kembali',
+    description:
+        'Masuk dengan akun pengelola untuk mengakses kasir, stok, dan bon petani.',
 };

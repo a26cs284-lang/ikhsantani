@@ -24,14 +24,15 @@ export default function DeleteUser() {
         <div className="space-y-6 border-t border-[#EFEAE0] pt-8 dark:border-white/10">
             <Heading
                 variant="small"
-                title="Delete account"
-                description="Delete your account and all of its resources"
+                title="Hapus Akun"
+                description="Menghapus akun pengelola ini secara permanen dari sistem"
             />
             <div className="space-y-4 rounded-xl border border-rose-500/20 bg-rose-500/8 p-4 dark:border-rose-400/20 dark:bg-rose-500/10">
                 <div className="relative space-y-0.5 text-rose-700 dark:text-rose-200">
-                    <p className="text-sm font-semibold">Warning</p>
+                    <p className="text-sm font-semibold">Peringatan</p>
                     <p className="text-xs sm:text-sm">
-                        Please proceed with caution, this cannot be undone.
+                        Harap berhati-hati, akun yang sudah dihapus tidak dapat
+                        dikembalikan lagi.
                     </p>
                 </div>
 
@@ -42,18 +43,17 @@ export default function DeleteUser() {
                             data-test="delete-user-button"
                             className="rounded-xl"
                         >
-                            Delete account
+                            Hapus Akun
                         </Button>
                     </DialogTrigger>
                     <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl border border-[#C8A96A]/25 bg-white/98 dark:border-white/12 dark:bg-[#111715]">
                         <DialogTitle>
-                            Are you sure you want to delete your account?
+                            Yakin ingin menghapus akun ini?
                         </DialogTitle>
                         <DialogDescription>
-                            Once your account is deleted, all of its resources
-                            and data will also be permanently deleted. Please
-                            enter your password to confirm you would like to
-                            permanently delete your account.
+                            Setelah akun dihapus, akses login untuk akun ini
+                            akan hilang secara permanen. Masukkan kata sandi
+                            Anda untuk mengonfirmasi penghapusan akun.
                         </DialogDescription>
 
                         <Form
@@ -72,14 +72,14 @@ export default function DeleteUser() {
                                             htmlFor="password"
                                             className="sr-only"
                                         >
-                                            Password
+                                            Kata Sandi
                                         </Label>
 
                                         <PasswordInput
                                             id="password"
                                             name="password"
                                             ref={passwordInput}
-                                            placeholder="Password"
+                                            placeholder="Masukkan kata sandi Anda"
                                             autoComplete="current-password"
                                             className={luxuryStyles.authInput}
                                         />
@@ -96,7 +96,7 @@ export default function DeleteUser() {
                                                 }
                                                 className="rounded-xl"
                                             >
-                                                Cancel
+                                                Batal
                                             </Button>
                                         </DialogClose>
 
@@ -110,7 +110,7 @@ export default function DeleteUser() {
                                                 type="submit"
                                                 data-test="confirm-delete-user-button"
                                             >
-                                                Delete account
+                                                Hapus Akun
                                             </button>
                                         </Button>
                                     </DialogFooter>
