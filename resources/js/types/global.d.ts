@@ -1,4 +1,5 @@
 import type { Auth } from '@/types/auth';
+import type { NavCounts, StoreInfo } from '@/types/ikhsantani';
 
 declare module 'react' {
     interface InputHTMLAttributes<T> {
@@ -11,6 +12,8 @@ declare module '@inertiajs/core' {
         sharedPageProps: {
             name: string;
             auth: Auth;
+            store: StoreInfo;
+            navCounts: NavCounts | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

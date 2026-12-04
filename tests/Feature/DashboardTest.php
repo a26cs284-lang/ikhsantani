@@ -1,27 +1,29 @@
 <?php
 
-namespace Tests\Feature;
-
 use App\Models\User;
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+use Database\Seeders\DatabaseSeeder;
+use Inertia\Testing\AssertableInertia as Assert;
 
-class DashboardTest extends TestCase
-{
-    use RefreshDatabase;
+test('guests are redirected to the login page', function () {
+    $response = $this->get(route('dashboard'));
+    $response->assertRedirect(route('login'));
+});
 
-    public function test_guests_are_redirected_to_the_login_page()
-    {
-        $response = $this->get(route('dashboard'));
-        $response->assertRedirect(route('login'));
-    }
+test('authenticated users can visit the dashboard with operational metrics', function () {
+    $this->seed(DatabaseSeeder::class);
 
-    public function test_authenticated_users_can_visit_the_dashboard()
-    {
-        $user = User::factory()->create();
-        $this->actingAs($user);
+    $user = User::factory()->create();
+    $this->actingAs($user);
 
-        $response = $this->get(route('dashboard'));
-        $response->assertOk();
-    }
-}
+    $this->get(route('dashboard'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('dashboard')
+            ->where('stats.productCount', 18)
+            ->where('stats.lowStockCount', 3)
+            ->where('stats.activeDebtsCount', 2)
+            ->has('lowStockProducts', 3)
+            ->has('recentTransactions', 3)
+            ->has('upcomingDebts', 2),
+        );
+});

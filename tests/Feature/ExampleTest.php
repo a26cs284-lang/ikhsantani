@@ -1,18 +1,19 @@
 <?php
 
-namespace Tests\Feature;
+use App\Models\User;
+use Inertia\Testing\AssertableInertia as Assert;
 
-use Illuminate\Foundation\Testing\RefreshDatabase;
-use Tests\TestCase;
+test('root url shows login screen for guests and redirects authenticated users to dashboard', function () {
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('auth/login')
+            ->where('name', 'IkhsanTani'),
+        );
 
-class ExampleTest extends TestCase
-{
-    use RefreshDatabase;
+    $user = User::factory()->create();
 
-    public function test_returns_a_successful_response()
-    {
-        $response = $this->get(route('home'));
-
-        $response->assertOk();
-    }
-}
+    $this->actingAs($user)
+        ->get(route('home'))
+        ->assertRedirect(route('dashboard'));
+});

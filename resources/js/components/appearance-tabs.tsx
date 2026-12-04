@@ -20,7 +20,7 @@ export default function AppearanceToggleTab({
     return (
         <div
             className={cn(
-                'inline-flex gap-1 rounded-lg bg-neutral-100 p-1 dark:bg-neutral-800',
+                'inline-flex gap-1 rounded-xl border border-[#E5DFD2] bg-[#F7F4EE] p-1 dark:border-white/10 dark:bg-white/[0.04]',
                 className,
             )}
             {...props}
@@ -28,15 +28,23 @@ export default function AppearanceToggleTab({
             {tabs.map(({ value, icon: Icon, label }) => (
                 <button
                     key={value}
+                    type="button"
                     onClick={() => updateAppearance(value)}
                     className={cn(
-                        'flex items-center rounded-md px-3.5 py-1.5 transition-colors',
+                        'flex items-center rounded-lg px-3.5 py-2 transition-all',
                         appearance === value
-                            ? 'bg-white shadow-xs dark:bg-neutral-700 dark:text-neutral-100'
-                            : 'text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60',
+                            ? 'bg-[#0B1B15] font-semibold text-[#FAF7F0] shadow-xs dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20 dark:text-[#E8D2A0]'
+                            : 'text-[#4E5752] hover:bg-white/70 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/[0.06] dark:hover:text-[#FAF7F0]',
                     )}
                 >
-                    <Icon className="-ml-1 h-4 w-4" />
+                    <Icon
+                        className={cn(
+                            '-ml-0.5 h-4 w-4',
+                            appearance === value
+                                ? 'text-[#E5C98E]'
+                                : 'text-[#7A6234] dark:text-[#C8A96A]',
+                        )}
+                    />
                     <span className="ml-1.5 text-sm">{label}</span>
                 </button>
             ))}

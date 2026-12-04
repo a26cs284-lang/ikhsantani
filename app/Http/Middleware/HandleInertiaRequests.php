@@ -2,6 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Enums\DebtStatus;
+use App\Models\Debt;
+use App\Models\Product;
+use App\Models\StoreSetting;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -35,13 +39,52 @@ class HandleInertiaRequests extends Middleware
      */
     public function share(Request $request): array
     {
+        $user = $request->user();
+
         return [
             ...parent::share($request),
             'name' => config('app.name'),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $user,
             ],
+            'store' => fn (): array => $this->resolveStoreInfo(),
+            'navCounts' => fn (): ?array => $user !== null
+                ? [
+                    'lowStockCount' => Product::query()->lowStock()->count(),
+                    'unpaidDebtCount' => Debt::query()
+                        ->where('status', '!=', DebtStatus::Paid)
+                        ->count(),
+                ]
+                : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+        ];
+    }
+
+    /**
+     * @return array{name: string, owner_name: string, phone: string, email: string|null, address: string, business_hours: string}
+     */
+    private function resolveStoreInfo(): array
+    {
+        $setting = StoreSetting::query()->first();
+
+        if ($setting !== null) {
+            return [
+                'name' => $setting->name,
+                'owner_name' => $setting->owner_name,
+                'phone' => $setting->phone,
+                'email' => $setting->email,
+                'address' => $setting->address,
+                'business_hours' => $setting->business_hours,
+            ];
+        }
+
+        return [
+            'name' => 'IkhsanTani',
+            'owner_name' => 'Bapak Usman Nasution',
+            'phone' => '085860274675',
+            'email' => 'Usmannasution141@gmail.com',
+            'address' => 'Kp. Cihideung Sasak, Desa Simpang, Kec. Cikajang, Kab. Garut, Jawa Barat',
+            'business_hours' => 'Senin - Minggu: 06.30 - 17.30 WIB (Buka Setiap Hari untuk Melayani Petani)',
         ];
     }
 }

@@ -1,26 +1,19 @@
 import { Form, Head } from '@inertiajs/react';
+import { Lock } from 'lucide-react';
 import { useRef } from 'react';
 import SecurityController from '@/actions/App/Http/Controllers/Settings/SecurityController';
 import Heading from '@/components/heading';
 import InputError from '@/components/input-error';
+import { luxuryStyles } from '@/components/luxury-ui';
 import PasswordInput from '@/components/password-input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { edit } from '@/routes/security';
-/* @chisel-passkeys */
-import type { Props as ManagePasskeysProps } from '@/components/manage-passkeys';
-import ManagePasskeys from '@/components/manage-passkeys';
-/* @end-chisel-passkeys */
-/* @chisel-2fa */
-import type { Props as ManageTwoFactorProps } from '@/components/manage-two-factor';
-import ManageTwoFactor from '@/components/manage-two-factor';
-/* @end-chisel-2fa */
 
 // oxfmt-ignore
 type Props = {
     passwordRules: string;
-} /* @chisel-passkeys */ & ManagePasskeysProps /* @end-chisel-passkeys */ /* @chisel-2fa */ &
-    ManageTwoFactorProps; /* @end-chisel-2fa */
+};
 
 export default function Security(props: Props) {
     const passwordInput = useRef<HTMLInputElement>(null);
@@ -59,12 +52,15 @@ export default function Security(props: Props) {
                             currentPasswordInput.current?.focus();
                         }
                     }}
-                    className="space-y-6"
+                    className="space-y-5"
                 >
                     {({ errors, processing }) => (
                         <>
                             <div className="grid gap-2">
-                                <Label htmlFor="current_password">
+                                <Label
+                                    htmlFor="current_password"
+                                    className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
+                                >
                                     Current password
                                 </Label>
 
@@ -72,24 +68,31 @@ export default function Security(props: Props) {
                                     id="current_password"
                                     ref={currentPasswordInput}
                                     name="current_password"
-                                    className="mt-1 block w-full"
+                                    className={luxuryStyles.authInput}
                                     autoComplete="current-password"
                                     placeholder="Current password"
+                                    leadingIcon={<Lock className="size-4" />}
                                 />
 
                                 <InputError message={errors.current_password} />
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password">New password</Label>
+                                <Label
+                                    htmlFor="password"
+                                    className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
+                                >
+                                    New password
+                                </Label>
 
                                 <PasswordInput
                                     id="password"
                                     ref={passwordInput}
                                     name="password"
-                                    className="mt-1 block w-full"
+                                    className={luxuryStyles.authInput}
                                     autoComplete="new-password"
                                     placeholder="New password"
+                                    leadingIcon={<Lock className="size-4" />}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -97,16 +100,20 @@ export default function Security(props: Props) {
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="password_confirmation">
+                                <Label
+                                    htmlFor="password_confirmation"
+                                    className="text-[13px] font-medium text-[#2A322E] dark:text-[#DFDBD0]"
+                                >
                                     Confirm password
                                 </Label>
 
                                 <PasswordInput
                                     id="password_confirmation"
                                     name="password_confirmation"
-                                    className="mt-1 block w-full"
+                                    className={luxuryStyles.authInput}
                                     autoComplete="new-password"
                                     placeholder="Confirm password"
+                                    leadingIcon={<Lock className="size-4" />}
                                     passwordrules={props.passwordRules}
                                 />
 
@@ -115,10 +122,11 @@ export default function Security(props: Props) {
                                 />
                             </div>
 
-                            <div className="flex items-center gap-4">
+                            <div className="flex items-center gap-4 pt-1">
                                 <Button
                                     disabled={processing}
                                     data-test="update-password-button"
+                                    className={`${luxuryStyles.primaryBtn} h-10 px-5 text-sm`}
                                 >
                                     Save
                                 </Button>
@@ -127,21 +135,6 @@ export default function Security(props: Props) {
                     )}
                 </Form>
             </div>
-
-            {/* @chisel-2fa */}
-            <ManageTwoFactor
-                canManageTwoFactor={props.canManageTwoFactor}
-                requiresConfirmation={props.requiresConfirmation}
-                twoFactorEnabled={props.twoFactorEnabled}
-            />
-            {/* @end-chisel-2fa */}
-
-            {/* @chisel-passkeys */}
-            <ManagePasskeys
-                canManagePasskeys={props.canManagePasskeys}
-                passkeys={props.passkeys}
-            />
-            {/* @end-chisel-passkeys */}
         </>
     );
 }
