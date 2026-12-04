@@ -1,5 +1,12 @@
 import { Link } from '@inertiajs/react';
-import { BookOpen, FolderGit2, LayoutGrid } from 'lucide-react';
+import {
+    BookOpen,
+    ExternalLink,
+    LayoutGrid,
+    Package,
+    ShoppingCart,
+    Sparkles,
+} from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavFooter } from '@/components/nav-footer';
 import { NavMain } from '@/components/nav-main';
@@ -13,27 +20,46 @@ import {
     SidebarMenuButton,
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
-import { dashboard } from '@/routes';
+import { dashboard, home } from '@/routes';
+import advisories from '@/routes/advisories';
+import debts from '@/routes/debts';
+import inventory from '@/routes/inventory';
+import pos from '@/routes/pos';
 import type { NavItem } from '@/types';
 
 const mainNavItems: NavItem[] = [
     {
-        title: 'Dashboard',
+        title: 'Ringkasan',
         href: dashboard(),
         icon: LayoutGrid,
+    },
+    {
+        title: 'Stok & Harga',
+        href: inventory.index(),
+        icon: Package,
+    },
+    {
+        title: 'Kasir & Bon',
+        href: pos.index(),
+        icon: ShoppingCart,
+    },
+    {
+        title: 'Buku Utang',
+        href: debts.index(),
+        icon: BookOpen,
+    },
+    {
+        title: 'Solusi Hama',
+        href: advisories.index(),
+        icon: Sparkles,
     },
 ];
 
 const footerNavItems: NavItem[] = [
     {
-        title: 'Repository',
-        href: 'https://github.com/laravel/react-starter-kit',
-        icon: FolderGit2,
-    },
-    {
-        title: 'Documentation',
-        href: 'https://laravel.com/docs/starter-kits#react',
-        icon: BookOpen,
+        title: 'Katalog Petani',
+        href: home(),
+        icon: ExternalLink,
     },
 ];
 
