@@ -24,6 +24,7 @@ import InputError from '@/components/input-error';
 import {
     GoldHairline,
     LuxuryPageHeader,
+    ModalPortal,
     luxuryStyles,
 } from '@/components/luxury-ui';
 import { OfficialReceiptModal } from '@/components/official-receipt-modal';
@@ -1014,33 +1015,34 @@ export default function PosIndex({
 
             {/* Transaction History Modal */}
             {isHistoryOpen && (
-                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[88dvh] w-full max-w-lg flex-col`}
-                    >
-                        <GoldHairline />
+                <ModalPortal>
+                    <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                        <div
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col sm:max-h-[88dvh]`}
+                        >
+                            <GoldHairline />
 
-                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-3.5 dark:border-white/10">
-                            <div className="min-w-0">
-                                <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                    Riwayat Transaksi Kasir Terakhir
-                                </h3>
-                                <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                    Klik transaksi untuk membuka ulang atau
-                                    mencetak nota
-                                </p>
+                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-4 py-3.5 sm:px-5 dark:border-white/10">
+                                <div className="min-w-0">
+                                    <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                        Riwayat Transaksi Kasir Terakhir
+                                    </h3>
+                                    <p className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                        Klik transaksi untuk membuka ulang atau
+                                        mencetak nota
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsHistoryOpen(false)}
+                                    aria-label="Tutup riwayat nota"
+                                    className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                >
+                                    <X className="h-5 w-5" />
+                                </button>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setIsHistoryOpen(false)}
-                                aria-label="Tutup riwayat nota"
-                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
-                            >
-                                <X className="h-5 w-5" />
-                            </button>
-                        </div>
 
-                        <div className="space-y-2.5 overflow-y-auto p-4 text-xs">
+                            <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4 text-xs">
                             {recentTransactions.length === 0 ? (
                                 <p className="py-8 text-center text-[#626A65] dark:text-[#9BA9A2]">
                                     Belum ada riwayat transaksi.
@@ -1106,6 +1108,7 @@ export default function PosIndex({
                         </div>
                     </div>
                 </div>
+                </ModalPortal>
             )}
 
             {/* Official Receipt Modal */}

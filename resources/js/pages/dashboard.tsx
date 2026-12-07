@@ -16,6 +16,7 @@ import {
     Wallet,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { PwaInstallBanner } from '@/components/pwa-install-ui';
 import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
@@ -312,6 +313,8 @@ export default function Dashboard({
                     </div>
                 </div>
             </section>
+
+            <PwaInstallBanner />
 
             {/* 4 Primary UMKM Operational KPI Cards */}
             <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">

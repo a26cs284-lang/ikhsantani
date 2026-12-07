@@ -1,6 +1,10 @@
 import { usePage } from '@inertiajs/react';
 import { MessageCircle, Printer, X } from 'lucide-react';
-import { GoldHairline, luxuryStyles } from '@/components/luxury-ui';
+import {
+    GoldHairline,
+    ModalPortal,
+    luxuryStyles,
+} from '@/components/luxury-ui';
 import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
 import type { Transaction } from '@/types';
 
@@ -47,9 +51,10 @@ export function OfficialReceiptModal({
               : 'Tunai';
 
     return (
-        <div className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}>
-            <div className="print-modal-card relative my-auto flex max-h-[92dvh] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-white text-slate-900 shadow-2xl duration-150 zoom-in-95 fade-in">
-                <div className="no-print relative flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-5 py-3.5 text-[#FAF7F0]">
+        <ModalPortal>
+            <div className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}>
+                <div className="print-modal-card relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-md animate-in flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/35 bg-white text-slate-900 shadow-2xl duration-150 zoom-in-95 fade-in sm:max-h-[92dvh]">
+                    <div className="no-print relative flex shrink-0 items-center justify-between border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3.5 text-[#FAF7F0] sm:px-5">
                     <GoldHairline />
                     <span className="text-xs font-semibold tracking-[0.14em] text-[#E8D2A0] uppercase">
                         Bon Nota {store.name}
@@ -64,7 +69,7 @@ export function OfficialReceiptModal({
                     </button>
                 </div>
 
-                <div className="space-y-4 overflow-y-auto bg-white p-5 font-mono text-xs text-slate-900">
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-white p-4 font-mono text-xs text-slate-900 sm:p-5">
                     <div className="border-b border-dashed border-slate-300 pb-3 text-center font-sans">
                         <h3 className="text-base font-bold text-slate-900">
                             {store.name.toUpperCase()}
@@ -195,5 +200,6 @@ export function OfficialReceiptModal({
                 </div>
             </div>
         </div>
+        </ModalPortal>
     );
 }

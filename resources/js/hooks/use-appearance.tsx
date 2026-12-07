@@ -50,6 +50,13 @@ const applyTheme = (appearance: Appearance): void => {
 
     document.documentElement.classList.toggle('dark', isDark);
     document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+
+    const themeColorMeta = document.querySelector<HTMLMetaElement>(
+        'meta[name="theme-color"]#app-theme-color',
+    );
+    if (themeColorMeta) {
+        themeColorMeta.content = isDark ? '#0B1411' : '#FCFBF8';
+    }
 };
 
 const subscribe = (callback: () => void) => {

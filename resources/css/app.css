@@ -159,7 +159,9 @@
 }
 
 @media print {
+    html,
     body {
+        overflow: visible !important;
         background: #ffffff !important;
         color: #000000 !important;
     }

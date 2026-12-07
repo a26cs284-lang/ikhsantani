@@ -1,7 +1,9 @@
 import { createInertiaApp } from '@inertiajs/react';
+import { IosInstallGuideModal } from '@/components/pwa-install-ui';
 import { Toaster } from '@/components/ui/sonner';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { initializeTheme } from '@/hooks/use-appearance';
+import { initializePwaInstall } from '@/hooks/use-pwa-install';
 import AuthLayout from '@/layouts/auth-layout';
 import IkhsanTaniLayout from '@/layouts/ikhsan-tani-layout';
 import SettingsLayout from '@/layouts/settings/layout';
@@ -29,6 +31,7 @@ void createInertiaApp({
             <TooltipProvider delayDuration={0}>
                 {app}
                 <Toaster />
+                <IosInstallGuideModal />
             </TooltipProvider>
         );
     },
@@ -37,5 +40,6 @@ void createInertiaApp({
     },
 });
 
-// This will set light / dark mode on load...
+// This will set light / dark mode and PWA install listener on load...
 initializeTheme();
+initializePwaInstall();

@@ -1,5 +1,5 @@
 import { Link, router } from '@inertiajs/react';
-import { LogOut, Settings } from 'lucide-react';
+import { LogOut, Settings, Smartphone } from 'lucide-react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -8,6 +8,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { UserInfo } from '@/components/user-info';
 import { useMobileNavigation } from '@/hooks/use-mobile-navigation';
+import { usePwaInstall } from '@/hooks/use-pwa-install';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
 import type { User } from '@/types';
@@ -18,6 +19,7 @@ type Props = {
 
 export function UserMenuContent({ user }: Props) {
     const cleanup = useMobileNavigation();
+    const { canInstall, isStandalone, installApp } = usePwaInstall();
 
     const handleLogout = () => {
         cleanup();
@@ -33,6 +35,18 @@ export function UserMenuContent({ user }: Props) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
+                {canInstall && !isStandalone && (
+                    <DropdownMenuItem
+                        className="cursor-pointer"
+                        onSelect={() => {
+                            cleanup();
+                            void installApp();
+                        }}
+                    >
+                        <Smartphone className="mr-2" />
+                        Pasang Aplikasi
+                    </DropdownMenuItem>
+                )}
                 <DropdownMenuItem asChild>
                     <Link
                         className="block w-full cursor-pointer"

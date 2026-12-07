@@ -20,6 +20,7 @@ import InputError from '@/components/input-error';
 import {
     GoldHairline,
     LuxuryPageHeader,
+    ModalPortal,
     luxuryStyles,
 } from '@/components/luxury-ui';
 import { formatIndonesianToday, formatRupiah } from '@/lib/format';
@@ -911,38 +912,40 @@ export default function InventoryIndex({
 
             {/* Add / Edit Product Modal */}
             {isAddModalOpen && (
-                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[92dvh] w-full max-w-xl animate-in flex-col duration-150 zoom-in-95 fade-in`}
-                    >
-                        <GoldHairline />
-
-                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
-                            <div className="min-w-0">
-                                <h3 className="text-base font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                    {editingProduct
-                                        ? 'Ubah Data Obat / Pupuk'
-                                        : 'Tambah Obat / Pupuk Baru'}
-                                </h3>
-                                <p className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
-                                    Data resmi toko sarana pertanian IkhsanTani
-                                    Cikajang
-                                </p>
-                            </div>
-                            <button
-                                type="button"
-                                onClick={() => setIsAddModalOpen(false)}
-                                aria-label="Tutup modal produk"
-                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
-                            >
-                                <X className="h-5 w-5" />
-                            </button>
-                        </div>
-
-                        <form
-                            onSubmit={handleSaveProduct}
-                            className="flex-1 space-y-3.5 overflow-y-auto p-4 text-xs sm:p-5"
+                <ModalPortal>
+                    <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                        <div
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-xl animate-in flex-col duration-150 zoom-in-95 fade-in sm:max-h-[92dvh]`}
                         >
+                            <GoldHairline />
+
+                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-4 py-3.5 sm:px-5 sm:py-4 dark:border-white/10">
+                                <div className="min-w-0">
+                                    <h3 className="text-base font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                        {editingProduct
+                                            ? 'Ubah Data Obat / Pupuk'
+                                            : 'Tambah Obat / Pupuk Baru'}
+                                    </h3>
+                                    <p className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
+                                        Data resmi toko sarana pertanian
+                                        IkhsanTani Cikajang
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setIsAddModalOpen(false)}
+                                    aria-label="Tutup modal produk"
+                                    className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                >
+                                    <X className="h-5 w-5" />
+                                </button>
+                            </div>
+
+                            <form
+                                id="inventory-product-form"
+                                onSubmit={handleSaveProduct}
+                                className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 text-xs sm:p-5"
+                            >
                             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                 <div>
                                     <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
@@ -1249,169 +1252,176 @@ export default function InventoryIndex({
                                     </label>
                                 </div>
                             </div>
+                            </form>
 
-                            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#EFEAE0] pt-4 dark:border-white/10">
+                            <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#EFEAE0] bg-[#FAF7F1]/85 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-white/10 dark:bg-white/[0.03]">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddModalOpen(false)}
-                                    className={`${luxuryStyles.secondaryBtn} min-h-[42px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[42px] shrink-0 px-4 py-2 text-xs sm:min-h-[38px]`}
                                 >
                                     Batal
                                 </button>
                                 <button
                                     type="submit"
+                                    form="inventory-product-form"
                                     disabled={form.processing}
-                                    className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 px-5 py-2 sm:min-h-[38px] sm:flex-none`}
+                                    className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 whitespace-nowrap px-4 py-2 text-xs sm:min-h-[38px] sm:flex-none sm:px-5`}
                                 >
                                     {form.processing
                                         ? 'Menyimpan...'
                                         : editingProduct
                                           ? 'Simpan Perubahan'
-                                          : 'Tambahkan ke Inventaris'}
+                                          : 'Tambah Produk'}
                                 </button>
                             </div>
-                        </form>
+                        </div>
                     </div>
-                </div>
+                </ModalPortal>
             )}
 
             {/* Stock Adjustment Confirmation Modal */}
             {adjustingProduct && (
-                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-5 text-xs`}
-                    >
-                        <GoldHairline />
-
-                        <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
-                            Sesuaikan Stok: {adjustingProduct.product.name}
-                        </h3>
-
-                        <p className="text-[#626A65] dark:text-[#9BA9A2]">
-                            Apakah Anda ingin mengubah jumlah stok fisik barang
-                            ini?
-                        </p>
-
+                <ModalPortal>
+                    <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                         <div
-                            className={`${luxuryStyles.subCard} flex items-center justify-center gap-3 py-3.5 font-mono text-base`}
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
                         >
-                            <span>
-                                Stok Awal:{' '}
-                                <strong>
-                                    {adjustingProduct.product.stock}
-                                </strong>
-                            </span>
-                            <span className="text-[#C8A96A]">→</span>
-                            <span className="font-bold text-emerald-700 dark:text-emerald-300">
-                                {Math.max(
-                                    0,
-                                    adjustingProduct.product.stock +
-                                        adjustingProduct.delta,
-                                )}
-                            </span>
-                        </div>
+                            <GoldHairline />
 
-                        <div className="flex items-center justify-end gap-2 pt-1">
-                            <button
-                                type="button"
-                                onClick={() => setAdjustingProduct(null)}
-                                className={`${luxuryStyles.secondaryBtn} min-h-[40px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
+                            <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                Sesuaikan Stok: {adjustingProduct.product.name}
+                            </h3>
+
+                            <p className="text-[#626A65] dark:text-[#9BA9A2]">
+                                Apakah Anda ingin mengubah jumlah stok fisik
+                                barang ini?
+                            </p>
+
+                            <div
+                                className={`${luxuryStyles.subCard} flex items-center justify-center gap-3 py-3.5 font-mono text-base`}
                             >
-                                Batal
-                            </button>
-                            <button
-                                type="button"
-                                onClick={handleConfirmStockAdjustment}
-                                className={`${luxuryStyles.primaryBtn} min-h-[40px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
-                            >
-                                Simpan Penyesuaian
-                            </button>
+                                <span>
+                                    Stok Awal:{' '}
+                                    <strong>
+                                        {adjustingProduct.product.stock}
+                                    </strong>
+                                </span>
+                                <span className="text-[#C8A96A]">→</span>
+                                <span className="font-bold text-emerald-700 dark:text-emerald-300">
+                                    {Math.max(
+                                        0,
+                                        adjustingProduct.product.stock +
+                                            adjustingProduct.delta,
+                                    )}
+                                </span>
+                            </div>
+
+                            <div className="flex items-center justify-end gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    onClick={() => setAdjustingProduct(null)}
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[40px] shrink-0 px-4 py-2 sm:min-h-[38px]`}
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleConfirmStockAdjustment}
+                                    className={`${luxuryStyles.primaryBtn} min-h-[40px] flex-1 whitespace-nowrap px-4 py-2 sm:min-h-[38px] sm:flex-none`}
+                                >
+                                    Simpan Penyesuaian
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </ModalPortal>
             )}
 
             {/* Delete Confirmation Modal */}
             {deletingProduct && (
-                <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-5 text-xs`}
-                    >
-                        <GoldHairline />
+                <ModalPortal>
+                    <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
+                        <div
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
+                        >
+                            <GoldHairline />
 
-                        <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
-                            Hapus Produk dari Inventaris?
-                        </h3>
-                        <p className="leading-relaxed text-[#626A65] dark:text-[#9BA9A2]">
-                            Apakah Anda yakin ingin menghapus produk{' '}
-                            <strong className="text-[#111815] dark:text-[#FAF7F0]">
-                                {deletingProduct.name}
-                            </strong>{' '}
-                            (
-                            <span className="font-mono">
-                                {deletingProduct.sku}
-                            </span>
-                            )? Riwayat transaksi lama tetap aman tersimpan.
-                        </p>
-                        <div className="flex items-center justify-end gap-2 pt-1">
-                            <button
-                                type="button"
-                                onClick={() => setDeletingProduct(null)}
-                                className={`${luxuryStyles.secondaryBtn} min-h-[40px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
-                            >
-                                Batal
-                            </button>
-                            <button
-                                type="button"
-                                onClick={handleConfirmDelete}
-                                className="min-h-[40px] flex-1 rounded-xl bg-rose-600 px-4 py-2 font-semibold text-white shadow-xs transition-colors hover:bg-rose-700 sm:min-h-[38px] sm:flex-none"
-                            >
-                                Hapus Produk
-                            </button>
+                            <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                Hapus Produk dari Inventaris?
+                            </h3>
+                            <p className="leading-relaxed text-[#626A65] dark:text-[#9BA9A2]">
+                                Apakah Anda yakin ingin menghapus produk{' '}
+                                <strong className="text-[#111815] dark:text-[#FAF7F0]">
+                                    {deletingProduct.name}
+                                </strong>{' '}
+                                (
+                                <span className="font-mono">
+                                    {deletingProduct.sku}
+                                </span>
+                                )? Riwayat transaksi lama tetap aman tersimpan.
+                            </p>
+                            <div className="flex items-center justify-end gap-2 pt-1">
+                                <button
+                                    type="button"
+                                    onClick={() => setDeletingProduct(null)}
+                                    className={`${luxuryStyles.secondaryBtn} min-h-[40px] shrink-0 px-4 py-2 sm:min-h-[38px]`}
+                                >
+                                    Batal
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={handleConfirmDelete}
+                                    className="min-h-[40px] flex-1 rounded-xl bg-rose-600 px-4 py-2 font-semibold whitespace-nowrap text-white shadow-xs transition-colors hover:bg-rose-700 sm:min-h-[38px] sm:flex-none"
+                                >
+                                    Hapus Produk
+                                </button>
+                            </div>
                         </div>
                     </div>
-                </div>
+                </ModalPortal>
             )}
 
             {/* Printable Official Price List Modal */}
             {isPrintPriceListOpen && (
-                <div
-                    className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}
-                >
-                    <div className="print-modal-card relative my-auto flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/30 bg-white text-slate-900 shadow-2xl">
-                        <div className="no-print flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3.5 text-[#FAF7F0] sm:px-5">
-                            <div className="min-w-0 flex-1">
-                                <h3 className="text-sm font-bold sm:text-base">
-                                    Daftar Harga Resmi {store.name}
-                                </h3>
-                                <p className="text-[11px] text-[#B6C2BC]">
-                                    Siap cetak untuk dipajang di etalase toko di
-                                    Cikajang Garut
-                                </p>
+                <ModalPortal>
+                    <div
+                        className={`print-modal-backdrop ${luxuryStyles.modalBackdrop}`}
+                    >
+                        <div className="print-modal-card relative my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-3xl flex-col overflow-hidden rounded-2xl border border-[#C8A96A]/30 bg-white text-slate-900 shadow-2xl sm:max-h-[92dvh]">
+                            <div className="no-print flex shrink-0 flex-wrap items-center justify-between gap-3 border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3.5 text-[#FAF7F0] sm:px-5">
+                                <div className="min-w-0 flex-1">
+                                    <h3 className="text-sm font-bold sm:text-base">
+                                        Daftar Harga Resmi {store.name}
+                                    </h3>
+                                    <p className="text-[11px] text-[#B6C2BC]">
+                                        Siap cetak untuk dipajang di etalase
+                                        toko di Cikajang Garut
+                                    </p>
+                                </div>
+                                <div className="flex shrink-0 items-center gap-2">
+                                    <button
+                                        type="button"
+                                        onClick={() => window.print()}
+                                        className={`${luxuryStyles.goldBtn} min-h-[38px] px-3.5 py-2 text-xs`}
+                                    >
+                                        <Printer className="h-4 w-4" />
+                                        <span>Cetak</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() =>
+                                            setIsPrintPriceListOpen(false)
+                                        }
+                                        aria-label="Tutup daftar harga"
+                                        className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg text-[#B6C2BC] hover:bg-white/10 hover:text-white"
+                                    >
+                                        <X className="h-5 w-5" />
+                                    </button>
+                                </div>
                             </div>
-                            <div className="flex shrink-0 items-center gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => window.print()}
-                                    className={`${luxuryStyles.goldBtn} min-h-[38px] px-3.5 py-2 text-xs`}
-                                >
-                                    <Printer className="h-4 w-4" />
-                                    <span>Cetak</span>
-                                </button>
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        setIsPrintPriceListOpen(false)
-                                    }
-                                    aria-label="Tutup daftar harga"
-                                    className="flex h-9 w-9 touch-manipulation items-center justify-center rounded-lg text-[#B6C2BC] hover:bg-white/10 hover:text-white"
-                                >
-                                    <X className="h-5 w-5" />
-                                </button>
-                            </div>
-                        </div>
 
-                        <div className="space-y-4 overflow-y-auto bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
+                            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
                             <div className="border-b-2 border-slate-900 pb-3 text-center">
                                 <h2 className="text-lg font-bold tracking-wider text-slate-900 uppercase sm:text-xl">
                                     {store.name}
@@ -1484,6 +1494,7 @@ export default function InventoryIndex({
                         </div>
                     </div>
                 </div>
+                </ModalPortal>
             )}
         </div>
     );

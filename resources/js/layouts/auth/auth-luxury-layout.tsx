@@ -1,6 +1,7 @@
 import { Link, usePage } from '@inertiajs/react';
 import { Layers, Lock, Moon, ShieldCheck, Sparkles, Sun } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
+import { PwaAuthInstallPill } from '@/components/pwa-install-ui';
 import { useAppearance } from '@/hooks/use-appearance';
 import { resolveAppName } from '@/lib/utils';
 import { home } from '@/routes';
@@ -229,11 +230,14 @@ export default function AuthLuxuryLayout({
                     </div>
 
                     {/* Subtle Footer Security Note */}
-                    <footer className="relative z-10 mx-auto flex w-full max-w-[420px] shrink-0 items-center justify-center gap-2 text-center text-xs text-[#9BA9A2] lg:text-[#737B75] lg:dark:text-[#7D8680]">
-                        <Lock className="size-3.5 shrink-0 text-[#C8A96A]/85 lg:text-[#9B7E46] lg:dark:text-[#C8A96A]/80" />
-                        <span>
-                            Dilindungi autentikasi sesi terenkripsi
-                        </span>
+                    <footer className="relative z-10 mx-auto flex w-full max-w-[420px] shrink-0 flex-col items-center gap-2.5 text-center text-xs text-[#9BA9A2] lg:text-[#737B75] lg:dark:text-[#7D8680]">
+                        <PwaAuthInstallPill />
+                        <div className="flex items-center justify-center gap-2">
+                            <Lock className="size-3.5 shrink-0 text-[#C8A96A]/85 lg:text-[#9B7E46] lg:dark:text-[#C8A96A]/80" />
+                            <span>
+                                Dilindungi autentikasi sesi terenkripsi
+                            </span>
+                        </div>
                     </footer>
                 </main>
             </div>

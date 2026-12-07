@@ -16,6 +16,7 @@ import InputError from '@/components/input-error';
 import {
     GoldHairline,
     LuxuryPageHeader,
+    ModalPortal,
     luxuryStyles,
 } from '@/components/luxury-ui';
 import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
@@ -677,33 +678,34 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
 
             {/* Record Payment Modal */}
             {activePaymentDebt && (
-                <div className={luxuryStyles.modalBackdrop}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in`}
-                    >
-                        <GoldHairline />
+                <ModalPortal>
+                    <div className={luxuryStyles.modalBackdrop}>
+                        <div
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in sm:max-h-[90dvh]`}
+                        >
+                            <GoldHairline />
 
-                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
-                            <div className="min-w-0">
-                                <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                    Catat Pembayaran Bon Petani
-                                </h3>
-                                <p className="truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                    {activePaymentDebt.customerName} (
-                                    {activePaymentDebt.invoiceNumber})
-                                </p>
+                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-4 py-3.5 sm:px-5 sm:py-4 dark:border-white/10">
+                                <div className="min-w-0">
+                                    <h3 className="text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                        Catat Pembayaran Bon Petani
+                                    </h3>
+                                    <p className="truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                        {activePaymentDebt.customerName} (
+                                        {activePaymentDebt.invoiceNumber})
+                                    </p>
+                                </div>
+                                <button
+                                    type="button"
+                                    onClick={() => setActivePaymentDebt(null)}
+                                    aria-label="Tutup modal pembayaran"
+                                    className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
+                                >
+                                    <X className="h-4 w-4" />
+                                </button>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() => setActivePaymentDebt(null)}
-                                aria-label="Tutup modal pembayaran"
-                                className="flex h-9 w-9 shrink-0 touch-manipulation items-center justify-center rounded-lg text-[#737B75] hover:bg-black/5 hover:text-[#111815] dark:text-[#9BA9A2] dark:hover:bg-white/10 dark:hover:text-white"
-                            >
-                                <X className="h-4 w-4" />
-                            </button>
-                        </div>
 
-                        <div className="flex-1 space-y-4 overflow-y-auto p-5">
+                            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
                             <div
                                 className={`${luxuryStyles.subCard} space-y-1.5 p-3.5 font-mono`}
                             >
@@ -734,6 +736,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             </div>
 
                             <form
+                                id="debt-payment-form"
                                 onSubmit={handleRecordPayment}
                                 className="space-y-3"
                             >
@@ -852,42 +855,43 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                                         className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                     />
                                 </div>
-
-                                <div className="flex items-center justify-end gap-2 pt-2">
-                                    <button
-                                        type="button"
-                                        onClick={() =>
-                                            setActivePaymentDebt(null)
-                                        }
-                                        className={`${luxuryStyles.secondaryBtn} min-h-[42px] flex-1 px-3.5 py-2 sm:min-h-[38px] sm:flex-none`}
-                                    >
-                                        Batal
-                                    </button>
-                                    <button
-                                        type="submit"
-                                        disabled={paymentForm.processing}
-                                        className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 px-4 py-2 sm:min-h-[38px] sm:flex-none`}
-                                    >
-                                        {paymentForm.processing
-                                            ? 'Menyimpan...'
-                                            : 'Konfirmasi Pembayaran'}
-                                    </button>
-                                </div>
                             </form>
+                        </div>
+
+                        <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#EFEAE0] bg-[#FAF7F1]/85 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-white/10 dark:bg-white/[0.03]">
+                            <button
+                                type="button"
+                                onClick={() => setActivePaymentDebt(null)}
+                                className={`${luxuryStyles.secondaryBtn} min-h-[42px] shrink-0 px-4 py-2 sm:min-h-[38px]`}
+                            >
+                                Batal
+                            </button>
+                            <button
+                                type="submit"
+                                form="debt-payment-form"
+                                disabled={paymentForm.processing}
+                                className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 whitespace-nowrap px-4 py-2 sm:min-h-[38px] sm:flex-none sm:px-5`}
+                            >
+                                {paymentForm.processing
+                                    ? 'Menyimpan...'
+                                    : 'Konfirmasi Pembayaran'}
+                            </button>
                         </div>
                     </div>
                 </div>
+                </ModalPortal>
             )}
 
             {/* Payment History Modal */}
             {historyDebt && (
-                <div className={luxuryStyles.modalBackdrop}>
-                    <div
-                        className={`${luxuryStyles.modalCard} flex max-h-[90dvh] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in`}
-                    >
-                        <GoldHairline />
+                <ModalPortal>
+                    <div className={luxuryStyles.modalBackdrop}>
+                        <div
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-md animate-in flex-col text-xs duration-150 zoom-in-95 fade-in sm:max-h-[90dvh]`}
+                        >
+                            <GoldHairline />
 
-                        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-5 py-4 dark:border-white/10">
+                            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-[#EFEAE0] px-4 py-3.5 sm:px-5 sm:py-4 dark:border-white/10">
                             <div className="min-w-0">
                                 <h3 className="truncate text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
                                     Riwayat Cicilan: {historyDebt.customerName}
@@ -909,7 +913,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                             </button>
                         </div>
 
-                        <div className="flex-1 space-y-2 overflow-y-auto p-5">
+                        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-4 sm:p-5">
                             {historyDebt.payments.length === 0 ? (
                                 <p className="py-6 text-center text-[#626A65] italic dark:text-[#9BA9A2]">
                                     Belum ada pembayaran yang dicatat untuk bon
@@ -955,6 +959,7 @@ export default function DebtsIndex({ debts, summary }: DebtsIndexProps) {
                         </div>
                     </div>
                 </div>
+                </ModalPortal>
             )}
         </div>
     );
