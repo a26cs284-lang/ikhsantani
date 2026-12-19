@@ -67,7 +67,7 @@ Dokumen ini merupakan acuan final bagi tim **Data Science (DS)** dan **Fullstack
 - **Aturan isi**:
   - Ambil dari sumber publik kredibel (mis. Balitsa/Litbang Kementan, Cybex Kementan, atau literatur resmi) dan cantumkan di `source_name` / `source_url`.
   - Kolom `preventive_advice` fokus ke **pencegahan/penanganan kultur teknis dan kategori bahan aktif secara umum**, **tanpa mencantumkan dosis atau takaran racikan** (aturan pemakaian merujuk ke kemasan pabrik asli).
-  - Halaman web `/advisories` bersifat *read-only* bagi toko. Data contoh seeder dihapus otomatis saat impor menggunakan flag `--fresh`.
+  - Halaman web `/advisories` bersifat *read-only* bagi toko. Data sebelumnya dihapus otomatis saat impor menggunakan flag `--fresh`.
 
 ### 9. `crop_advisory_product.csv`
 - Kolom wajib: `id`, `crop_advisory_id` *(FK -> crop_advisories.id)*, `product_id` *(FK -> products.id)*, `sort_order` (default `0`).

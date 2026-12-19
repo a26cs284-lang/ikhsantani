@@ -14,6 +14,7 @@ declare module '@inertiajs/core' {
             auth: Auth;
             store: StoreInfo;
             navCounts: NavCounts | null;
+            analyticsDashboardUrl: string | null;
             sidebarOpen: boolean;
             [key: string]: unknown;
         };

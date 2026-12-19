@@ -7,6 +7,7 @@ use App\Models\CropAdvisory;
 use App\Models\Debt;
 use App\Models\DebtPayment;
 use App\Models\Product;
+use App\Models\StoreSetting;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use App\Models\User;
@@ -150,11 +151,39 @@ test('app:import-csv imports relational csv tables with nullable columns, custom
 
         $advisory = CropAdvisory::query()->findOrFail(60);
         expect($advisory->problem_type)->toBe('Bakteri Daun')
-            ->and($advisory->source_name)->toBe('Balitsa Kementan')
+            ->and($advisory->source_name)->toBe(['Balitsa Kementan'])
+            ->and($advisory->source_url)->toBe(['https://example.org/balitsa'])
             ->and($advisory->recommendedProducts)->toHaveCount(1);
     } finally {
         File::deleteDirectory($dir);
     }
+});
+
+test('app:import-csv imports official impor_final dataset cleanly while preserving store_settings', function (): void {
+    $imporDir = base_path('impor_final');
+    if (! is_dir($imporDir)) {
+        $this->markTestSkipped('Official impor_final directory is not present.');
+    }
+
+    StoreSetting::factory()->create(['name' => 'IkhsanTani']);
+
+    $this->artisan('app:import-csv', ['path' => $imporDir, '--fresh' => true])
+        ->assertSuccessful();
+
+    expect(StoreSetting::count())->toBe(1)
+        ->and(Product::count())->toBe(189)
+        ->and(CropAdvisory::count())->toBe(35)
+        ->and(Transaction::count())->toBe(782)
+        ->and(TransactionItem::count())->toBe(1406)
+        ->and(Debt::count())->toBe(188)
+        ->and(DebtPayment::count())->toBe(115);
+
+    $admil = Product::query()->findOrFail(2);
+    expect($admil->active_ingredient)->toBe(['Amonium glufosinat 160 g/l (setara glufosinat 146,2 g/l)']);
+
+    $adv23 = CropAdvisory::query()->findOrFail(23);
+    expect($adv23->source_name)->toHaveCount(1)
+        ->and($adv23->source_url)->toHaveCount(3);
 });
 
 test('app:import-csv rolls back changes on invalid csv values and fails on missing directory', function (): void {

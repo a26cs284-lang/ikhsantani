@@ -47,3 +47,71 @@ export function formatIndonesianToday(): string {
         dateStyle: 'long',
     });
 }
+
+export function formatArrayText(
+    items: readonly string[] | null | undefined,
+    separator = '; ',
+): string {
+    if (!items || items.length === 0) {
+        return '';
+    }
+
+    return items
+        .map((item) => item.trim())
+        .filter((item) => item !== '')
+        .join(separator);
+}
+
+export function matchesArrayKeyword(
+    items: readonly string[] | null | undefined,
+    keyword: string,
+): boolean {
+    if (!items || items.length === 0 || keyword === '') {
+        return false;
+    }
+
+    return items.some((item) => item.toLowerCase().includes(keyword));
+}
+
+export function isSafeHttpUrl(url: string): boolean {
+    return /^https?:\/\//i.test(url.trim());
+}
+
+const SHORT_ID_MONTHS = [
+    'Jan',
+    'Feb',
+    'Mar',
+    'Apr',
+    'Mei',
+    'Jun',
+    'Jul',
+    'Agu',
+    'Sep',
+    'Okt',
+    'Nov',
+    'Des',
+];
+
+export function formatIsoDateShort(isoDate: string): string {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+    if (!match) {
+        return isoDate;
+    }
+
+    const monthIndex = Number(match[2]) - 1;
+    const monthLabel = SHORT_ID_MONTHS[monthIndex] ?? match[2];
+
+    return `${Number(match[3])} ${monthLabel} ${match[1]}`;
+}
+
+export function formatIsoMonthLabel(isoMonth: string): string {
+    const match = /^(\d{4})-(\d{2})$/.exec(isoMonth.trim());
+    if (!match) {
+        return isoMonth;
+    }
+
+    const monthIndex = Number(match[2]) - 1;
+    const monthLabel = SHORT_ID_MONTHS[monthIndex] ?? match[2];
+
+    return `${monthLabel} ${match[1]}`;
+}

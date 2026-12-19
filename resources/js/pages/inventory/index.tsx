@@ -23,7 +23,12 @@ import {
     ModalPortal,
     luxuryStyles,
 } from '@/components/luxury-ui';
-import { formatIndonesianToday, formatRupiah } from '@/lib/format';
+import {
+    formatArrayText,
+    formatIndonesianToday,
+    formatRupiah,
+    matchesArrayKeyword,
+} from '@/lib/format';
 import inventory from '@/routes/inventory';
 import type { Product, ProductCategory } from '@/types';
 
@@ -154,8 +159,8 @@ export default function InventoryIndex({
             selling_price: product.sellingPrice,
             stock: product.stock,
             min_stock: product.minStock,
-            active_ingredient: product.activeIngredient ?? '',
-            target_pests: product.targetPests ?? '',
+            active_ingredient: formatArrayText(product.activeIngredient),
+            target_pests: formatArrayText(product.targetPests),
             product_info_source: product.productInfoSource ?? '',
             is_cost_price_estimated: product.isCostPriceEstimated,
         });
@@ -213,10 +218,8 @@ export default function InventoryIndex({
                 keyword === '' ||
                 product.name.toLowerCase().includes(keyword) ||
                 product.sku.toLowerCase().includes(keyword) ||
-                (product.activeIngredient ?? '')
-                    .toLowerCase()
-                    .includes(keyword) ||
-                (product.targetPests ?? '').toLowerCase().includes(keyword);
+                matchesArrayKeyword(product.activeIngredient, keyword) ||
+                matchesArrayKeyword(product.targetPests, keyword);
 
             const matchCategory =
                 selectedCategory === 'Semua' ||
@@ -432,9 +435,7 @@ export default function InventoryIndex({
                 {/* Mobile & Card View */}
                 <div
                     className={
-                        displayMode === 'cards'
-                            ? 'block'
-                            : 'block md:hidden'
+                        displayMode === 'cards' ? 'block' : 'block md:hidden'
                     }
                 >
                     <div
@@ -490,19 +491,25 @@ export default function InventoryIndex({
                                             </div>
                                         </div>
 
-                                        {product.activeIngredient && (
+                                        {product.activeIngredient.length >
+                                            0 && (
                                             <div className="rounded-xl border border-emerald-700/15 bg-emerald-500/10 px-2.5 py-1.5 text-xs font-medium text-[#0F3327] dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
                                                 Bahan Aktif:{' '}
-                                                {product.activeIngredient}
+                                                {formatArrayText(
+                                                    product.activeIngredient,
+                                                    ' · ',
+                                                )}
                                             </div>
                                         )}
 
-                                        {product.targetPests && (
+                                        {product.targetPests.length > 0 && (
                                             <p className="text-[11px] leading-relaxed text-[#4E5752] dark:text-[#B6C2BC]">
                                                 <span className="font-semibold text-[#111815] dark:text-[#FAF7F0]">
                                                     Sasaran:
                                                 </span>{' '}
-                                                {product.targetPests}
+                                                {formatArrayText(
+                                                    product.targetPests,
+                                                )}
                                             </p>
                                         )}
 
@@ -698,25 +705,28 @@ export default function InventoryIndex({
                                                     <div className="mt-0.5 font-mono text-xs text-[#737B75] dark:text-[#9BA9A2]">
                                                         {product.sku}
                                                     </div>
-                                                    {product.activeIngredient && (
+                                                    {product.activeIngredient
+                                                        .length > 0 && (
                                                         <div className="mt-1 text-[11px] font-medium text-[#0F3327] dark:text-emerald-300">
                                                             Bahan Aktif:{' '}
-                                                            {
-                                                                product.activeIngredient
-                                                            }
+                                                            {formatArrayText(
+                                                                product.activeIngredient,
+                                                                ' · ',
+                                                            )}
                                                         </div>
                                                     )}
-                                                    {product.targetPests && (
+                                                    {product.targetPests
+                                                        .length > 0 && (
                                                         <div
                                                             className="mt-0.5 max-w-xs truncate text-[11px] text-[#626A65] dark:text-[#9BA9A2]"
-                                                            title={
-                                                                product.targetPests
-                                                            }
+                                                            title={formatArrayText(
+                                                                product.targetPests,
+                                                            )}
                                                         >
                                                             Sasaran:{' '}
-                                                            {
-                                                                product.targetPests
-                                                            }
+                                                            {formatArrayText(
+                                                                product.targetPests,
+                                                            )}
                                                         </div>
                                                     )}
                                                     {product.productInfoSource && (
@@ -946,312 +956,331 @@ export default function InventoryIndex({
                                 onSubmit={handleSaveProduct}
                                 className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 text-xs sm:p-5"
                             >
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Kode SKU / Barcode
-                                    </label>
-                                    <input
-                                        type="text"
-                                        required
-                                        value={form.data.sku}
-                                        onChange={(e) =>
-                                            form.setData('sku', e.target.value)
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.sku}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Kategori
-                                    </label>
-                                    <input
-                                        type="text"
-                                        required
-                                        list="product-category-presets"
-                                        placeholder="Pilih atau ketik kategori..."
-                                        value={form.data.category}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'category',
-                                                e.target.value,
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <datalist id="product-category-presets">
-                                        {categories.map((cat) => (
-                                            <option key={cat} value={cat} />
-                                        ))}
-                                    </datalist>
-                                    <div className="no-scrollbar mt-1.5 flex items-center gap-1 overflow-x-auto pb-0.5 sm:hidden">
-                                        {categories.map((cat) => (
-                                            <button
-                                                key={cat}
-                                                type="button"
-                                                onClick={() =>
-                                                    form.setData(
-                                                        'category',
-                                                        cat,
-                                                    )
-                                                }
-                                                className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors ${
-                                                    form.data.category === cat
-                                                        ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
-                                                        : 'bg-[#F5F1E8] text-[#4E5752] dark:bg-white/[0.06] dark:text-[#9BA9A2]'
-                                                }`}
-                                            >
-                                                {cat}
-                                            </button>
-                                        ))}
-                                    </div>
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.category}
-                                    />
-                                </div>
-
-                                <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Nama Produk Dagang
-                                    </label>
-                                    <input
-                                        type="text"
-                                        required
-                                        placeholder="Contoh: Antracol 70 WP / NPK Mutiara 16-16-16"
-                                        value={form.data.name}
-                                        onChange={(e) =>
-                                            form.setData('name', e.target.value)
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base font-semibold sm:min-h-[38px] sm:text-sm`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.name}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Bahan Aktif
-                                    </label>
-                                    <input
-                                        type="text"
-                                        placeholder="Contoh: Propineb 70% / Fipronil 50 g/l"
-                                        value={form.data.active_ingredient}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'active_ingredient',
-                                                e.target.value,
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.active_ingredient}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Satuan Kemasan
-                                    </label>
-                                    <input
-                                        type="text"
-                                        required
-                                        placeholder="Contoh: Bungkus 500 gr / Botol 250 ml / Zak 50 kg"
-                                        value={form.data.unit}
-                                        onChange={(e) =>
-                                            form.setData('unit', e.target.value)
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.unit}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Harga Modal / Kulakan (Rp, opsional)
-                                    </label>
-                                    <input
-                                        type="number"
-                                        inputMode="numeric"
-                                        min="0"
-                                        placeholder="Kosongkan jika belum ada"
-                                        value={form.data.cost_price ?? ''}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'cost_price',
-                                                e.target.value === ''
-                                                    ? null
-                                                    : Number(e.target.value),
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.cost_price}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Harga Jual Resmi Toko (Rp)
-                                    </label>
-                                    <input
-                                        type="number"
-                                        inputMode="numeric"
-                                        min="0"
-                                        required
-                                        value={form.data.selling_price}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'selling_price',
-                                                Number(e.target.value),
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold text-[#0F3327] sm:min-h-[38px] sm:text-xs dark:text-[#E5C98E]`}
-                                    />
-                                    {form.data.cost_price !== null &&
-                                        form.data.selling_price <
-                                            form.data.cost_price && (
-                                            <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
-                                                Peringatan: Harga jual di bawah
-                                                harga modal (potensi rugi)!
-                                            </p>
-                                        )}
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.selling_price}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Stok Fisik Saat Ini
-                                    </label>
-                                    <input
-                                        type="number"
-                                        inputMode="numeric"
-                                        min="0"
-                                        required
-                                        value={form.data.stock}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'stock',
-                                                Number(e.target.value),
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.stock}
-                                    />
-                                </div>
-
-                                <div>
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Batas Minimal Stok (Peringatan)
-                                    </label>
-                                    <input
-                                        type="number"
-                                        inputMode="numeric"
-                                        min="0"
-                                        required
-                                        value={form.data.min_stock}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'min_stock',
-                                                Number(e.target.value),
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.min_stock}
-                                    />
-                                </div>
-
-                                <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Hama / Penyakit Sasaran Petani
-                                    </label>
-                                    <input
-                                        type="text"
-                                        placeholder="Contoh: Ulat grayak kol, busuk buah cabai, wereng batang padi"
-                                        value={form.data.target_pests}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'target_pests',
-                                                e.target.value,
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={form.errors.target_pests}
-                                    />
-                                </div>
-
-                                <div className="sm:col-span-2">
-                                    <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                        Sumber Informasi Produk (opsional)
-                                    </label>
-                                    <input
-                                        type="text"
-                                        placeholder="Contoh: Label Kemasan Resmi Bayer / Portal Kementan"
-                                        value={form.data.product_info_source}
-                                        onChange={(e) =>
-                                            form.setData(
-                                                'product_info_source',
-                                                e.target.value,
-                                            )
-                                        }
-                                        className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
-                                    />
-                                    <InputError
-                                        className="mt-1"
-                                        message={
-                                            form.errors.product_info_source
-                                        }
-                                    />
-                                </div>
-
-                                <div
-                                    className={`${luxuryStyles.subCard} flex flex-wrap gap-4 px-3 py-2 sm:col-span-2`}
-                                >
-                                    <label className="flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 text-[#2A322E] dark:text-[#DFDBD0]">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Kode SKU / Barcode
+                                        </label>
                                         <input
-                                            type="checkbox"
-                                            checked={
-                                                form.data
-                                                    .is_cost_price_estimated
+                                            type="text"
+                                            required
+                                            value={form.data.sku}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'sku',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.sku}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Kategori
+                                        </label>
+                                        <input
+                                            type="text"
+                                            required
+                                            list="product-category-presets"
+                                            placeholder="Pilih atau ketik kategori..."
+                                            value={form.data.category}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'category',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <datalist id="product-category-presets">
+                                            {categories.map((cat) => (
+                                                <option key={cat} value={cat} />
+                                            ))}
+                                        </datalist>
+                                        <div className="no-scrollbar mt-1.5 flex items-center gap-1 overflow-x-auto pb-0.5 sm:hidden">
+                                            {categories.map((cat) => (
+                                                <button
+                                                    key={cat}
+                                                    type="button"
+                                                    onClick={() =>
+                                                        form.setData(
+                                                            'category',
+                                                            cat,
+                                                        )
+                                                    }
+                                                    className={`shrink-0 rounded-lg px-2 py-1 text-[11px] font-medium whitespace-nowrap transition-colors ${
+                                                        form.data.category ===
+                                                        cat
+                                                            ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
+                                                            : 'bg-[#F5F1E8] text-[#4E5752] dark:bg-white/[0.06] dark:text-[#9BA9A2]'
+                                                    }`}
+                                                >
+                                                    {cat}
+                                                </button>
+                                            ))}
+                                        </div>
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.category}
+                                        />
+                                    </div>
+
+                                    <div className="sm:col-span-2">
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Nama Produk Dagang
+                                        </label>
+                                        <input
+                                            type="text"
+                                            required
+                                            placeholder="Contoh: Antracol 70 WP / NPK Mutiara 16-16-16"
+                                            value={form.data.name}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'name',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base font-semibold sm:min-h-[38px] sm:text-sm`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.name}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Bahan Aktif
+                                        </label>
+                                        <input
+                                            type="text"
+                                            placeholder="Contoh: Simoksanil 29%; Famoksadon 22,5%"
+                                            value={form.data.active_ingredient}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'active_ingredient',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={
+                                                form.errors.active_ingredient
+                                            }
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Satuan Kemasan
+                                        </label>
+                                        <input
+                                            type="text"
+                                            required
+                                            placeholder="Contoh: Bungkus 500 gr / Botol 250 ml / Zak 50 kg"
+                                            value={form.data.unit}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'unit',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.unit}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Harga Modal / Kulakan (Rp, opsional)
+                                        </label>
+                                        <input
+                                            type="number"
+                                            inputMode="numeric"
+                                            min="0"
+                                            placeholder="Kosongkan jika belum ada"
+                                            value={form.data.cost_price ?? ''}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'cost_price',
+                                                    e.target.value === ''
+                                                        ? null
+                                                        : Number(
+                                                              e.target.value,
+                                                          ),
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.cost_price}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Harga Jual Resmi Toko (Rp)
+                                        </label>
+                                        <input
+                                            type="number"
+                                            inputMode="numeric"
+                                            min="0"
+                                            required
+                                            value={form.data.selling_price}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'selling_price',
+                                                    Number(e.target.value),
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold text-[#0F3327] sm:min-h-[38px] sm:text-xs dark:text-[#E5C98E]`}
+                                        />
+                                        {form.data.cost_price !== null &&
+                                            form.data.selling_price <
+                                                form.data.cost_price && (
+                                                <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                                                    Peringatan: Harga jual di
+                                                    bawah harga modal (potensi
+                                                    rugi)!
+                                                </p>
+                                            )}
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.selling_price}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Stok Fisik Saat Ini
+                                        </label>
+                                        <input
+                                            type="number"
+                                            inputMode="numeric"
+                                            min="0"
+                                            required
+                                            value={form.data.stock}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'stock',
+                                                    Number(e.target.value),
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.stock}
+                                        />
+                                    </div>
+
+                                    <div>
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Batas Minimal Stok (Peringatan)
+                                        </label>
+                                        <input
+                                            type="number"
+                                            inputMode="numeric"
+                                            min="0"
+                                            required
+                                            value={form.data.min_stock}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'min_stock',
+                                                    Number(e.target.value),
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.min_stock}
+                                        />
+                                    </div>
+
+                                    <div className="sm:col-span-2">
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Hama / Penyakit Sasaran Petani
+                                        </label>
+                                        <input
+                                            type="text"
+                                            placeholder="Contoh: Ulat grayak; Busuk buah cabai (pisahkan dengan ; )"
+                                            value={form.data.target_pests}
+                                            onChange={(e) =>
+                                                form.setData(
+                                                    'target_pests',
+                                                    e.target.value,
+                                                )
+                                            }
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
+                                        />
+                                        <InputError
+                                            className="mt-1"
+                                            message={form.errors.target_pests}
+                                        />
+                                    </div>
+
+                                    <div className="sm:col-span-2">
+                                        <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                            Sumber Informasi Produk (opsional)
+                                        </label>
+                                        <input
+                                            type="text"
+                                            placeholder="Contoh: Label Kemasan Resmi Bayer / Portal Kementan"
+                                            value={
+                                                form.data.product_info_source
                                             }
                                             onChange={(e) =>
                                                 form.setData(
-                                                    'is_cost_price_estimated',
-                                                    e.target.checked,
+                                                    'product_info_source',
+                                                    e.target.value,
                                                 )
                                             }
-                                            className="h-5 w-5 rounded border-[#C7BFB0] text-[#0F3327]"
+                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 text-base sm:min-h-[38px] sm:text-xs`}
                                         />
-                                        <span>Harga modal masih estimasi</span>
-                                    </label>
+                                        <InputError
+                                            className="mt-1"
+                                            message={
+                                                form.errors.product_info_source
+                                            }
+                                        />
+                                    </div>
+
+                                    <div
+                                        className={`${luxuryStyles.subCard} flex flex-wrap gap-4 px-3 py-2 sm:col-span-2`}
+                                    >
+                                        <label className="flex min-h-[40px] w-full cursor-pointer items-center gap-2.5 text-[#2A322E] dark:text-[#DFDBD0]">
+                                            <input
+                                                type="checkbox"
+                                                checked={
+                                                    form.data
+                                                        .is_cost_price_estimated
+                                                }
+                                                onChange={(e) =>
+                                                    form.setData(
+                                                        'is_cost_price_estimated',
+                                                        e.target.checked,
+                                                    )
+                                                }
+                                                className="h-5 w-5 rounded border-[#C7BFB0] text-[#0F3327]"
+                                            />
+                                            <span>
+                                                Harga modal masih estimasi
+                                            </span>
+                                        </label>
+                                    </div>
                                 </div>
-                            </div>
                             </form>
 
                             <div className="flex shrink-0 items-center justify-end gap-2 border-t border-[#EFEAE0] bg-[#FAF7F1]/85 px-4 py-3 sm:px-5 sm:py-3.5 dark:border-white/10 dark:bg-white/[0.03]">
@@ -1266,7 +1295,7 @@ export default function InventoryIndex({
                                     type="submit"
                                     form="inventory-product-form"
                                     disabled={form.processing}
-                                    className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 whitespace-nowrap px-4 py-2 text-xs sm:min-h-[38px] sm:flex-none sm:px-5`}
+                                    className={`${luxuryStyles.primaryBtn} min-h-[42px] flex-1 px-4 py-2 text-xs whitespace-nowrap sm:min-h-[38px] sm:flex-none sm:px-5`}
                                 >
                                     {form.processing
                                         ? 'Menyimpan...'
@@ -1328,7 +1357,7 @@ export default function InventoryIndex({
                                 <button
                                     type="button"
                                     onClick={handleConfirmStockAdjustment}
-                                    className={`${luxuryStyles.primaryBtn} min-h-[40px] flex-1 whitespace-nowrap px-4 py-2 sm:min-h-[38px] sm:flex-none`}
+                                    className={`${luxuryStyles.primaryBtn} min-h-[40px] flex-1 px-4 py-2 whitespace-nowrap sm:min-h-[38px] sm:flex-none`}
                                 >
                                     Simpan Penyesuaian
                                 </button>
@@ -1422,78 +1451,79 @@ export default function InventoryIndex({
                             </div>
 
                             <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
-                            <div className="border-b-2 border-slate-900 pb-3 text-center">
-                                <h2 className="text-lg font-bold tracking-wider text-slate-900 uppercase sm:text-xl">
-                                    {store.name}
-                                </h2>
-                                <p className="text-xs font-medium text-slate-600">
-                                    {store.address} · Telp: {store.phone}
-                                </p>
-                                <p className="mt-0.5 text-[11px] text-slate-500 italic">
-                                    Daftar Harga Resmi Obat Hama Tanaman, Jamur
-                                    &amp; Pupuk (Update:{' '}
-                                    {formatIndonesianToday()})
-                                </p>
-                            </div>
+                                <div className="border-b-2 border-slate-900 pb-3 text-center">
+                                    <h2 className="text-lg font-bold tracking-wider text-slate-900 uppercase sm:text-xl">
+                                        {store.name}
+                                    </h2>
+                                    <p className="text-xs font-medium text-slate-600">
+                                        {store.address} · Telp: {store.phone}
+                                    </p>
+                                    <p className="mt-0.5 text-[11px] text-slate-500 italic">
+                                        Daftar Harga Resmi Obat Hama Tanaman,
+                                        Jamur &amp; Pupuk (Update:{' '}
+                                        {formatIndonesianToday()})
+                                    </p>
+                                </div>
 
-                            <div className="overflow-x-auto">
-                                <table className="w-full border border-slate-300 text-left text-xs">
-                                    <thead>
-                                        <tr className="border-b border-slate-300 bg-slate-100">
-                                            <th className="border-r border-slate-300 px-3 py-2">
-                                                No
-                                            </th>
-                                            <th className="border-r border-slate-300 px-3 py-2">
-                                                Nama Produk
-                                            </th>
-                                            <th className="border-r border-slate-300 px-3 py-2">
-                                                Kategori
-                                            </th>
-                                            <th className="border-r border-slate-300 px-3 py-2">
-                                                Kemasan
-                                            </th>
-                                            <th className="px-3 py-2 text-right">
-                                                Harga Jual Resmi
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody className="divide-y divide-slate-200">
-                                        {products.map((product, idx) => (
-                                            <tr key={product.id}>
-                                                <td className="border-r border-slate-200 px-3 py-1.5 text-center font-mono">
-                                                    {idx + 1}
-                                                </td>
-                                                <td className="border-r border-slate-200 px-3 py-1.5 font-medium text-slate-900">
-                                                    {product.name}
-                                                </td>
-                                                <td className="border-r border-slate-200 px-3 py-1.5 text-slate-600">
-                                                    {product.category}
-                                                </td>
-                                                <td className="border-r border-slate-200 px-3 py-1.5 text-slate-600">
-                                                    {product.unit}
-                                                </td>
-                                                <td className="px-3 py-1.5 text-right font-mono font-bold text-slate-900">
-                                                    {formatRupiah(
-                                                        product.sellingPrice,
-                                                    )}
-                                                </td>
+                                <div className="overflow-x-auto">
+                                    <table className="w-full border border-slate-300 text-left text-xs">
+                                        <thead>
+                                            <tr className="border-b border-slate-300 bg-slate-100">
+                                                <th className="border-r border-slate-300 px-3 py-2">
+                                                    No
+                                                </th>
+                                                <th className="border-r border-slate-300 px-3 py-2">
+                                                    Nama Produk
+                                                </th>
+                                                <th className="border-r border-slate-300 px-3 py-2">
+                                                    Kategori
+                                                </th>
+                                                <th className="border-r border-slate-300 px-3 py-2">
+                                                    Kemasan
+                                                </th>
+                                                <th className="px-3 py-2 text-right">
+                                                    Harga Jual Resmi
+                                                </th>
                                             </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
-                            </div>
+                                        </thead>
+                                        <tbody className="divide-y divide-slate-200">
+                                            {products.map((product, idx) => (
+                                                <tr key={product.id}>
+                                                    <td className="border-r border-slate-200 px-3 py-1.5 text-center font-mono">
+                                                        {idx + 1}
+                                                    </td>
+                                                    <td className="border-r border-slate-200 px-3 py-1.5 font-medium text-slate-900">
+                                                        {product.name}
+                                                    </td>
+                                                    <td className="border-r border-slate-200 px-3 py-1.5 text-slate-600">
+                                                        {product.category}
+                                                    </td>
+                                                    <td className="border-r border-slate-200 px-3 py-1.5 text-slate-600">
+                                                        {product.unit}
+                                                    </td>
+                                                    <td className="px-3 py-1.5 text-right font-mono font-bold text-slate-900">
+                                                        {formatRupiah(
+                                                            product.sellingPrice,
+                                                        )}
+                                                    </td>
+                                                </tr>
+                                            ))}
+                                        </tbody>
+                                    </table>
+                                </div>
 
-                            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 text-[11px] text-slate-500">
-                                <span>
-                                    *Harga resmi transparan untuk para petani.
-                                </span>
-                                <span>
-                                    Penanggung Jawab: {store.owner_name}
-                                </span>
+                                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 text-[11px] text-slate-500">
+                                    <span>
+                                        *Harga resmi transparan untuk para
+                                        petani.
+                                    </span>
+                                    <span>
+                                        Penanggung Jawab: {store.owner_name}
+                                    </span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
                 </ModalPortal>
             )}
         </div>

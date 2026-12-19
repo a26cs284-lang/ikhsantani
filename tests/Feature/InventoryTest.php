@@ -3,6 +3,7 @@
 use App\Enums\ProductCategory;
 use App\Models\Product;
 use App\Models\User;
+use App\Support\StorePresenter;
 use Inertia\Testing\AssertableInertia as Assert;
 
 test('guests cannot access inventory management', function () {
@@ -61,7 +62,9 @@ test('authenticated users can create, update, adjust stock, soft delete, and exp
         ])
         ->assertRedirect();
 
-    expect($product->refresh()->name)->toBe('Score 250 EC Updated');
+    expect($product->refresh()->name)->toBe('Score 250 EC Updated')
+        ->and($product->active_ingredient)->toBe(['Difenokonazol 250 g/l'])
+        ->and($product->target_pests)->toBe(['Bercak daun']);
 
     $this->actingAs($user)
         ->patch(route('inventory.adjust-stock', $product), [
@@ -83,9 +86,8 @@ test('authenticated users can create, update, adjust stock, soft delete, and exp
         ->and(Product::withTrashed()->find($product->id))->not->toBeNull();
 });
 
-
 test('inventory supports null cost_price, custom categories, empty technical fields, and estimation flag', function (): void {
-    $user = \App\Models\User::factory()->create();
+    $user = User::factory()->create();
 
     $response = $this->actingAs($user)->post('/inventory', [
         'sku' => 'CUSTOM-ALT-01',
@@ -104,7 +106,7 @@ test('inventory supports null cost_price, custom categories, empty technical fie
 
     $response->assertRedirect();
 
-    $product = \App\Models\Product::query()->where('sku', 'CUSTOM-ALT-01')->firstOrFail();
+    $product = Product::query()->where('sku', 'CUSTOM-ALT-01')->firstOrFail();
 
     expect($product->category)->toBe('Alat Semprot')
         ->and($product->cost_price)->toBeNull()
@@ -112,4 +114,34 @@ test('inventory supports null cost_price, custom categories, empty technical fie
         ->and($product->target_pests)->toBeNull()
         ->and($product->product_info_source)->toBe('Label Kemasan Resmi')
         ->and($product->is_cost_price_estimated)->toBeTrue();
+});
+
+test('inventory handles multi-value postgres text arrays with internal decimal commas and keeps categories ordered cleanly', function (): void {
+    $user = User::factory()->create();
+
+    $this->actingAs($user)->post(route('inventory.store'), [
+        'sku' => 'FNG-MIX-01',
+        'name' => 'Produk Campuran',
+        'category' => 'Pupuk Kimia / NPK',
+        'unit' => '500 g',
+        'cost_price' => 50000,
+        'selling_price' => 65000,
+        'stock' => 10,
+        'min_stock' => 2,
+        'active_ingredient' => 'Simoksanil 29%; Famoksadon 22,5%',
+        'target_pests' => ['Busuk buah', 'Kanker batang (jeruk, apel)'],
+    ])->assertRedirect();
+
+    $product = Product::query()->where('sku', 'FNG-MIX-01')->firstOrFail();
+
+    expect($product->category)->toBe('Pupuk Kimia/NPK')
+        ->and($product->active_ingredient)->toBe(['Simoksanil 29%', 'Famoksadon 22,5%'])
+        ->and($product->target_pests)->toBe(['Busuk buah', 'Kanker batang (jeruk, apel)']);
+
+    Product::factory()->create(['category' => 'Belum Dikategorikan']);
+    Product::factory()->create(['category' => 'Lainnya']);
+
+    $categories = StorePresenter::productCategories();
+    expect($categories)->not->toContain('Pupuk Kimia / NPK')
+        ->and(array_slice($categories, -2))->toBe(['Lainnya', 'Belum Dikategorikan']);
 });

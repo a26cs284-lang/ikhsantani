@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect, useMemo, useState } from 'react';
+import { toast } from 'sonner';
 import InputError from '@/components/input-error';
 import {
     GoldHairline,
@@ -28,7 +29,12 @@ import {
     luxuryStyles,
 } from '@/components/luxury-ui';
 import { OfficialReceiptModal } from '@/components/official-receipt-modal';
-import { addDaysIsoDate, formatRupiah } from '@/lib/format';
+import {
+    addDaysIsoDate,
+    formatArrayText,
+    formatRupiah,
+    matchesArrayKeyword,
+} from '@/lib/format';
 import pos from '@/routes/pos';
 import type {
     PaymentMethod,
@@ -101,6 +107,59 @@ export default function PosIndex({
         setActiveReceipt(selectedReceipt);
     }, [selectedReceipt]);
 
+    useEffect(() => {
+        const handleChatbotAddProduct = (event: Event) => {
+            const customEvent = event as CustomEvent<{ productId?: number }>;
+            const productId = customEvent.detail?.productId;
+            if (typeof productId !== 'number') {
+                return;
+            }
+
+            const found = products.find(
+                (item) => item.id === productId && item.stock > 0,
+            );
+            if (!found) {
+                toast.error('Produk tidak ditemukan atau stok sedang habis.');
+                return;
+            }
+
+            setClientError(null);
+            setCart((prev) => {
+                const existing = prev.find(
+                    (item) => item.product.id === found.id,
+                );
+                if (existing) {
+                    if (existing.quantity >= found.stock) {
+                        setClientError(
+                            `Stok produk ${found.name} hanya tersedia ${found.stock} ${found.unit}.`,
+                        );
+                        return prev;
+                    }
+                    return prev.map((item) =>
+                        item.product.id === found.id
+                            ? { ...item, quantity: item.quantity + 1 }
+                            : item,
+                    );
+                }
+
+                return [...prev, { product: found, quantity: 1 }];
+            });
+            toast.success(`${found.name} ditambahkan ke keranjang kasir.`);
+        };
+
+        window.addEventListener(
+            'tanipost:pos-add-product',
+            handleChatbotAddProduct,
+        );
+
+        return () => {
+            window.removeEventListener(
+                'tanipost:pos-add-product',
+                handleChatbotAddProduct,
+            );
+        };
+    }, [products]);
+
     const categoryTabs = useMemo(() => ['Semua', ...categories], [categories]);
 
     const totalAmount = useMemo(
@@ -142,9 +201,7 @@ export default function PosIndex({
                 keyword === '' ||
                 product.name.toLowerCase().includes(keyword) ||
                 product.sku.toLowerCase().includes(keyword) ||
-                (product.activeIngredient ?? '')
-                    .toLowerCase()
-                    .includes(keyword);
+                matchesArrayKeyword(product.activeIngredient, keyword);
 
             const matchCategory =
                 selectedCategory === 'Semua' ||
@@ -463,9 +520,13 @@ export default function PosIndex({
                                                 <span>{product.unit}</span>
                                             </div>
 
-                                            {product.activeIngredient && (
+                                            {product.activeIngredient.length >
+                                                0 && (
                                                 <p className="mt-1.5 line-clamp-1 text-[10px] font-medium text-[#0F3327] dark:text-emerald-300">
-                                                    {product.activeIngredient}
+                                                    {formatArrayText(
+                                                        product.activeIngredient,
+                                                        ' · ',
+                                                    )}
                                                 </p>
                                             )}
                                         </div>
@@ -1043,71 +1104,71 @@ export default function PosIndex({
                             </div>
 
                             <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4 text-xs">
-                            {recentTransactions.length === 0 ? (
-                                <p className="py-8 text-center text-[#626A65] dark:text-[#9BA9A2]">
-                                    Belum ada riwayat transaksi.
-                                </p>
-                            ) : (
-                                recentTransactions.map((trx) => (
-                                    <button
-                                        key={trx.id}
-                                        type="button"
-                                        onClick={() => {
-                                            setIsHistoryOpen(false);
-                                            setActiveReceipt(trx);
-                                        }}
-                                        className={`${luxuryStyles.subCard} w-full p-3.5 text-left hover:border-[#C8A96A]/60 hover:bg-white dark:hover:bg-white/[0.06]`}
-                                    >
-                                        <div className="flex items-start justify-between gap-2">
-                                            <div>
-                                                <div className="font-mono font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                                    {trx.invoiceNumber}
+                                {recentTransactions.length === 0 ? (
+                                    <p className="py-8 text-center text-[#626A65] dark:text-[#9BA9A2]">
+                                        Belum ada riwayat transaksi.
+                                    </p>
+                                ) : (
+                                    recentTransactions.map((trx) => (
+                                        <button
+                                            key={trx.id}
+                                            type="button"
+                                            onClick={() => {
+                                                setIsHistoryOpen(false);
+                                                setActiveReceipt(trx);
+                                            }}
+                                            className={`${luxuryStyles.subCard} w-full p-3.5 text-left hover:border-[#C8A96A]/60 hover:bg-white dark:hover:bg-white/[0.06]`}
+                                        >
+                                            <div className="flex items-start justify-between gap-2">
+                                                <div>
+                                                    <div className="font-mono font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                        {trx.invoiceNumber}
+                                                    </div>
+                                                    <div className="mt-0.5 font-medium text-[#2A322E] dark:text-[#DFDBD0]">
+                                                        {trx.customerName}
+                                                    </div>
+                                                    <div className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
+                                                        {trx.date}
+                                                    </div>
                                                 </div>
-                                                <div className="mt-0.5 font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                                    {trx.customerName}
-                                                </div>
-                                                <div className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                                    {trx.date}
-                                                </div>
-                                            </div>
-                                            <div className="text-right">
-                                                <div className="font-mono text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                                    {formatRupiah(
-                                                        trx.totalAmount,
-                                                    )}
-                                                </div>
-                                                <span
-                                                    className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
-                                                        trx.paymentMethod ===
+                                                <div className="text-right">
+                                                    <div className="font-mono text-sm font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                        {formatRupiah(
+                                                            trx.totalAmount,
+                                                        )}
+                                                    </div>
+                                                    <span
+                                                        className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                                                            trx.paymentMethod ===
+                                                            'debt'
+                                                                ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
+                                                                : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                                                        }`}
+                                                    >
+                                                        {trx.paymentMethod ===
                                                         'debt'
-                                                            ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300'
-                                                            : 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
-                                                    }`}
-                                                >
-                                                    {trx.paymentMethod ===
-                                                    'debt'
-                                                        ? 'Tempo (Bon)'
-                                                        : trx.paymentMethod ===
-                                                            'transfer'
-                                                          ? 'Transfer'
-                                                          : 'Tunai'}
-                                                </span>
+                                                            ? 'Tempo (Bon)'
+                                                            : trx.paymentMethod ===
+                                                                'transfer'
+                                                              ? 'Transfer'
+                                                              : 'Tunai'}
+                                                    </span>
+                                                </div>
                                             </div>
-                                        </div>
-                                        <div className="mt-2 truncate border-t border-[#EFEAE0] pt-1.5 text-[11px] text-[#626A65] dark:border-white/10 dark:text-[#9BA9A2]">
-                                            {trx.items
-                                                .map(
-                                                    (item) =>
-                                                        `${item.productName} (${item.quantity})`,
-                                                )
-                                                .join(', ')}
-                                        </div>
-                                    </button>
-                                ))
-                            )}
+                                            <div className="mt-2 truncate border-t border-[#EFEAE0] pt-1.5 text-[11px] text-[#626A65] dark:border-white/10 dark:text-[#9BA9A2]">
+                                                {trx.items
+                                                    .map(
+                                                        (item) =>
+                                                            `${item.productName} (${item.quantity})`,
+                                                    )
+                                                    .join(', ')}
+                                            </div>
+                                        </button>
+                                    ))
+                                )}
+                            </div>
                         </div>
                     </div>
-                </div>
                 </ModalPortal>
             )}
 

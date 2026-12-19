@@ -1,12 +1,13 @@
 import { Link, usePage } from '@inertiajs/react';
 import {
+    BarChart3,
     BookOpen,
     ChevronDown,
+    ExternalLink,
     LayoutDashboard,
     Moon,
     Package,
     ShoppingCart,
-    Sparkles,
     Sun,
 } from 'lucide-react';
 import AppLogoIcon from '@/components/app-logo-icon';
@@ -22,13 +23,12 @@ import { useCurrentUrl } from '@/hooks/use-current-url';
 import { useInitials } from '@/hooks/use-initials';
 import { resolveAppName } from '@/lib/utils';
 import { dashboard } from '@/routes';
-import advisories from '@/routes/advisories';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
 import pos from '@/routes/pos';
 
 export function IkhsanTaniNavbar() {
-    const { auth, name, navCounts } = usePage().props;
+    const { auth, name, navCounts, analyticsDashboardUrl } = usePage().props;
     const { isCurrentOrParentUrl, isCurrentUrl } = useCurrentUrl();
     const { resolvedAppearance, updateAppearance } = useAppearance();
     const getInitials = useInitials();
@@ -43,7 +43,6 @@ export function IkhsanTaniNavbar() {
     const isInventory = isCurrentOrParentUrl(inventory.index());
     const isPos = isCurrentOrParentUrl(pos.index());
     const isDebts = isCurrentOrParentUrl(debts.index());
-    const isAdvisories = isCurrentOrParentUrl(advisories.index());
 
     const navItems = [
         {
@@ -81,15 +80,6 @@ export function IkhsanTaniNavbar() {
             icon: BookOpen,
             badge: unpaidDebtCount,
             badgeTone: 'rose' as const,
-        },
-        {
-            label: 'Solusi Hama',
-            mobileLabel: 'Hama',
-            href: advisories.index(),
-            active: isAdvisories,
-            icon: Sparkles,
-            badge: 0,
-            badgeTone: 'amber' as const,
         },
     ];
 
@@ -203,6 +193,20 @@ export function IkhsanTaniNavbar() {
                                 )}
                             </button>
 
+                            {analyticsDashboardUrl && (
+                                <a
+                                    href={analyticsDashboardUrl}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="hidden min-h-[36px] shrink-0 touch-manipulation items-center gap-1.5 rounded-xl border border-[#C8A96A]/45 bg-[#FAF7F1] px-3 py-2 text-xs font-semibold whitespace-nowrap text-[#7A6234] shadow-2xs transition-all hover:border-[#C8A96A] hover:bg-[#F3ECDC] sm:flex dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/12 dark:text-[#E8D2A0] dark:hover:bg-[#C8A96A]/22"
+                                    title="Buka Dashboard Analitik Streamlit (DS)"
+                                >
+                                    <BarChart3 className="h-3.5 w-3.5" />
+                                    <span>Analitik</span>
+                                    <ExternalLink className="h-3 w-3 opacity-75" />
+                                </a>
+                            )}
+
                             <Link
                                 href={pos.index()}
                                 className="hidden min-h-[36px] shrink-0 touch-manipulation items-center gap-1.5 rounded-xl border border-[#0F3327]/15 bg-gradient-to-b from-[#164234] to-[#0C281F] px-3.5 py-2 text-xs font-semibold whitespace-nowrap text-[#FAF7F0] shadow-[0_8px_20px_-8px_rgba(12,40,31,0.55)] transition-all hover:from-[#1B4E3E] hover:to-[#0F3327] active:scale-[0.99] sm:flex dark:border-[#DFC180]/30 dark:from-[#E1C382] dark:to-[#C49F57] dark:text-[#0C1410] dark:hover:from-[#E9CE93] dark:hover:to-[#CEAA63]"
@@ -272,31 +276,9 @@ export function IkhsanTaniNavbar() {
 
             {/* Mobile Bottom Navigation Bar */}
             <nav className="no-print safe-bottom fixed right-0 bottom-0 left-0 z-40 border-t border-[#E5DFD2] bg-[#FCFBF8]/95 px-2 py-1.5 shadow-[0_-10px_30px_-15px_rgba(11,27,21,0.18)] backdrop-blur-xl sm:hidden dark:border-white/10 dark:bg-[#0B1411]/95">
-                <div className="grid grid-cols-5 gap-1">
+                <div className="grid grid-cols-4 gap-1">
                     {navItems.map((item) => {
                         const Icon = item.icon;
-                        const isCenterPos = item.mobileLabel === 'Kasir';
-
-                        if (isCenterPos) {
-                            return (
-                                <Link
-                                    key={item.label}
-                                    href={item.href}
-                                    className={`flex min-h-[46px] touch-manipulation flex-col items-center justify-center rounded-lg py-1.5 transition-colors ${
-                                        item.active
-                                            ? 'font-bold text-[#0F3327] dark:text-[#E5C98E]'
-                                            : 'text-[#4E5752] hover:text-[#111815] dark:text-[#9BA9A2]'
-                                    }`}
-                                >
-                                    <div className="-mt-2.5 flex h-9 w-9 items-center justify-center rounded-full border border-[#C8A96A]/40 bg-gradient-to-b from-[#164234] to-[#0C281F] text-[#FAF7F0] shadow-md dark:from-[#E1C382] dark:to-[#C49F57] dark:text-[#0C1410]">
-                                        <Icon className="h-4 w-4" />
-                                    </div>
-                                    <span className="mt-0.5 text-[10px] leading-tight font-semibold">
-                                        {item.mobileLabel}
-                                    </span>
-                                </Link>
-                            );
-                        }
 
                         return (
                             <Link

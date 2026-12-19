@@ -31,7 +31,19 @@ class StorePresenter
             ProductCategory::cases(),
         );
 
-        return array_values(array_unique([...$dbCategories, ...$presets]));
+        $allCategories = array_values(array_unique([...$presets, ...$dbCategories]));
+        $trailing = ['Lainnya', 'Belum Dikategorikan'];
+
+        $primary = array_values(array_filter(
+            $allCategories,
+            static fn (string $category): bool => ! in_array($category, $trailing, true),
+        ));
+        $ending = array_values(array_filter(
+            $trailing,
+            static fn (string $category): bool => in_array($category, $allCategories, true),
+        ));
+
+        return [...$primary, ...$ending];
     }
 
     /**
@@ -48,8 +60,8 @@ class StorePresenter
             'sellingPrice' => $product->selling_price,
             'stock' => $product->stock,
             'minStock' => $product->min_stock,
-            'activeIngredient' => $product->active_ingredient,
-            'targetPests' => $product->target_pests,
+            'activeIngredient' => $product->active_ingredient ?? [],
+            'targetPests' => $product->target_pests ?? [],
             'productInfoSource' => $product->product_info_source,
         ];
     }
@@ -152,10 +164,10 @@ class StorePresenter
             'problemType' => $advisory->problem_type,
             'symptoms' => $advisory->symptoms,
             'preventiveAdvice' => $advisory->preventive_advice,
-            'sourceName' => $advisory->source_name,
-            'sourceUrl' => $advisory->source_url,
+            'sourceName' => $advisory->source_name ?? [],
+            'sourceUrl' => $advisory->source_url ?? [],
             'recommendedProducts' => $advisory->recommendedProducts
-                ->map(fn (Product $product): array => self::adminProduct($product))
+                ->map(fn (Product $product): array => self::publicProduct($product))
                 ->values()
                 ->all(),
         ];

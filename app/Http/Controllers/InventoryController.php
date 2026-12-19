@@ -7,6 +7,7 @@ use App\Http\Requests\Inventory\AdjustProductStockRequest;
 use App\Http\Requests\Inventory\StoreProductRequest;
 use App\Http\Requests\Inventory\UpdateProductRequest;
 use App\Models\Product;
+use App\Support\PostgresArray;
 use App\Support\StorePresenter;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -135,8 +136,8 @@ class InventoryController extends Controller
                     $product->selling_price,
                     $product->stock,
                     $product->min_stock,
-                    $product->active_ingredient ?? '',
-                    $product->target_pests ?? '',
+                    PostgresArray::toDisplayString($product->active_ingredient) ?? '',
+                    PostgresArray::toDisplayString($product->target_pests) ?? '',
                     $product->product_info_source ?? '',
                 ]);
             }

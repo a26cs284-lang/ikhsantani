@@ -1,5 +1,11 @@
-import { Link, router } from '@inertiajs/react';
-import { LogOut, Settings, Smartphone } from 'lucide-react';
+import { Link, router, usePage } from '@inertiajs/react';
+import {
+    BarChart3,
+    ExternalLink,
+    LogOut,
+    Settings,
+    Smartphone,
+} from 'lucide-react';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -18,6 +24,7 @@ type Props = {
 };
 
 export function UserMenuContent({ user }: Props) {
+    const { analyticsDashboardUrl } = usePage().props;
     const cleanup = useMobileNavigation();
     const { canInstall, isStandalone, installApp } = usePwaInstall();
 
@@ -35,6 +42,23 @@ export function UserMenuContent({ user }: Props) {
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
+                {analyticsDashboardUrl && (
+                    <DropdownMenuItem asChild className="sm:hidden">
+                        <a
+                            href={analyticsDashboardUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={cleanup}
+                            className="flex w-full cursor-pointer items-center justify-between"
+                        >
+                            <span className="flex items-center">
+                                <BarChart3 className="mr-2" />
+                                Dashboard Analitik
+                            </span>
+                            <ExternalLink className="h-3.5 w-3.5 opacity-60" />
+                        </a>
+                    </DropdownMenuItem>
+                )}
                 {canInstall && !isStandalone && (
                     <DropdownMenuItem
                         className="cursor-pointer"

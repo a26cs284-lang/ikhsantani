@@ -11,6 +11,9 @@ use App\Models\Product;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use App\Support\StorePresenter;
+use Carbon\CarbonInterface;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -61,58 +64,8 @@ class DashboardController extends Controller
         }
 
         $todayDate = now()->toDateString();
-        $monthStart = now()->startOfMonth();
-
-        $todayTransactions = Transaction::query()
-            ->whereDate('transaction_date', $todayDate)
-            ->get(['total_amount', 'payment_method', 'amount_paid', 'debt_amount']);
-
-        $todayRevenue = 0;
-        $todayDirectCash = 0;
-        $todayDirectTransfer = 0;
-        $todayCreditCreated = 0;
-
-        foreach ($todayTransactions as $transaction) {
-            $todayRevenue += $transaction->total_amount;
-            $netPaid = min($transaction->amount_paid, $transaction->total_amount);
-
-            if ($transaction->payment_method === PaymentMethod::Cash) {
-                $todayDirectCash += $netPaid;
-            } elseif ($transaction->payment_method === PaymentMethod::Transfer) {
-                $todayDirectTransfer += $netPaid;
-            } elseif ($transaction->payment_method === PaymentMethod::Debt) {
-                $todayCreditCreated += $transaction->debt_amount;
-            }
-        }
-
-        // DebtPayment already records both initial DP on Debt transactions and subsequent installments.
-        $todayDebtPayments = DebtPayment::query()
-            ->whereDate('payment_date', $todayDate)
-            ->get(['amount', 'payment_method']);
-
-        $todayDebtCash = 0;
-        $todayDebtTransfer = 0;
-
-        foreach ($todayDebtPayments as $payment) {
-            if ($payment->payment_method === DebtPaymentMethod::Cash) {
-                $todayDebtCash += $payment->amount;
-            } elseif ($payment->payment_method === DebtPaymentMethod::Transfer) {
-                $todayDebtTransfer += $payment->amount;
-            }
-        }
-
-        $todayCashIn = $todayDirectCash + $todayDebtCash;
-        $todayTransferIn = $todayDirectTransfer + $todayDebtTransfer;
-        $todayDebtCollected = $todayDebtCash + $todayDebtTransfer;
-        $todayMoneyIn = $todayCashIn + $todayTransferIn;
-
-        $monthSummary = Transaction::query()
-            ->where('transaction_date', '>=', $monthStart)
-            ->selectRaw('COUNT(*) as tx_count, COALESCE(SUM(total_amount), 0) as tx_sum')
-            ->first();
-
-        $monthTransactionsCount = (int) ($monthSummary?->getAttribute('tx_count') ?? 0);
-        $monthRevenue = (int) ($monthSummary?->getAttribute('tx_sum') ?? 0);
+        $todaySummary = $this->summarizeDay($todayDate);
+        $monthSummary = $this->summarizeMonth(now()->startOfMonth(), now()->endOfMonth());
 
         $recentTransactions = Transaction::query()
             ->with('items')
@@ -150,8 +103,169 @@ class DashboardController extends Controller
             ->values()
             ->all();
 
-        $topProducts = TransactionItem::query()
-            ->whereHas('transaction', fn ($query) => $query->where('transaction_date', '>=', now()->subDays(30)))
+        $topProducts = $this->topProductsWindow(now()->subDays(30));
+
+        $earliestRaw = Transaction::query()->min('transaction_date');
+        $latestRaw = Transaction::query()->max('transaction_date');
+
+        $activitySnapshot = null;
+        if (is_string($latestRaw) && $latestRaw !== '') {
+            $latestCarbon = Carbon::parse($latestRaw);
+            $earliestCarbon = is_string($earliestRaw) && $earliestRaw !== ''
+                ? Carbon::parse($earliestRaw)
+                : $latestCarbon->copy();
+
+            $latestDate = $latestCarbon->toDateString();
+            $latestWindowStart = $latestCarbon->copy()->subDays(30)->startOfDay();
+
+            $activitySnapshot = [
+                'earliestDate' => $earliestCarbon->toDateString(),
+                'latestDate' => $latestDate,
+                'latestMonthIso' => $latestCarbon->format('Y-m'),
+                'latestTopWindowStart' => $latestWindowStart->toDateString(),
+                'latestDay' => $this->summarizeDay($latestDate),
+                'latestMonth' => $this->summarizeMonth(
+                    $latestCarbon->copy()->startOfMonth(),
+                    $latestCarbon->copy()->endOfMonth(),
+                ),
+                'latestTopProducts' => $this->topProductsWindow(
+                    $latestWindowStart,
+                    $latestCarbon->copy()->endOfDay(),
+                ),
+            ];
+        }
+
+        return Inertia::render('dashboard', [
+            'stats' => [
+                'totalStockValue' => $totalStockValue,
+                'costedSellingValue' => $costedSellingValue,
+                'totalSellingValue' => $totalSellingValue,
+                'potentialProfit' => $potentialProfit,
+                'productCount' => $products->count(),
+                'productsWithCostCount' => $productsWithCostCount,
+                'todayRevenue' => $todaySummary['revenue'],
+                'todayTransactionsCount' => $todaySummary['transactionsCount'],
+                'todayMoneyIn' => $todaySummary['moneyIn'],
+                'todayCashIn' => $todaySummary['cashIn'],
+                'todayTransferIn' => $todaySummary['transferIn'],
+                'todayDebtCollected' => $todaySummary['debtCollected'],
+                'todayDebtPaymentsCount' => $todaySummary['debtPaymentsCount'],
+                'todayCreditCreated' => $todaySummary['creditCreated'],
+                'monthRevenue' => $monthSummary['revenue'],
+                'monthTransactionsCount' => $monthSummary['transactionsCount'],
+                'lowStockCount' => count($lowStockList),
+                'outOfStockCount' => $outOfStockCount,
+                'activeDebtsCount' => $activeDebts->count(),
+                'totalRemainingDebt' => $totalRemainingDebt,
+                'overdueDebtsCount' => $overdueDebtsCount,
+                'overdueRemainingDebt' => $overdueRemainingDebt,
+            ],
+            'lowStockProducts' => $lowStockList,
+            'categoryBreakdown' => array_values($categoryTotals),
+            'topProducts' => $topProducts,
+            'recentTransactions' => $recentTransactions,
+            'upcomingDebts' => $upcomingDebts,
+            'activitySnapshot' => $activitySnapshot,
+        ]);
+    }
+
+    /**
+     * @return array{
+     *     revenue: int,
+     *     transactionsCount: int,
+     *     moneyIn: int,
+     *     cashIn: int,
+     *     transferIn: int,
+     *     debtCollected: int,
+     *     debtPaymentsCount: int,
+     *     creditCreated: int
+     * }
+     */
+    private function summarizeDay(string $dateString): array
+    {
+        $transactions = Transaction::query()
+            ->whereDate('transaction_date', $dateString)
+            ->get(['total_amount', 'payment_method', 'amount_paid', 'debt_amount']);
+
+        $revenue = 0;
+        $directCash = 0;
+        $directTransfer = 0;
+        $creditCreated = 0;
+
+        foreach ($transactions as $transaction) {
+            $revenue += $transaction->total_amount;
+            $netPaid = min($transaction->amount_paid, $transaction->total_amount);
+
+            if ($transaction->payment_method === PaymentMethod::Cash) {
+                $directCash += $netPaid;
+            } elseif ($transaction->payment_method === PaymentMethod::Transfer) {
+                $directTransfer += $netPaid;
+            } elseif ($transaction->payment_method === PaymentMethod::Debt) {
+                $creditCreated += $transaction->debt_amount;
+            }
+        }
+
+        // DebtPayment already records both initial DP on Debt transactions and subsequent installments.
+        $debtPayments = DebtPayment::query()
+            ->whereDate('payment_date', $dateString)
+            ->get(['amount', 'payment_method']);
+
+        $debtCash = 0;
+        $debtTransfer = 0;
+
+        foreach ($debtPayments as $payment) {
+            if ($payment->payment_method === DebtPaymentMethod::Cash) {
+                $debtCash += $payment->amount;
+            } elseif ($payment->payment_method === DebtPaymentMethod::Transfer) {
+                $debtTransfer += $payment->amount;
+            }
+        }
+
+        $cashIn = $directCash + $debtCash;
+        $transferIn = $directTransfer + $debtTransfer;
+        $debtCollected = $debtCash + $debtTransfer;
+
+        return [
+            'revenue' => $revenue,
+            'transactionsCount' => $transactions->count(),
+            'moneyIn' => $cashIn + $transferIn,
+            'cashIn' => $cashIn,
+            'transferIn' => $transferIn,
+            'debtCollected' => $debtCollected,
+            'debtPaymentsCount' => $debtPayments->count(),
+            'creditCreated' => $creditCreated,
+        ];
+    }
+
+    /**
+     * @return array{revenue: int, transactionsCount: int}
+     */
+    private function summarizeMonth(CarbonInterface $monthStart, CarbonInterface $monthEnd): array
+    {
+        $summary = Transaction::query()
+            ->whereBetween('transaction_date', [$monthStart, $monthEnd])
+            ->selectRaw('COUNT(*) as tx_count, COALESCE(SUM(total_amount), 0) as tx_sum')
+            ->first();
+
+        return [
+            'revenue' => (int) ($summary?->getAttribute('tx_sum') ?? 0),
+            'transactionsCount' => (int) ($summary?->getAttribute('tx_count') ?? 0),
+        ];
+    }
+
+    /**
+     * @return array<int, array{productName: string, unit: string, totalQty: int, totalSales: int}>
+     */
+    private function topProductsWindow(CarbonInterface $from, ?CarbonInterface $to = null): array
+    {
+        return TransactionItem::query()
+            ->whereHas('transaction', function (Builder $query) use ($from, $to): void {
+                $query->where('transaction_date', '>=', $from);
+
+                if ($to !== null) {
+                    $query->where('transaction_date', '<=', $to);
+                }
+            })
             ->selectRaw('product_name, unit, SUM(quantity) as total_qty, SUM(subtotal) as total_sales')
             ->groupBy('product_name', 'unit')
             ->orderByDesc('total_qty')
@@ -166,37 +280,5 @@ class DashboardController extends Controller
             ])
             ->values()
             ->all();
-
-        return Inertia::render('dashboard', [
-            'stats' => [
-                'totalStockValue' => $totalStockValue,
-                'costedSellingValue' => $costedSellingValue,
-                'totalSellingValue' => $totalSellingValue,
-                'potentialProfit' => $potentialProfit,
-                'productCount' => $products->count(),
-                'productsWithCostCount' => $productsWithCostCount,
-                'todayRevenue' => $todayRevenue,
-                'todayTransactionsCount' => $todayTransactions->count(),
-                'todayMoneyIn' => $todayMoneyIn,
-                'todayCashIn' => $todayCashIn,
-                'todayTransferIn' => $todayTransferIn,
-                'todayDebtCollected' => $todayDebtCollected,
-                'todayDebtPaymentsCount' => $todayDebtPayments->count(),
-                'todayCreditCreated' => $todayCreditCreated,
-                'monthRevenue' => $monthRevenue,
-                'monthTransactionsCount' => $monthTransactionsCount,
-                'lowStockCount' => count($lowStockList),
-                'outOfStockCount' => $outOfStockCount,
-                'activeDebtsCount' => $activeDebts->count(),
-                'totalRemainingDebt' => $totalRemainingDebt,
-                'overdueDebtsCount' => $overdueDebtsCount,
-                'overdueRemainingDebt' => $overdueRemainingDebt,
-            ],
-            'lowStockProducts' => $lowStockList,
-            'categoryBreakdown' => array_values($categoryTotals),
-            'topProducts' => $topProducts,
-            'recentTransactions' => $recentTransactions,
-            'upcomingDebts' => $upcomingDebts,
-        ]);
     }
 }

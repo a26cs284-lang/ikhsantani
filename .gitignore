@@ -15,6 +15,9 @@
 .env
 .env.backup
 .env.production
+/dashboard_ikhsan/.streamlit/secrets.toml
+__pycache__/
+*.pyc
 .phpactor.json
 .phpunit.result.cache
 Homestead.json

@@ -35,4 +35,17 @@ return [
         ],
     ],
 
+    'analytics' => [
+        'token' => env('ANALYTICS_API_TOKEN'),
+        'dashboard_url' => env('ANALYTICS_DASHBOARD_URL'),
+    ],
+
+    'ai' => [
+        'driver' => env('AI_SERVICE_DRIVER', 'mock'),
+        'url' => env('AI_SERVICE_URL'),
+        'chat_path' => env('AI_SERVICE_CHAT_PATH', '/api/chat'),
+        'token' => env('AI_SERVICE_TOKEN'),
+        'timeout' => (int) env('AI_SERVICE_TIMEOUT', 30),
+    ],
+
 ];

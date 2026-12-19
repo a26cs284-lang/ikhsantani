@@ -1,6 +1,6 @@
 <?php
 
-use App\Http\Controllers\AdvisoryController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DebtController;
 use App\Http\Controllers\InventoryController;
@@ -34,7 +34,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('debts', [DebtController::class, 'index'])->name('debts.index');
     Route::post('debts/{debt}/payments', [DebtController::class, 'storePayment'])->name('debts.payments.store');
 
-    Route::get('advisories', [AdvisoryController::class, 'index'])->name('advisories.index');
+    Route::post('chatbot/messages', [ChatbotController::class, 'store'])->name('chatbot.messages.store');
+    Route::get('chatbot/health', [ChatbotController::class, 'health'])->name('chatbot.health');
+
+    Route::get('advisories', fn (): Response => to_route('dashboard', ['chatbot' => 1]))->name('advisories.index');
 });
 
 require __DIR__.'/settings.php';

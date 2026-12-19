@@ -2,11 +2,13 @@ import { Head, Link, usePage } from '@inertiajs/react';
 import {
     AlertTriangle,
     ArrowUpRight,
+    BarChart3,
     BookOpen,
     Calendar,
     CheckCircle2,
     ChevronDown,
     Clock,
+    ExternalLink,
     Flame,
     Layers,
     MapPin,
@@ -17,7 +19,13 @@ import {
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { PwaInstallBanner } from '@/components/pwa-install-ui';
-import { buildWhatsAppUrl, formatRupiah } from '@/lib/format';
+import {
+    buildWhatsAppUrl,
+    formatArrayText,
+    formatIsoDateShort,
+    formatIsoMonthLabel,
+    formatRupiah,
+} from '@/lib/format';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
 import pos from '@/routes/pos';
@@ -61,6 +69,30 @@ type TopProductItem = {
     totalSales: number;
 };
 
+type DayCashSummary = {
+    revenue: number;
+    transactionsCount: number;
+    moneyIn: number;
+    cashIn: number;
+    transferIn: number;
+    debtCollected: number;
+    debtPaymentsCount: number;
+    creditCreated: number;
+};
+
+type ActivitySnapshot = {
+    earliestDate: string;
+    latestDate: string;
+    latestMonthIso: string;
+    latestTopWindowStart: string;
+    latestDay: DayCashSummary;
+    latestMonth: {
+        revenue: number;
+        transactionsCount: number;
+    };
+    latestTopProducts: TopProductItem[];
+};
+
 type DashboardProps = {
     stats: DashboardStats;
     lowStockProducts: Product[];
@@ -68,6 +100,7 @@ type DashboardProps = {
     topProducts: TopProductItem[];
     recentTransactions: Transaction[];
     upcomingDebts: DebtRecord[];
+    activitySnapshot?: ActivitySnapshot | null;
 };
 
 type StockFilter = 'all' | 'out' | 'low';
@@ -116,9 +149,16 @@ export default function Dashboard({
     topProducts,
     recentTransactions,
     upcomingDebts,
+    activitySnapshot = null,
 }: DashboardProps) {
-    const { auth, store } = usePage().props;
+    const { auth, store, analyticsDashboardUrl } = usePage().props;
 
+    const hasNoLiveSales =
+        stats.todayTransactionsCount === 0 &&
+        stats.monthTransactionsCount === 0;
+    const [salesMode, setSalesMode] = useState<'live' | 'latest'>(() =>
+        activitySnapshot !== null && hasNoLiveSales ? 'latest' : 'live',
+    );
     const [salesPeriod, setSalesPeriod] = useState<SalesPeriodView>('today');
     const [stockFilter, setStockFilter] = useState<StockFilter>('all');
     const [showAllLowStock, setShowAllLowStock] = useState<boolean>(false);
@@ -126,7 +166,10 @@ export default function Dashboard({
         null,
     );
     const [insightTab, setInsightTab] = useState<ProductInsightTab>(() =>
-        topProducts.length > 0 ? 'top' : 'categories',
+        topProducts.length > 0 ||
+        (activitySnapshot?.latestTopProducts.length ?? 0) > 0
+            ? 'top'
+            : 'categories',
     );
     const [categoryMetric, setCategoryMetric] =
         useState<CategoryMetricView>('units');
@@ -171,13 +214,42 @@ export default function Dashboard({
         );
     }, [stats.potentialProfit, stats.totalStockValue]);
 
+    const isShowingLatestSnapshot =
+        salesMode === 'latest' && activitySnapshot !== null;
+
+    const displayedDaySummary: DayCashSummary = isShowingLatestSnapshot
+        ? activitySnapshot.latestDay
+        : {
+              revenue: stats.todayRevenue,
+              transactionsCount: stats.todayTransactionsCount,
+              moneyIn: stats.todayMoneyIn,
+              cashIn: stats.todayCashIn,
+              transferIn: stats.todayTransferIn,
+              debtCollected: stats.todayDebtCollected,
+              debtPaymentsCount: stats.todayDebtPaymentsCount,
+              creditCreated: stats.todayCreditCreated,
+          };
+
+    const displayedMonthSummary = isShowingLatestSnapshot
+        ? activitySnapshot.latestMonth
+        : {
+              revenue: stats.monthRevenue,
+              transactionsCount: stats.monthTransactionsCount,
+          };
+
+    const displayedTopProducts = isShowingLatestSnapshot
+        ? activitySnapshot.latestTopProducts
+        : topProducts;
+
     const averageOrderValue = useMemo(() => {
-        if (stats.todayTransactionsCount <= 0) {
+        if (displayedDaySummary.transactionsCount <= 0) {
             return 0;
         }
 
-        return Math.round(stats.todayRevenue / stats.todayTransactionsCount);
-    }, [stats.todayRevenue, stats.todayTransactionsCount]);
+        return Math.round(
+            displayedDaySummary.revenue / displayedDaySummary.transactionsCount,
+        );
+    }, [displayedDaySummary.revenue, displayedDaySummary.transactionsCount]);
 
     const outOfStockItemsCount = useMemo(
         () => lowStockProducts.filter((product) => product.stock === 0).length,
@@ -228,11 +300,11 @@ export default function Dashboard({
 
     const maxTopProductQty = useMemo(
         () =>
-            topProducts.reduce(
+            displayedTopProducts.reduce(
                 (max, item) => Math.max(max, item.totalQty),
                 1,
             ),
-        [topProducts],
+        [displayedTopProducts],
     );
 
     const buildDebtReminderHref = (debt: DebtRecord): string => {
@@ -300,21 +372,90 @@ export default function Dashboard({
                         </div>
                     </div>
 
-                    <div className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-xl border border-[#C8A96A]/25 bg-white/[0.04] px-3.5 py-2.5 text-xs backdrop-blur-md lg:self-center">
-                        <Calendar className="h-4 w-4 shrink-0 text-[#E5C98E]" />
-                        <div>
-                            <span className="block text-[10px] font-medium tracking-[0.12em] text-[#C8A96A] uppercase">
-                                Tanggal Operasional
-                            </span>
-                            <span className="font-semibold text-[#FAF7F0]">
-                                {todayDateLabel}
-                            </span>
+                    <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-center">
+                        {analyticsDashboardUrl && (
+                            <a
+                                href={analyticsDashboardUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hidden shrink-0 items-center gap-2 rounded-xl border border-[#C8A96A]/45 bg-[#C8A96A]/15 px-3.5 py-2.5 text-xs font-semibold text-[#F4E6C1] backdrop-blur-md transition-colors hover:border-[#C8A96A]/75 hover:bg-[#C8A96A]/25 sm:inline-flex"
+                            >
+                                <BarChart3 className="h-4 w-4 shrink-0 text-[#E5C98E]" />
+                                <span>Buka Analitik</span>
+                                <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-80" />
+                            </a>
+                        )}
+
+                        <div className="inline-flex shrink-0 items-center gap-2.5 rounded-xl border border-[#C8A96A]/25 bg-white/[0.04] px-3.5 py-2.5 text-xs backdrop-blur-md">
+                            <Calendar className="h-4 w-4 shrink-0 text-[#E5C98E]" />
+                            <div>
+                                <span className="block text-[10px] font-medium tracking-[0.12em] text-[#C8A96A] uppercase">
+                                    Tanggal Operasional
+                                </span>
+                                <span className="font-semibold text-[#FAF7F0]">
+                                    {todayDateLabel}
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section>
 
             <PwaInstallBanner />
+
+            {activitySnapshot !== null && hasNoLiveSales && (
+                <div className="flex flex-col justify-between gap-3 rounded-2xl border border-[#C8A96A]/45 bg-[#FAF7F1] px-4 py-3 text-xs text-[#2A322E] sm:flex-row sm:items-center dark:border-[#C8A96A]/30 dark:bg-[#141D1A] dark:text-[#DFDBD0]">
+                    <div className="flex items-start gap-2.5 sm:items-center">
+                        <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#7A6234] sm:mt-0 dark:text-[#E5C98E]" />
+                        <div>
+                            <span className="font-semibold text-[#111815] dark:text-[#FAF7F0]">
+                                Belum ada transaksi pada tanggal hari ini.
+                            </span>{' '}
+                            <span>
+                                Data transaksi tersimpan dari{' '}
+                                <strong>
+                                    {formatIsoDateShort(
+                                        activitySnapshot.earliestDate,
+                                    )}
+                                </strong>{' '}
+                                s.d.{' '}
+                                <strong>
+                                    {formatIsoDateShort(
+                                        activitySnapshot.latestDate,
+                                    )}
+                                </strong>
+                                .
+                            </span>
+                        </div>
+                    </div>
+
+                    <div className="inline-flex shrink-0 self-start rounded-xl border border-[#E5DFD2] bg-white p-0.5 text-[11px] font-semibold sm:self-auto dark:border-white/10 dark:bg-white/[0.04]">
+                        <button
+                            type="button"
+                            onClick={() => setSalesMode('latest')}
+                            className={`rounded-lg px-3 py-1 transition-colors ${
+                                salesMode === 'latest'
+                                    ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
+                                    : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
+                            }`}
+                        >
+                            Data Terakhir (
+                            {formatIsoDateShort(activitySnapshot.latestDate)})
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setSalesMode('live')}
+                            className={`rounded-lg px-3 py-1 transition-colors ${
+                                salesMode === 'live'
+                                    ? 'bg-[#0B1B15] text-[#FAF7F0] dark:bg-[#C8A96A]/25 dark:text-[#E8D2A0]'
+                                    : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
+                            }`}
+                        >
+                            Live Hari Ini
+                        </button>
+                    </div>
+                </div>
+            )}
 
             {/* 4 Primary UMKM Operational KPI Cards */}
             <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -328,7 +469,9 @@ export default function Dashboard({
                     />
                     <div className="mb-3 flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-[#626A65] dark:text-[#9BA9A2]">
-                            Kas Masuk Hari Ini
+                            {isShowingLatestSnapshot
+                                ? `Kas Masuk (${formatIsoDateShort(activitySnapshot.latestDate)})`
+                                : 'Kas Masuk Hari Ini'}
                         </span>
                         <div className="flex size-7 shrink-0 items-center justify-center rounded-lg border border-emerald-700/15 bg-emerald-700/10 text-[#0F3327] dark:border-emerald-400/20 dark:bg-emerald-400/10 dark:text-emerald-300">
                             <Wallet className="h-3.5 w-3.5" />
@@ -336,23 +479,26 @@ export default function Dashboard({
                     </div>
 
                     <div className="font-mono text-2xl font-bold tracking-tight text-[#111815] tabular-nums dark:text-[#FAF7F0]">
-                        {formatRupiah(stats.todayMoneyIn)}
+                        {formatRupiah(displayedDaySummary.moneyIn)}
                     </div>
 
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 border-t border-[#EFEAE0] pt-2.5 text-[11px] dark:border-white/10">
                         <span className="text-[#626A65] dark:text-[#9BA9A2]">
                             Tunai{' '}
                             <strong className="font-mono text-[#111815] dark:text-[#F5F2EB]">
-                                {formatRupiah(stats.todayCashIn)}
+                                {formatRupiah(displayedDaySummary.cashIn)}
                             </strong>{' '}
                             · Transfer{' '}
                             <strong className="font-mono text-[#111815] dark:text-[#F5F2EB]">
-                                {formatRupiah(stats.todayTransferIn)}
+                                {formatRupiah(displayedDaySummary.transferIn)}
                             </strong>
                         </span>
-                        {stats.todayDebtCollected > 0 && (
+                        {displayedDaySummary.debtCollected > 0 && (
                             <span className="inline-flex items-center rounded-full bg-emerald-500/12 px-2 py-0.5 font-mono text-[10px] font-semibold text-[#0F3327] dark:bg-emerald-400/15 dark:text-emerald-300">
-                                +Bon {formatRupiah(stats.todayDebtCollected)}
+                                +Bon{' '}
+                                {formatRupiah(
+                                    displayedDaySummary.debtCollected,
+                                )}
                             </span>
                         )}
                     </div>
@@ -380,7 +526,11 @@ export default function Dashboard({
                                         : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
                                 }`}
                             >
-                                Hari Ini
+                                {isShowingLatestSnapshot
+                                    ? formatIsoDateShort(
+                                          activitySnapshot.latestDate,
+                                      )
+                                    : 'Hari Ini'}
                             </button>
                             <button
                                 type="button"
@@ -391,7 +541,11 @@ export default function Dashboard({
                                         : 'text-[#626A65] hover:text-[#111815] dark:text-[#9BA9A2]'
                                 }`}
                             >
-                                Bulan Ini
+                                {isShowingLatestSnapshot
+                                    ? formatIsoMonthLabel(
+                                          activitySnapshot.latestMonthIso,
+                                      )
+                                    : 'Bulan Ini'}
                             </button>
                         </div>
                     </div>
@@ -399,8 +553,8 @@ export default function Dashboard({
                     <div className="font-mono text-2xl font-bold tracking-tight text-[#111815] tabular-nums dark:text-[#FAF7F0]">
                         {formatRupiah(
                             salesPeriod === 'today'
-                                ? stats.todayRevenue
-                                : stats.monthRevenue,
+                                ? displayedDaySummary.revenue
+                                : displayedMonthSummary.revenue,
                         )}
                     </div>
 
@@ -408,12 +562,13 @@ export default function Dashboard({
                         <span className="text-[#626A65] dark:text-[#9BA9A2]">
                             {salesPeriod === 'today' ? (
                                 <>
-                                    {stats.todayTransactionsCount} Nota ·{' '}
-                                    {stats.todayCreditCreated > 0 ? (
+                                    {displayedDaySummary.transactionsCount} Nota
+                                    ·{' '}
+                                    {displayedDaySummary.creditCreated > 0 ? (
                                         <span className="font-medium text-amber-800 dark:text-amber-300">
                                             Bon Baru{' '}
                                             {formatRupiah(
-                                                stats.todayCreditCreated,
+                                                displayedDaySummary.creditCreated,
                                             )}
                                         </span>
                                     ) : (
@@ -429,7 +584,13 @@ export default function Dashboard({
                                 </>
                             ) : (
                                 <>
-                                    {stats.monthTransactionsCount} Nota bulan ini
+                                    {displayedMonthSummary.transactionsCount}{' '}
+                                    Nota{' '}
+                                    {isShowingLatestSnapshot
+                                        ? formatIsoMonthLabel(
+                                              activitySnapshot.latestMonthIso,
+                                          )
+                                        : 'bulan ini'}
                                 </>
                             )}
                         </span>
@@ -830,8 +991,14 @@ export default function Dashboard({
                                                                 Bahan Aktif
                                                             </span>
                                                             <span className="mt-1 block font-medium text-[#111815] dark:text-[#F5F2EB]">
-                                                                {product.activeIngredient ??
-                                                                    'Belum dilengkapi'}
+                                                                {product
+                                                                    .activeIngredient
+                                                                    .length > 0
+                                                                    ? formatArrayText(
+                                                                          product.activeIngredient,
+                                                                          ' · ',
+                                                                      )
+                                                                    : 'Belum dilengkapi'}
                                                             </span>
                                                         </div>
 
@@ -841,8 +1008,13 @@ export default function Dashboard({
                                                                 Kegunaan
                                                             </span>
                                                             <span className="mt-1 line-clamp-2 block text-[#4E5752] dark:text-[#B6C2BC]">
-                                                                {product.targetPests ??
-                                                                    'Belum dilengkapi'}
+                                                                {product
+                                                                    .targetPests
+                                                                    .length > 0
+                                                                    ? formatArrayText(
+                                                                          product.targetPests,
+                                                                      )
+                                                                    : 'Belum dilengkapi'}
                                                             </span>
                                                         </div>
                                                     </div>
@@ -916,7 +1088,9 @@ export default function Dashboard({
                                 </h2>
                                 <p className="text-xs text-[#626A65] dark:text-[#9BA9A2]">
                                     {insightTab === 'top'
-                                        ? 'Barang yang paling sering dicari petani selama 30 hari terakhir.'
+                                        ? isShowingLatestSnapshot
+                                            ? `30 Hari Terakhir Data (${formatIsoDateShort(activitySnapshot.latestTopWindowStart)} – ${formatIsoDateShort(activitySnapshot.latestDate)})`
+                                            : 'Barang yang paling sering dicari petani selama 30 hari terakhir.'
                                         : 'Ringkasan nilai modal, nilai jual, dan sebaran kategori produk.'}
                                 </p>
                             </div>
@@ -948,7 +1122,7 @@ export default function Dashboard({
                         </div>
 
                         {insightTab === 'top' ? (
-                            topProducts.length === 0 ? (
+                            displayedTopProducts.length === 0 ? (
                                 <div className="rounded-xl border border-[#E5DFD2] bg-[#FAF7F1] py-8 text-center dark:border-white/10 dark:bg-white/[0.03]">
                                     <TrendingUp className="mx-auto mb-2 h-7 w-7 text-[#C8A96A]/70" />
                                     <p className="text-xs font-semibold text-[#111815] dark:text-[#FAF7F0]">
@@ -967,7 +1141,7 @@ export default function Dashboard({
                                 </div>
                             ) : (
                                 <div className="space-y-2.5">
-                                    {topProducts.map((item, idx) => {
+                                    {displayedTopProducts.map((item, idx) => {
                                         const barPct = Math.max(
                                             8,
                                             Math.round(

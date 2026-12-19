@@ -15,24 +15,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
-            ['email' => 'usmannasution141@gmail.com'],
-            [
+        $owner = User::query()->firstOrNew(['email' => 'usmannasution141@gmail.com']);
+
+        if (! $owner->exists) {
+            $owner->forceFill([
                 'name' => 'Bapak Usman Nasution',
                 'password' => 'password',
                 'email_verified_at' => now(),
-            ],
-        );
-
-        User::query()->firstOrCreate(
-            ['email' => 'test@example.com'],
-            [
-                'name' => 'Test User',
-                'password' => 'password',
-                'email_verified_at' => now(),
-            ],
-        );
-
-        $this->call(IkhsanTaniSeeder::class);
+            ])->save();
+        }
     }
 }

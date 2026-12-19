@@ -1,11 +1,5 @@
 import { Link } from '@inertiajs/react';
-import {
-    BookOpen,
-    LayoutGrid,
-    Package,
-    ShoppingCart,
-    Sparkles,
-} from 'lucide-react';
+import { BookOpen, LayoutGrid, Package, ShoppingCart } from 'lucide-react';
 import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
@@ -19,7 +13,6 @@ import {
     SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { dashboard } from '@/routes';
-import advisories from '@/routes/advisories';
 import debts from '@/routes/debts';
 import inventory from '@/routes/inventory';
 import pos from '@/routes/pos';
@@ -45,11 +38,6 @@ const mainNavItems: NavItem[] = [
         title: 'Buku Utang',
         href: debts.index(),
         icon: BookOpen,
-    },
-    {
-        title: 'Solusi Hama',
-        href: advisories.index(),
-        icon: Sparkles,
     },
 ];
 

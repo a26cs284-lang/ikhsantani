@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Enums\DebtPaymentMethod;
 use App\Enums\DebtStatus;
 use App\Enums\PaymentMethod;
+use App\Support\PostgresArray;
 use BackedEnum;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
@@ -72,6 +73,16 @@ class ImportStoreCsvCommand extends Command
     private const BOOLEAN_COLUMNS = [
         'products' => ['is_cost_price_estimated'],
         'transaction_items' => ['is_cost_price_estimated'],
+    ];
+
+    /**
+     * Columns stored as PostgreSQL text[] literals.
+     *
+     * @var array<string, array<int, string>>
+     */
+    private const POSTGRES_ARRAY_COLUMNS = [
+        'products' => ['active_ingredient', 'target_pests'],
+        'crop_advisories' => ['source_name', 'source_url'],
     ];
 
     /**
@@ -154,7 +165,7 @@ class ImportStoreCsvCommand extends Command
     private function clearTables(array $filesToImport): void
     {
         foreach (array_reverse(self::TABLE_ORDER) as $table) {
-            if ($table === 'users' && ! isset($filesToImport['users'])) {
+            if (in_array($table, ['users', 'store_settings'], true) && ! isset($filesToImport[$table])) {
                 continue;
             }
 
@@ -273,6 +284,12 @@ class ImportStoreCsvCommand extends Command
             );
         }
 
+        if (in_array($column, self::POSTGRES_ARRAY_COLUMNS[$table] ?? [], true)) {
+            $parsed = PostgresArray::fromInput($trimmed, strictLiteral: true);
+
+            return $parsed === null ? null : PostgresArray::toLiteral($parsed);
+        }
+
         $enumClass = self::ENUM_COLUMNS[$table][$column] ?? null;
         if ($enumClass !== null) {
             if ($enumClass::tryFrom($trimmed) === null) {
@@ -297,9 +314,19 @@ class ImportStoreCsvCommand extends Command
             return;
         }
 
+        $maxId = DB::table($table)->max('id');
+        if ($maxId === null) {
+            DB::statement(
+                "SELECT setval(pg_get_serial_sequence(?, 'id'), 1, false)",
+                [$table],
+            );
+
+            return;
+        }
+
         DB::statement(
-            "SELECT setval(pg_get_serial_sequence(?, 'id'), COALESCE((SELECT MAX(id) FROM \"{$table}\"), 1), true)",
-            [$table],
+            "SELECT setval(pg_get_serial_sequence(?, 'id'), ?, true)",
+            [$table, (int) $maxId],
         );
     }
 }

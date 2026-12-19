@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Casts\PostgresTextArrayCast;
 use Database\Factories\ProductFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
@@ -22,8 +23,8 @@ use Illuminate\Support\Carbon;
  * @property int $selling_price
  * @property int $stock
  * @property int $min_stock
- * @property string|null $active_ingredient
- * @property string|null $target_pests
+ * @property list<string>|null $active_ingredient
+ * @property list<string>|null $target_pests
  * @property string|null $product_info_source
  * @property Carbon|null $last_updated_at
  * @property bool $is_cost_price_estimated
@@ -62,6 +63,8 @@ class Product extends Model
             'stock' => 'integer',
             'min_stock' => 'integer',
             'last_updated_at' => 'date',
+            'active_ingredient' => PostgresTextArrayCast::class,
+            'target_pests' => PostgresTextArrayCast::class,
             'is_cost_price_estimated' => 'boolean',
         ];
     }

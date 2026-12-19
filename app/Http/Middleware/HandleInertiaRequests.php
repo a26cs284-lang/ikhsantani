@@ -56,6 +56,9 @@ class HandleInertiaRequests extends Middleware
                         ->count(),
                 ]
                 : null,
+            'analyticsDashboardUrl' => fn (): ?string => $user !== null
+                ? $this->resolveAnalyticsDashboardUrl()
+                : null,
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];
     }
@@ -86,5 +89,21 @@ class HandleInertiaRequests extends Middleware
             'address' => 'Kp. Cihideung Sasak, Desa Simpang, Kec. Cikajang, Kab. Garut, Jawa Barat',
             'business_hours' => 'Senin - Minggu: 06.30 - 17.30 WIB (Buka Setiap Hari untuk Melayani Petani)',
         ];
+    }
+
+    private function resolveAnalyticsDashboardUrl(): ?string
+    {
+        $raw = config('services.analytics.dashboard_url');
+
+        if (! is_string($raw)) {
+            return null;
+        }
+
+        $trimmed = trim($raw);
+        if ($trimmed === '' || filter_var($trimmed, FILTER_VALIDATE_URL) === false) {
+            return null;
+        }
+
+        return preg_match('/^https?:\/\//i', $trimmed) === 1 ? $trimmed : null;
     }
 }

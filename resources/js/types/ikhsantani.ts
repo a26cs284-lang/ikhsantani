@@ -1,7 +1,5 @@
 export type ProductCategory = string;
 
-export type AdvisoryProblemType = string;
-
 export type PaymentMethod = 'cash' | 'debt' | 'transfer';
 
 export type DebtStatus = 'unpaid' | 'partial' | 'paid';
@@ -31,8 +29,8 @@ export type PublicProduct = {
     sellingPrice: number;
     stock: number;
     minStock: number;
-    activeIngredient: string | null;
-    targetPests: string | null;
+    activeIngredient: string[];
+    targetPests: string[];
     productInfoSource: string | null;
 };
 
@@ -99,14 +97,50 @@ export type DebtRecord = {
     payments: DebtPayment[];
 };
 
-export type CropAdvisory = {
-    id: number;
-    cropName: string;
-    problemName: string;
-    problemType: AdvisoryProblemType;
-    symptoms: string;
-    preventiveAdvice: string;
-    sourceName: string | null;
-    sourceUrl: string | null;
-    recommendedProducts: Product[];
+export type ChatbotProductRecommendation = PublicProduct & {
+    reason: string;
+};
+
+export type ChatbotSource = {
+    title: string;
+    url: string | null;
+};
+
+export type ChatbotAnalysis = {
+    detected_crop: string | null;
+    detected_problem: string | null;
+    problem_type: string | null;
+};
+
+export type ChatbotMode = 'mock' | 'fastapi';
+
+export type ChatbotApiResponse = {
+    status: 'success';
+    mode: ChatbotMode;
+    session_id: string;
+    answer: string;
+    analysis: ChatbotAnalysis;
+    recommended_products: ChatbotProductRecommendation[];
+    sources: ChatbotSource[];
+    follow_up_questions: string[];
+    needs_human_consultation: boolean;
+};
+
+export type ChatbotHistoryEntry = {
+    role: 'user' | 'assistant';
+    content: string;
+};
+
+export type ChatbotMessage = {
+    id: string;
+    role: 'user' | 'assistant';
+    content: string;
+    createdAt: string;
+    mode?: ChatbotMode;
+    analysis?: ChatbotAnalysis;
+    recommendedProducts?: ChatbotProductRecommendation[];
+    sources?: ChatbotSource[];
+    followUpQuestions?: string[];
+    needsHumanConsultation?: boolean;
+    isError?: boolean;
 };
