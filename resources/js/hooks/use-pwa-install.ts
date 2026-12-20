@@ -95,8 +95,7 @@ function updateSnapshot(): void {
     const canInstallNatively = deferredPrompt !== null && !isStandalone;
     const isIos = detectIos();
     const isIosSafari = detectIosSafari(isIos);
-    const canInstall =
-        !isStandalone && (canInstallNatively || isIos);
+    const canInstall = !isStandalone && (canInstallNatively || isIos);
 
     cachedSnapshot = {
         isStandalone,

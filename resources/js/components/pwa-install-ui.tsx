@@ -1,5 +1,9 @@
 import { Download, PlusSquare, Share, Smartphone, X } from 'lucide-react';
-import { GoldHairline, ModalPortal, luxuryStyles } from '@/components/luxury-ui';
+import {
+    GoldHairline,
+    ModalPortal,
+    luxuryStyles,
+} from '@/components/luxury-ui';
 import { usePwaInstall } from '@/hooks/use-pwa-install';
 
 /**
@@ -134,7 +138,7 @@ export function IosInstallGuideModal() {
                         </button>
                     </div>
 
-                    <div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
+                    <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-4 sm:p-5">
                         {!isIosSafari && (
                             <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-[11px] leading-relaxed text-amber-900 dark:text-amber-200">
                                 Di iOS, pemasangan aplikasi layar utama paling

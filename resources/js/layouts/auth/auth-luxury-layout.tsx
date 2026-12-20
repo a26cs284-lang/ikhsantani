@@ -102,8 +102,8 @@ export default function AuthLuxuryLayout({
                             </h2>
                             <p className="text-sm leading-relaxed text-[#B6C2BC]">
                                 Masuk untuk mencatat penjualan pupuk dan obat
-                                tanaman, menjaga harga resmi toko, serta memantau
-                                piutang petani secara tertib.
+                                tanaman, menjaga harga resmi toko, serta
+                                memantau piutang petani secara tertib.
                             </p>
                         </div>
 
@@ -234,9 +234,7 @@ export default function AuthLuxuryLayout({
                         <PwaAuthInstallPill />
                         <div className="flex items-center justify-center gap-2">
                             <Lock className="size-3.5 shrink-0 text-[#C8A96A]/85 lg:text-[#9B7E46] lg:dark:text-[#C8A96A]/80" />
-                            <span>
-                                Dilindungi autentikasi sesi terenkripsi
-                            </span>
+                            <span>Dilindungi autentikasi sesi terenkripsi</span>
                         </div>
                     </footer>
                 </main>

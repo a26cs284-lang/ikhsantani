@@ -77,7 +77,9 @@ self.addEventListener('fetch', (event) => {
                     'Koneksi internet terputus. Silakan periksa jaringan Anda dan muat ulang halaman.',
                     {
                         status: 503,
-                        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+                        headers: {
+                            'Content-Type': 'text/plain; charset=utf-8',
+                        },
                     },
                 );
             }),

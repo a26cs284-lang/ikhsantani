@@ -1,5 +1,7 @@
 # Paket impor final (DS)
+
 Urutan impor (urutan penting karena relasi antartabel):
+
 1. products
 2. crop_advisories
 3. crop_advisory_product
@@ -10,6 +12,7 @@ Urutan impor (urutan penting karena relasi antartabel):
 8. Jalankan atur_ulang_id.sql
 
 Syarat sebelum impor:
+
 - FS sudah menghapus semua data contoh.
 - Kolom bertipe array (text[]): products.active_ingredient, products.target_pests,
   crop_advisories.source_name, crop_advisories.source_url.

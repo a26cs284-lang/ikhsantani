@@ -954,7 +954,7 @@ export default function InventoryIndex({
                             <form
                                 id="inventory-product-form"
                                 onSubmit={handleSaveProduct}
-                                className="min-h-0 flex-1 space-y-3.5 overflow-y-auto p-4 text-xs sm:p-5"
+                                className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain p-4 text-xs sm:p-5"
                             >
                                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                     <div>
@@ -1314,7 +1314,7 @@ export default function InventoryIndex({
                 <ModalPortal>
                     <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                         <div
-                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto overscroll-contain p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
                         >
                             <GoldHairline />
 
@@ -1372,7 +1372,7 @@ export default function InventoryIndex({
                 <ModalPortal>
                     <div className={`no-print ${luxuryStyles.modalBackdrop}`}>
                         <div
-                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
+                            className={`${luxuryStyles.modalCard} flex max-h-[calc(100dvh-1.5rem)] w-full max-w-sm flex-col space-y-4 overflow-y-auto overscroll-contain p-4 text-xs sm:max-h-[90dvh] sm:p-5`}
                         >
                             <GoldHairline />
 
@@ -1450,7 +1450,7 @@ export default function InventoryIndex({
                                 </div>
                             </div>
 
-                            <div className="min-h-0 flex-1 space-y-4 overflow-y-auto bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
+                            <div className="scrollbar-paper min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-white p-4 font-sans text-xs text-slate-900 sm:p-6">
                                 <div className="border-b-2 border-slate-900 pb-3 text-center">
                                     <h2 className="text-lg font-bold tracking-wider text-slate-900 uppercase sm:text-xl">
                                         {store.name}

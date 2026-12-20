@@ -98,6 +98,88 @@
     --sidebar-accent-foreground: oklch(0.205 0 0);
     --sidebar-border: oklch(0.922 0 0);
     --sidebar-ring: oklch(0.87 0 0);
+
+    /* Luxury Emerald & Champagne-Gold Scrollbar Tokens (Light) */
+    --sb-root-size: 12px;
+    --sb-inner-size: 9px;
+    --sb-thin-size: 6px;
+    --sb-track-root-v: linear-gradient(
+        90deg,
+        rgba(232, 225, 211, 0.72) 0%,
+        rgba(247, 244, 238, 0.98) 100%
+    );
+    --sb-track-root-h: linear-gradient(
+        180deg,
+        rgba(232, 225, 211, 0.72) 0%,
+        rgba(247, 244, 238, 0.98) 100%
+    );
+    --sb-track-edge: rgba(200, 169, 106, 0.34);
+    --sb-track-shadow-v: inset 2px 0 6px -3px rgba(11, 27, 21, 0.12);
+    --sb-track-shadow-h: inset 0 2px 6px -3px rgba(11, 27, 21, 0.12);
+    --sb-track-inner: rgba(229, 223, 210, 0.42);
+    --sb-track-inner-hover: rgba(229, 223, 210, 0.62);
+    --sb-track-inner-edge: rgba(200, 169, 106, 0.18);
+    --sb-corner-bg: #efeae0;
+    --sb-sheen-hi: rgba(255, 252, 242, 0.32);
+    --sb-sheen-lo: rgba(11, 27, 21, 0.16);
+    --sb-grip: rgba(250, 244, 224, 0.48);
+    --sb-grip-hover: rgba(255, 249, 232, 0.85);
+    --sb-grip-active: rgba(11, 27, 21, 0.52);
+    --sb-thumb-v: linear-gradient(
+        180deg,
+        rgba(29, 91, 69, 0.66) 0%,
+        rgba(15, 51, 39, 0.78) 56%,
+        rgba(162, 130, 66, 0.76) 100%
+    );
+    --sb-thumb-h: linear-gradient(
+        90deg,
+        rgba(29, 91, 69, 0.66) 0%,
+        rgba(15, 51, 39, 0.78) 56%,
+        rgba(162, 130, 66, 0.76) 100%
+    );
+    --sb-thumb-engage-v: linear-gradient(
+        180deg,
+        rgba(29, 91, 69, 0.86) 0%,
+        rgba(15, 51, 39, 0.94) 50%,
+        rgba(196, 159, 87, 0.92) 100%
+    );
+    --sb-thumb-engage-h: linear-gradient(
+        90deg,
+        rgba(29, 91, 69, 0.86) 0%,
+        rgba(15, 51, 39, 0.94) 50%,
+        rgba(196, 159, 87, 0.92) 100%
+    );
+    --sb-thumb-hover-v: linear-gradient(
+        180deg,
+        #1e6149 0%,
+        #0f3327 42%,
+        #c8a96a 100%
+    );
+    --sb-thumb-hover-h: linear-gradient(
+        90deg,
+        #1e6149 0%,
+        #0f3327 42%,
+        #c8a96a 100%
+    );
+    --sb-thumb-active-v: linear-gradient(
+        180deg,
+        #e8d2a0 0%,
+        #c8a96a 52%,
+        #8f7136 100%
+    );
+    --sb-thumb-active-h: linear-gradient(
+        90deg,
+        #e8d2a0 0%,
+        #c8a96a 52%,
+        #8f7136 100%
+    );
+    --sb-thumb-inactive: linear-gradient(
+        180deg,
+        rgba(98, 106, 101, 0.34),
+        rgba(150, 157, 152, 0.32)
+    );
+    --sb-ff-thumb: #164234;
+    --sb-ff-track: #f2ede2;
 }
 
 .dark {
@@ -133,6 +215,85 @@
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(0.269 0 0);
     --sidebar-ring: oklch(0.439 0 0);
+
+    /* Luxury Emerald & Champagne-Gold Scrollbar Tokens (Dark) */
+    --sb-track-root-v: linear-gradient(
+        90deg,
+        rgba(15, 25, 21, 0.96) 0%,
+        rgba(9, 13, 11, 0.99) 100%
+    );
+    --sb-track-root-h: linear-gradient(
+        180deg,
+        rgba(15, 25, 21, 0.96) 0%,
+        rgba(9, 13, 11, 0.99) 100%
+    );
+    --sb-track-edge: rgba(200, 169, 106, 0.22);
+    --sb-track-shadow-v: inset 2px 0 8px -3px rgba(0, 0, 0, 0.72);
+    --sb-track-shadow-h: inset 0 2px 8px -3px rgba(0, 0, 0, 0.72);
+    --sb-track-inner: rgba(255, 255, 255, 0.038);
+    --sb-track-inner-hover: rgba(255, 255, 255, 0.06);
+    --sb-track-inner-edge: rgba(200, 169, 106, 0.14);
+    --sb-corner-bg: #0b1411;
+    --sb-sheen-hi: rgba(255, 248, 224, 0.28);
+    --sb-sheen-lo: rgba(0, 0, 0, 0.28);
+    --sb-grip: rgba(255, 250, 232, 0.56);
+    --sb-grip-hover: rgba(11, 27, 21, 0.72);
+    --sb-grip-active: rgba(11, 27, 21, 0.78);
+    --sb-thumb-v: linear-gradient(
+        180deg,
+        rgba(222, 190, 124, 0.62) 0%,
+        rgba(182, 146, 76, 0.56) 54%,
+        rgba(39, 114, 86, 0.78) 100%
+    );
+    --sb-thumb-h: linear-gradient(
+        90deg,
+        rgba(222, 190, 124, 0.62) 0%,
+        rgba(182, 146, 76, 0.56) 54%,
+        rgba(39, 114, 86, 0.78) 100%
+    );
+    --sb-thumb-engage-v: linear-gradient(
+        180deg,
+        rgba(232, 204, 142, 0.82) 0%,
+        rgba(196, 158, 86, 0.76) 52%,
+        rgba(43, 126, 95, 0.9) 100%
+    );
+    --sb-thumb-engage-h: linear-gradient(
+        90deg,
+        rgba(232, 204, 142, 0.82) 0%,
+        rgba(196, 158, 86, 0.76) 52%,
+        rgba(43, 126, 95, 0.9) 100%
+    );
+    --sb-thumb-hover-v: linear-gradient(
+        180deg,
+        #ead5a6 0%,
+        #c8a96a 55%,
+        #8f7136 100%
+    );
+    --sb-thumb-hover-h: linear-gradient(
+        90deg,
+        #ead5a6 0%,
+        #c8a96a 55%,
+        #8f7136 100%
+    );
+    --sb-thumb-active-v: linear-gradient(
+        180deg,
+        #f5e8c7 0%,
+        #dfc180 50%,
+        #a8843f 100%
+    );
+    --sb-thumb-active-h: linear-gradient(
+        90deg,
+        #f5e8c7 0%,
+        #dfc180 50%,
+        #a8843f 100%
+    );
+    --sb-thumb-inactive: linear-gradient(
+        180deg,
+        rgba(155, 169, 162, 0.24),
+        rgba(155, 169, 162, 0.16)
+    );
+    --sb-ff-thumb: #c8a96a;
+    --sb-ff-track: #0e1713;
 }
 
 @layer base {
@@ -140,13 +301,473 @@
         @apply border-border outline-ring/50;
     }
 
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
     body {
         @apply bg-background text-foreground;
     }
+
+    /* Firefox & non-WebKit standard scrollbar fallback (never overrides Chromium ::-webkit-scrollbar) */
+    @supports not selector(::-webkit-scrollbar) {
+        :root {
+            scrollbar-width: auto;
+            scrollbar-color: var(--sb-ff-thumb) var(--sb-ff-track);
+        }
+
+        *:not(.no-scrollbar) {
+            scrollbar-width: thin;
+            scrollbar-color: var(--sb-ff-thumb) transparent;
+        }
+    }
+
+    /* Nested Scrollbar Geometry & Track */
+    *::-webkit-scrollbar {
+        width: var(--sb-inner-size);
+        height: var(--sb-inner-size);
+    }
+
+    *::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+    }
+
+    *::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
+    *::-webkit-scrollbar-track {
+        margin: 4px;
+        border-radius: 9999px;
+        background: var(--sb-track-inner);
+        box-shadow: inset 0 0 0 1px var(--sb-track-inner-edge);
+    }
+
+    *:not(html):not(body):hover::-webkit-scrollbar-track {
+        background: var(--sb-track-inner-hover);
+    }
+
+    /* Nested & Root Thumb Base (Vertical & Horizontal) */
+    *::-webkit-scrollbar-thumb {
+        border: 2px solid transparent;
+        border-radius: 9999px;
+        background-color: transparent;
+        background-clip: padding-box;
+    }
+
+    *::-webkit-scrollbar-thumb:vertical {
+        min-height: 32px;
+        background-image:
+            linear-gradient(
+                180deg,
+                var(--sb-grip) 0%,
+                var(--sb-grip) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip) 42%,
+                var(--sb-grip) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip) 84%,
+                var(--sb-grip) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-v);
+        background-position: center, center, center;
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-size:
+            55% 9px,
+            100% 100%,
+            100% 100%;
+    }
+
+    *::-webkit-scrollbar-thumb:horizontal {
+        min-width: 32px;
+        background-image:
+            linear-gradient(
+                90deg,
+                var(--sb-grip) 0%,
+                var(--sb-grip) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip) 42%,
+                var(--sb-grip) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip) 84%,
+                var(--sb-grip) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-h);
+        background-position: center, center, center;
+        background-repeat: no-repeat, no-repeat, no-repeat;
+        background-size:
+            9px 55%,
+            100% 100%,
+            100% 100%;
+    }
+
+    /* Gentle wake-up when hovering a scrollable container */
+    *:not(html):not(body):hover::-webkit-scrollbar-thumb:vertical {
+        background-image:
+            linear-gradient(
+                180deg,
+                var(--sb-grip) 0%,
+                var(--sb-grip) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip) 42%,
+                var(--sb-grip) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip) 84%,
+                var(--sb-grip) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-engage-v);
+    }
+
+    *:not(html):not(body):hover::-webkit-scrollbar-thumb:horizontal {
+        background-image:
+            linear-gradient(
+                90deg,
+                var(--sb-grip) 0%,
+                var(--sb-grip) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip) 42%,
+                var(--sb-grip) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip) 84%,
+                var(--sb-grip) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-engage-h);
+    }
+
+    /* Direct thumb hover — rich emerald & champagne-gold luster */
+    *::-webkit-scrollbar-thumb:vertical:hover {
+        background-image:
+            linear-gradient(
+                180deg,
+                var(--sb-grip-hover) 0%,
+                var(--sb-grip-hover) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip-hover) 42%,
+                var(--sb-grip-hover) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip-hover) 84%,
+                var(--sb-grip-hover) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-hover-v);
+    }
+
+    *::-webkit-scrollbar-thumb:horizontal:hover {
+        background-image:
+            linear-gradient(
+                90deg,
+                var(--sb-grip-hover) 0%,
+                var(--sb-grip-hover) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip-hover) 42%,
+                var(--sb-grip-hover) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip-hover) 84%,
+                var(--sb-grip-hover) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-hover-h);
+    }
+
+    /* Active drag state — luminous burnished champagne gold */
+    *::-webkit-scrollbar-thumb:vertical:active {
+        background-image:
+            linear-gradient(
+                180deg,
+                var(--sb-grip-active) 0%,
+                var(--sb-grip-active) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip-active) 42%,
+                var(--sb-grip-active) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip-active) 84%,
+                var(--sb-grip-active) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-active-v);
+    }
+
+    *::-webkit-scrollbar-thumb:horizontal:active {
+        background-image:
+            linear-gradient(
+                90deg,
+                var(--sb-grip-active) 0%,
+                var(--sb-grip-active) 16%,
+                transparent 16%,
+                transparent 42%,
+                var(--sb-grip-active) 42%,
+                var(--sb-grip-active) 58%,
+                transparent 58%,
+                transparent 84%,
+                var(--sb-grip-active) 84%,
+                var(--sb-grip-active) 100%
+            ),
+            linear-gradient(
+                135deg,
+                var(--sb-sheen-hi) 0%,
+                transparent 46%,
+                var(--sb-sheen-lo) 100%
+            ),
+            var(--sb-thumb-active-h);
+    }
+
+    *::-webkit-scrollbar-thumb:window-inactive {
+        background-image: var(--sb-thumb-inactive);
+    }
+
+    /* Root Viewport Architectural Scrollbar Rail */
+    :root::-webkit-scrollbar {
+        width: var(--sb-root-size);
+        height: var(--sb-root-size);
+    }
+
+    :root::-webkit-scrollbar-track:vertical {
+        margin: 0;
+        border-radius: 0;
+        border-left: 1px solid var(--sb-track-edge);
+        background: var(--sb-track-root-v);
+        box-shadow: var(--sb-track-shadow-v);
+    }
+
+    :root::-webkit-scrollbar-track:horizontal {
+        margin: 0;
+        border-radius: 0;
+        border-top: 1px solid var(--sb-track-edge);
+        background: var(--sb-track-root-h);
+        box-shadow: var(--sb-track-shadow-h);
+    }
+
+    :root::-webkit-scrollbar-corner {
+        background: var(--sb-corner-bg);
+        border-top: 1px solid var(--sb-track-edge);
+        border-left: 1px solid var(--sb-track-edge);
+    }
+
+    :root::-webkit-scrollbar-thumb {
+        border-width: 3px;
+    }
+
+    :root::-webkit-scrollbar-thumb:vertical {
+        min-height: 48px;
+        background-size:
+            58% 10px,
+            100% 100%,
+            100% 100%;
+    }
+
+    :root::-webkit-scrollbar-thumb:horizontal {
+        min-width: 48px;
+        background-size:
+            10px 58%,
+            100% 100%,
+            100% 100%;
+    }
+}
+
+/* Compact ultra-slim capsule for tight code blocks, cart lists & dropdowns */
+.scrollbar-sleek {
+    --sb-grip: transparent;
+    --sb-grip-hover: transparent;
+    --sb-grip-active: transparent;
+}
+
+.scrollbar-sleek::-webkit-scrollbar {
+    width: var(--sb-thin-size);
+    height: var(--sb-thin-size);
+}
+
+.scrollbar-sleek::-webkit-scrollbar-track {
+    margin: 2px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.scrollbar-sleek::-webkit-scrollbar-thumb {
+    border-width: 1.5px;
+}
+
+.scrollbar-sleek::-webkit-scrollbar-thumb:vertical,
+.scrollbar-sleek::-webkit-scrollbar-thumb:horizontal {
+    min-width: 24px;
+    min-height: 24px;
+}
+
+/* Bright white print-paper previews stay legible even when Dark Mode is active */
+.scrollbar-paper {
+    --sb-track-inner: rgba(226, 232, 240, 0.55);
+    --sb-track-inner-hover: rgba(226, 232, 240, 0.85);
+    --sb-track-inner-edge: rgba(15, 51, 39, 0.12);
+    --sb-sheen-hi: rgba(255, 255, 255, 0.32);
+    --sb-sheen-lo: rgba(15, 23, 42, 0.14);
+    --sb-grip: rgba(250, 244, 224, 0.55);
+    --sb-grip-hover: rgba(255, 249, 232, 0.88);
+    --sb-grip-active: rgba(11, 27, 21, 0.6);
+    --sb-thumb-v: linear-gradient(
+        180deg,
+        rgba(22, 66, 52, 0.65) 0%,
+        rgba(15, 51, 39, 0.78) 58%,
+        rgba(156, 124, 62, 0.75) 100%
+    );
+    --sb-thumb-h: linear-gradient(
+        90deg,
+        rgba(22, 66, 52, 0.65) 0%,
+        rgba(15, 51, 39, 0.78) 58%,
+        rgba(156, 124, 62, 0.75) 100%
+    );
+    --sb-thumb-engage-v: linear-gradient(
+        180deg,
+        rgba(22, 66, 52, 0.85) 0%,
+        rgba(15, 51, 39, 0.94) 50%,
+        rgba(196, 159, 87, 0.9) 100%
+    );
+    --sb-thumb-engage-h: linear-gradient(
+        90deg,
+        rgba(22, 66, 52, 0.85) 0%,
+        rgba(15, 51, 39, 0.94) 50%,
+        rgba(196, 159, 87, 0.9) 100%
+    );
+    --sb-thumb-hover-v: linear-gradient(
+        180deg,
+        #1d5b45 0%,
+        #0f3327 45%,
+        #c8a96a 100%
+    );
+    --sb-thumb-hover-h: linear-gradient(
+        90deg,
+        #1d5b45 0%,
+        #0f3327 45%,
+        #c8a96a 100%
+    );
+    --sb-thumb-active-v: linear-gradient(
+        180deg,
+        #e8d2a0 0%,
+        #c8a96a 52%,
+        #8f7136 100%
+    );
+    --sb-thumb-active-h: linear-gradient(
+        90deg,
+        #e8d2a0 0%,
+        #c8a96a 52%,
+        #8f7136 100%
+    );
+    --sb-thumb-inactive: linear-gradient(
+        180deg,
+        rgba(100, 116, 139, 0.35),
+        rgba(148, 163, 184, 0.35)
+    );
+    --sb-ff-thumb: #164234;
+    --sb-ff-track: #f1f5f9;
+}
+
+/* Deep-emerald panel variant (always gold-on-emerald regardless of light/dark page theme) */
+.scrollbar-emerald {
+    --sb-track-inner: rgba(255, 255, 255, 0.06);
+    --sb-track-inner-hover: rgba(255, 255, 255, 0.1);
+    --sb-track-inner-edge: rgba(200, 169, 106, 0.2);
+    --sb-grip: rgba(255, 250, 232, 0.55);
+    --sb-grip-hover: rgba(11, 27, 21, 0.72);
+    --sb-grip-active: rgba(11, 27, 21, 0.8);
+    --sb-thumb-v: linear-gradient(
+        180deg,
+        rgba(225, 195, 130, 0.62) 0%,
+        rgba(196, 159, 87, 0.58) 60%,
+        rgba(143, 113, 54, 0.68) 100%
+    );
+    --sb-thumb-h: linear-gradient(
+        90deg,
+        rgba(225, 195, 130, 0.62) 0%,
+        rgba(196, 159, 87, 0.58) 60%,
+        rgba(143, 113, 54, 0.68) 100%
+    );
+    --sb-thumb-engage-v: linear-gradient(
+        180deg,
+        rgba(232, 210, 160, 0.82) 0%,
+        rgba(200, 169, 106, 0.78) 60%,
+        rgba(143, 113, 54, 0.85) 100%
+    );
+    --sb-thumb-engage-h: linear-gradient(
+        90deg,
+        rgba(232, 210, 160, 0.82) 0%,
+        rgba(200, 169, 106, 0.78) 60%,
+        rgba(143, 113, 54, 0.85) 100%
+    );
+    --sb-thumb-hover-v: linear-gradient(
+        180deg,
+        #f2e2ba 0%,
+        #d4b26e 55%,
+        #9a7938 100%
+    );
+    --sb-thumb-hover-h: linear-gradient(
+        90deg,
+        #f2e2ba 0%,
+        #d4b26e 55%,
+        #9a7938 100%
+    );
+    --sb-ff-thumb: #d4b26e;
+    --sb-ff-track: #0b1b15;
 }
 
 .no-scrollbar::-webkit-scrollbar {
     display: none;
+    width: 0;
+    height: 0;
 }
 
 .no-scrollbar {

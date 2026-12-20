@@ -122,7 +122,9 @@ export default function Login({ status, canResetPassword }: Props) {
                                 {capsLockActive && (
                                     <p className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-300">
                                         <AlertCircle className="size-3.5 shrink-0" />
-                                        <span>Tombol Caps Lock sedang aktif</span>
+                                        <span>
+                                            Tombol Caps Lock sedang aktif
+                                        </span>
                                     </p>
                                 )}
                                 <InputError message={errors.password} />

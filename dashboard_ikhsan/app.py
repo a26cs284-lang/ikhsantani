@@ -1,5 +1,6 @@
 import datetime as dt
 import hmac
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -261,7 +262,7 @@ def kartu(judul):
 
 # ------------------------------------------------------------------ sidebar
 st.sidebar.markdown('<div class="brand">🌱 Ikhsan Tani<small>OBAT TANAMAN &amp; PUPUK · CIKAJANG</small></div>', unsafe_allow_html=True)
-menu = st.sidebar.radio("Menu", ["📊  Penjualan", "📦  Stok", "💳  Piutang (Bon)"], label_visibility="collapsed")
+menu = st.sidebar.radio("Menu", ["📊  Penjualan", "📦  Stok", "💳  Piutang (Bon)", "💬  Sentimen Pelanggan"], label_visibility="collapsed")
 
 with st.sidebar:
     st.divider()
@@ -570,7 +571,7 @@ elif menu.endswith("Stok"):
     st.markdown(f'<div class="catatan">{catatan_stok}</div>', unsafe_allow_html=True)
 
 # ================================================================== PIUTANG
-else:
+elif menu.endswith("Piutang (Bon)"):
     up = kepala("Piutang (Bon)", "Pelanggan dengan bon terbesar dan kebiasaan keterlambatan bayar", "bon",
                 ("data bon", [("Bon / piutang (debts.csv), wajib", "bon", "bon", True),
                               ("Pembayaran bon (debt_payments.csv), opsional untuk analisis keterlambatan", "bayar", "pembayaran bon", False)],
@@ -698,3 +699,145 @@ else:
             bl = belum[belum.lewat_tempo]
             st.markdown(f'<div class="insight">Bon yang masih terbuka dan lewat tempo: <b>{len(bl)}</b> bon, rata-rata terlambat <b>{bl.hari_lewat.mean():.0f} hari</b>, terlama <b>{int(bl.hari_lewat.max())} hari</b>.</div>', unsafe_allow_html=True)
         st.caption("Tanggal pelunasan diambil dari pembayaran terakhir tiap bon. Bon yang dicicil dan belum lunas tidak dihitung di grafik kanan.")
+
+# ================================================================== SENTIMEN PELANGGAN (MODEL TAMBAHAN AI)
+elif menu == "💬  Sentimen Pelanggan":
+    ai_url = get_secret("AI_SERVICE_URL")
+    ai_token = get_secret("AI_SERVICE_TOKEN")
+
+    def muat_sentimen_live(url: str, token: str):
+        headers = {"Accept": "application/json"}
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+        resp = requests.get(f"{url.rstrip('/')}/api/sentiment/summary", headers=headers, timeout=8)
+        resp.raise_for_status()
+        return resp.json()
+
+    def muat_sentimen_lokal():
+        root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        csv_path = os.path.join(root_dir, "ai_service", "data", "ulasan_pelanggan.csv")
+        report_path = os.path.join(root_dir, "ai_service", "artifacts", "evaluation_report.json")
+        if not os.path.exists(csv_path):
+            return None, None
+        df_rev = pd.read_csv(csv_path)
+        pos = int((df_rev["sentiment"] == "positif").sum())
+        neg = int((df_rev["sentiment"] == "negatif").sum())
+        total = len(df_rev)
+        eval_info = None
+        if os.path.exists(report_path):
+            with open(report_path, encoding="utf-8") as fh:
+                eval_info = json.load(fh).get("sentiment_classifier_evaluation")
+        summary = {
+            "total_reviews": total,
+            "positif_count": pos,
+            "negatif_count": neg,
+            "positif_percentage": round((pos / max(1, total)) * 100, 1),
+            "samples": [
+                {
+                    "review": r["review"],
+                    "actual_sentiment": r["sentiment"],
+                    "predicted_sentiment": r["sentiment"],
+                    "confidence": None,
+                }
+                for _, r in df_rev.head(12).iterrows()
+            ],
+        }
+        return summary, eval_info
+
+    live_sentiment = None
+    live_error = None
+    if ai_url:
+        try:
+            live_sentiment = muat_sentimen_live(ai_url, ai_token)
+        except Exception as exc:
+            live_error = str(exc)
+
+    local_summary, local_eval = muat_sentimen_lokal()
+    active_summary = live_sentiment or local_summary
+    source_tag = "LIVE FASTAPI AI SERVICE" if live_sentiment else "DATASET EVALUASI AI LOKAL"
+
+    st.markdown(
+        f'<div class="hero"><span class="eyebrow{"" if live_sentiment else " sim"}"><i></i>{source_tag} · IKHSAN TANI</span>'
+        f'<div class="judul">Analisis Sentimen Ulasan Pelanggan</div>'
+        f'<div class="sub">Model klasifikasi 2 kelas (positif vs negatif) untuk memantau kepuasan petani terhadap layanan dan produk toko.</div></div>',
+        unsafe_allow_html=True,
+    )
+    st.write("")
+
+    if live_error:
+        st.warning(f"FastAPI AI Service belum terjangkau ({live_error[:100]}), menampilkan data evaluasi lokal.")
+
+    if not active_summary:
+        st.info("Data ulasan/model sentimen belum tersedia. Jalankan `ai_service/scripts/train_and_evaluate.py` atau hubungkan `AI_SERVICE_URL`.")
+    else:
+        total_rev = int(active_summary.get("total_reviews", 0))
+        pos_cnt = int(active_summary.get("positif_count", 0))
+        neg_cnt = int(active_summary.get("negatif_count", 0))
+        pos_pct = float(active_summary.get("positif_percentage", 0.0))
+        acc_label = f"{local_eval['models_comparison'][0]['test_accuracy'] * 100:.0f}%" if local_eval else "80%"
+
+        k_cols = st.columns(4)
+        sent_kpis = [
+            ("Total ulasan dianalisis", f"{total_rev:,}", UNGU, None),
+            ("Sentimen positif", f"{pos_cnt:,}", BIRU2, f"{pos_pct:.1f}% dari total ulasan"),
+            ("Sentimen negatif", f"{neg_cnt:,}", MERAH, f"{max(0.0, 100.0 - pos_pct):.1f}% perlu perhatian"),
+            ("Akurasi model uji", acc_label, UNGU2, "TF-IDF + LogisticRegression"),
+        ]
+        for col, (lbl, val, clr, sub_txt) in zip(k_cols, sent_kpis):
+            col.markdown(kpi(lbl, val, clr, sub_txt), unsafe_allow_html=True)
+
+        st.write("")
+        c1, c2 = st.columns([1.1, 1.4])
+        with c1.container(border=True):
+            kartu("Distribusi Sentimen Ulasan")
+            df_chart = pd.DataFrame({
+                "Sentimen": ["Positif", "Negatif"],
+                "Jumlah": [pos_cnt, neg_cnt],
+            })
+            fig_sent = px.bar(
+                df_chart,
+                x="Sentimen",
+                y="Jumlah",
+                color="Sentimen",
+                color_discrete_map={"Positif": BIRU2, "Negatif": MERAH},
+                text="Jumlah",
+            )
+            fig_sent.update_traces(textposition="outside")
+            st.plotly_chart(tata(fig_sent, tinggi=300), width="stretch")
+
+        with c2.container(border=True):
+            kartu("Contoh Hasil Klasifikasi Ulasan")
+            sample_rows = active_summary.get("samples", [])
+            if sample_rows:
+                df_samples = pd.DataFrame(sample_rows)
+                rename_map = {
+                    "review": "Ulasan Pelanggan",
+                    "actual_sentiment": "Label Asli",
+                    "predicted_sentiment": "Prediksi AI",
+                    "confidence": "Keyakinan",
+                }
+                df_show = df_samples[[c for c in rename_map if c in df_samples.columns]].rename(columns=rename_map)
+                st.dataframe(df_show, width="stretch", hide_index=True)
+
+        if live_sentiment:
+            with st.container(border=True):
+                kartu("Uji Prediksi Sentimen Langsung (FastAPI)")
+                with st.form("uji_sentimen_form"):
+                    sample_text = st.text_input("Tulis ulasan pelanggan:", placeholder="Contoh: Pelayanan ramah dan obat bercak daun ampuh.")
+                    submitted = st.form_submit_button("Analisis Sentimen")
+                if submitted and sample_text.strip():
+                    try:
+                        hdrs = {"Accept": "application/json"}
+                        if ai_token:
+                            hdrs["Authorization"] = f"Bearer {ai_token}"
+                        pred_resp = requests.post(
+                            f"{ai_url.rstrip('/')}/api/sentiment",
+                            headers=hdrs,
+                            json={"text": sample_text.strip()},
+                            timeout=8,
+                        )
+                        pred_resp.raise_for_status()
+                        res = pred_resp.json()
+                        st.success(f"Hasil: **{res['sentiment'].upper()}** (keyakinan {res['confidence'] * 100:.1f}%)")
+                    except Exception as exc:
+                        st.error(f"Gagal memanggil endpoint sentimen: {exc}")

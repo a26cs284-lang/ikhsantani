@@ -64,7 +64,9 @@ export default function ForgotPassword({ status }: { status?: string }) {
                                     </>
                                 ) : (
                                     <>
-                                        <span>Kirim Tautan Atur Ulang Sandi</span>
+                                        <span>
+                                            Kirim Tautan Atur Ulang Sandi
+                                        </span>
                                         <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
                                     </>
                                 )}

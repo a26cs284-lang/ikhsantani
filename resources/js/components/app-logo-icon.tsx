@@ -234,7 +234,13 @@ export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
                 strokeWidth="1.6"
                 strokeLinejoin="round"
             />
-            <circle cx="126.5" cy="54" r="2.2" fill="#E9FFF4" fillOpacity="0.85" />
+            <circle
+                cx="126.5"
+                cy="54"
+                r="2.2"
+                fill="#E9FFF4"
+                fillOpacity="0.85"
+            />
 
             {/* Sculpted open harvest ribbon & terraced soil arcs at base */}
             <path
@@ -266,8 +272,22 @@ export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
             />
 
             {/* Twin burnished gold grain pearls */}
-            <circle cx="50" cy="182" r="5" fill={`url(#${uid}-gold-crown-l)`} stroke="#7A5A1F" strokeWidth="1.8" />
-            <circle cx="206" cy="182" r="5" fill={`url(#${uid}-gold-crown-l)`} stroke="#7A5A1F" strokeWidth="1.8" />
+            <circle
+                cx="50"
+                cy="182"
+                r="5"
+                fill={`url(#${uid}-gold-crown-l)`}
+                stroke="#7A5A1F"
+                strokeWidth="1.8"
+            />
+            <circle
+                cx="206"
+                cy="182"
+                r="5"
+                fill={`url(#${uid}-gold-crown-l)`}
+                stroke="#7A5A1F"
+                strokeWidth="1.8"
+            />
         </svg>
     );
 }

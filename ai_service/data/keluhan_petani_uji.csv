@@ -1,0 +1,211 @@
+id_keluhan,advisory_id,tanaman,nama_masalah,problem_type,kalimat_keluhan,crop_advisory_id
+K001,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,"Daun kentang saya muncul bercak basah, terus melebar jadi cokelat, habis hujan makin parah",1
+K002,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,"Kentang umur sebulan lebih daunnya hitam kecokelatan dan basah, cepat banget nyebarnya",1
+K003,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,"Bu, daun kentang ada bercak air di pinggirnya terus jadi busuk, apa obatnya?",1
+K004,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,tanaman kentang saya daunnya bercak basah menghitam setelah hujan terus,1
+K005,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,"Kentang di lahan saya batang dan daun jadi hitam kecokelatan, cuaca lagi lembab",1
+K006,A001,Kentang,Busuk daun (hawar daun),Penyakit Jamur,obat buat daun kentang yang bercak basah melebar terus mengering?,1
+K007,A002,Kentang,Layu bakteri,Penyakit Bakteri,"Kentang saya layu mulai dari daun muda sama pucuk, padahal tanahnya lembab",2
+K008,A002,Kentang,Layu bakteri,Penyakit Bakteri,"Tanaman kentang tiba-tiba layu, daunnya mulai dari pucuk dulu",2
+K009,A002,Kentang,Layu bakteri,Penyakit Bakteri,"Pucuk kentang layu duluan terus seluruh tanaman ikut layu, kenapa ya?",2
+K010,A002,Kentang,Layu bakteri,Penyakit Bakteri,"kentang layu padahal sudah disiram, mulainya dari daun atas",2
+K011,A002,Kentang,Layu bakteri,Penyakit Bakteri,"Ada beberapa rumpun kentang yang layu mendadak, daun mudanya duluan",2
+K012,A002,Kentang,Layu bakteri,Penyakit Bakteri,obat kentang layu dari pucuk yang menyebar ke rumpun sebelahnya apa?,2
+K013,A003,Kentang,Bercak kering,Penyakit Jamur,Daun kentang ada bercak kecil bulat dengan lingkaran-lingkaran seperti cincin,3
+K014,A003,Kentang,Bercak kering,Penyakit Jamur,Kentang saya bercak cokelat bulat berlapis di daun bawah dulu,3
+K015,A003,Kentang,Bercak kering,Penyakit Jamur,"bercak bulat batas jelas di daun kentang, lama-lama daunnya mengering",3
+K016,A003,Kentang,Bercak kering,Penyakit Jamur,"Daun kentang bawah banyak bercak bulat bergaris-garis melingkar, obatnya apa?",3
+K017,A003,Kentang,Bercak kering,Penyakit Jamur,"kentang bercak kecil membulat makin lama makin besar, daun jadi kering",3
+K018,A003,Kentang,Bercak kering,Penyakit Jamur,"di daun kentang saya ada bercak melingkar kayak target, bagaimana mengatasi?",3
+K019,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,"Kentang saya kerdil dan merana padahal sudah dipupuk, akarnya kenapa ya?",4
+K020,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,"tanaman kentang tumbuhnya kerdil terus, lahan bekas kentang dari tahun lalu",4
+K021,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,"Kentang di petak ini kerdil dan pucat, tapi daunnya tidak ada bercak",4
+K022,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,"Lahan kentang saya sudah lama ditanami kentang terus, sekarang tanamannya merana dan kecil",4
+K023,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,"kentang tumbuh kerdil di beberapa bagian lahan, tidak ada hama kelihatan di daun",4
+K024,A004,Kentang,Nematoda sista kuning (NSK),Nematoda,ada obat untuk kentang yang kerdil karena nematoda di tanah?,4
+K025,A005,Kentang,Lalat pengorok daun,Hama,"Daun kentang saya ada garis-garis berkelok seperti dikorek, terus menguning",5
+K026,A005,Kentang,Lalat pengorok daun,Hama,"Di daun kentang ada liang berkelok-kelok putih, makin banyak lalu daunnya kuning dan kering",5
+K027,A005,Kentang,Lalat pengorok daun,Hama,"Daun kentang berkorokan banyak, apa hamanya dan obatnya?",5
+K028,A005,Kentang,Lalat pengorok daun,Hama,"kentang daunnya ada coretan berkelok kayak digambar, lama-lama kering",5
+K029,A005,Kentang,Lalat pengorok daun,Hama,"daun kentang ada jalur kecil berkelok, daunnya menguning terus",5
+K030,A005,Kentang,Lalat pengorok daun,Hama,kenapa daun kentang saya banyak liang berkelok dan mengering?,5
+K031,A006,Kentang,Penggerek umbi kentang,Hama,"Daun kentang saya melipat dan menggulung, di dalamnya ada ulat kecil",6
+K032,A006,Kentang,Penggerek umbi kentang,Hama,"umbi kentang ada kotoran di kulitnya, pas dibelah ada ulat di dalam",6
+K033,A006,Kentang,Penggerek umbi kentang,Hama,Kentang dari gudang saya berlubang dan ada ulat dalam umbinya,6
+K034,A006,Kentang,Penggerek umbi kentang,Hama,"daun kentang menggulung ada larva di dalamnya, bagusnya diobati pakai apa?",6
+K035,A006,Kentang,Penggerek umbi kentang,Hama,"umbi kentang saya digerek ulat, ada kotorannya di bagian kulit",6
+K036,A006,Kentang,Penggerek umbi kentang,Hama,"kentang ada ulat yang masuk ke umbi, bagaimana cara mencegahnya?",6
+K037,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"Daun tomat ada bercak hitam kecokelatan yang cepat meluas, habis hujan",7
+K038,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"tomat saya batang dan tangkai daun bercak hitam keunguan, cepat nyebar",7
+K039,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"Bercak hitam di daun tomat makin lebar, daunnya jadi busuk basah",7
+K040,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"tomat bercak hitam kecokelatan setelah hujan terus, apa obatnya?",7
+K041,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"daun tomat banyak bercak hitam basah, tanaman jadi rusak cepat",7
+K042,A007,Tomat,Hawar daun (busuk daun),Penyakit Jamur,"Tomat saya daun dan batangnya hitam-hitam, cuaca lagi lembab",7
+K043,A008,Tomat,Layu Fusarium,Penyakit Jamur,"Daun tomat bawah menguning terus layu, tulang daunnya pucat",8
+K044,A008,Tomat,Layu Fusarium,Penyakit Jamur,"tomat saya layu mulai dari daun paling bawah, daunnya kuning",8
+K045,A008,Tomat,Layu Fusarium,Penyakit Jamur,"Tomat layu pelan-pelan dari bawah ke atas, daun menguning dulu",8
+K046,A008,Tomat,Layu Fusarium,Penyakit Jamur,tomat daun bawahnya kuning dan layu padahal tanahnya basah,8
+K047,A008,Tomat,Layu Fusarium,Penyakit Jamur,Tulang daun tomat pucat terus daun bawah menguning dan layu,8
+K048,A008,Tomat,Layu Fusarium,Penyakit Jamur,ada obat untuk tomat yang layu dari daun bawah dan menguning?,8
+K049,A009,Tomat,Layu bakteri,Penyakit Bakteri,"Tomat saya layu cuma sebelah sisi tanaman, daunnya masih hijau",9
+K050,A009,Tomat,Layu bakteri,Penyakit Bakteri,tanaman tomat layu tiba-tiba tapi daunnya tetap hijau,9
+K051,A009,Tomat,Layu bakteri,Penyakit Bakteri,"Batang tomat kalau dibelah keluar lendir, tanamannya layu",9
+K052,A009,Tomat,Layu bakteri,Penyakit Bakteri,"tomat layu sebelah, batangnya dibelah keluar cairan lengket",9
+K053,A009,Tomat,Layu bakteri,Penyakit Bakteri,"tomat layu mendadak tapi daun tidak menguning, kenapa ya?",9
+K054,A009,Tomat,Layu bakteri,Penyakit Bakteri,"Daun tomat tetap hijau tapi layu sebelah sisi, apa obatnya?",9
+K055,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,Daun tomat ada bercak cokelat kehitaman yang melingkar berlapis,10
+K056,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,Tomat saya bercak cokelat bulat berlapis-lapis di daun tua dulu,10
+K057,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,bercak cokelat hitam di daun tomat bentuknya seperti lingkaran bertingkat,10
+K058,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,"daun tomat bawah bercak cokelat berlapis, lama-lama kering dan rontok",10
+K059,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,"tomat bercak bulat cokelat kehitaman, apa penyakitnya?",10
+K060,A010,Tomat,Bercak coklat/bercak awal,Penyakit Jamur,Obat daun tomat yang bercak cokelat melingkar-lingkar?,10
+K061,A011,Tomat,Ulat buah,Hama,"Buah tomat saya berlubang, ada ulatnya, terus buahnya lunak dan busuk",11
+K062,A011,Tomat,Ulat buah,Hama,"tomat dilubangi ulat, buahnya jadi melunak dan membusuk",11
+K063,A011,Tomat,Ulat buah,Hama,"Buah tomat banyak lubang kecil dan membusuk, ada ulat di dalam",11
+K064,A011,Tomat,Ulat buah,Hama,"ada ulat yang makan buah tomat saya sampai berlubang, obatnya apa?",11
+K065,A011,Tomat,Ulat buah,Hama,"tomat buahnya bolong-bolong ada ulat, lalu busuk",11
+K066,A011,Tomat,Ulat buah,Hama,"Buah tomat diserang ulat sampai membusuk, musim kemarau",11
+K067,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,"Daun tomat saya menguning, urat daunnya menebal dan menggulung ke atas, tanaman kerdil",12
+K068,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,"tomat keriting kuning, daunnya menggulung ke atas, tumbuh kerdil",12
+K069,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,"Tomat kerdil, daun menguning menggulung ke atas, banyak kutu putih kecil terbang",12
+K070,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,daun tomat menggulung dan kuning dan banyak kutu kebul,12
+K071,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,"tomat berbuah sedikit, daunnya kuning keriting dan kerdil",12
+K072,A012,Tomat,Penyakit kuning keriting (virus kuning),Penyakit Virus,ada obat untuk tomat yang daunnya keriting kuning dan kerdil?,12
+K073,A013,cabai,Antraknosa (patek),Penyakit Jamur,"Cabai saya ada bercak agak mengkilap, sedikit cekung dan berair di buahnya",13
+K074,A013,cabai,Antraknosa (patek),Penyakit Jamur,"Buah cabai bercak terbenam berair, lama-lama membusuk",13
+K075,A013,cabai,Antraknosa (patek),Penyakit Jamur,"cabai merah saya bercak cekung di buah, itu penyakit patek ya? obatnya apa?",13
+K076,A013,cabai,Antraknosa (patek),Penyakit Jamur,buah cabai ada bercak cekung mengkilap berair,13
+K077,A013,cabai,Antraknosa (patek),Penyakit Jamur,"cabai membusuk di buah dengan bercak cekung, lagi musim hujan",13
+K078,A013,cabai,Antraknosa (patek),Penyakit Jamur,"Patek di cabai saya banyak, buahnya bercak terbenam",13
+K079,A014,cabai,Thrips,Hama,"Daun cabai saya cokelat seperti tembaga, keriting dan keriput",14
+K080,A014,cabai,Thrips,Hama,"daun cabai berubah warna cokelat tembaga lalu keriting, ada serangga kecil sekali",14
+K081,A014,cabai,Thrips,Hama,"Cabai daunnya keriput dan cokelat keperakan, lama-lama mati",14
+K082,A014,cabai,Thrips,Hama,"daun cabai keriting dan cokelat tembaga, kecil-kecil serangganya",14
+K083,A014,cabai,Thrips,Hama,"Cabai saya daunnya keriput, warna tembaga, apa hamanya?",14
+K084,A014,cabai,Thrips,Hama,"daun cabai keriting berwarna cokelat, ada serangga kecil ramping",14
+K085,A015,cabai,Kutu daun,Hama,"Daun cabai saya mengkerut, keriting dan melingkar, pertumbuhan terhambat",15
+K086,A015,cabai,Kutu daun,Hama,daun cabai keriting melingkar dan banyak kutu kecil di bawahnya,15
+K087,A015,cabai,Kutu daun,Hama,"Cabai daun mengkerut tumbuh kerdil, ada kutu hijau di bawah daun",15
+K088,A015,cabai,Kutu daun,Hama,"daun cabai mengkerut melingkar, tanaman susah tumbuh",15
+K089,A015,cabai,Kutu daun,Hama,"kutu kecil di bawah daun cabai, daunnya keriting dan mengkerut",15
+K090,A015,cabai,Kutu daun,Hama,"Cabai saya kena kutu daun, daun keriting, obatnya apa ya?",15
+K091,A016,cabai,Lalat buah,Hama,"Buah cabai saya ada titik hitam di pangkalnya, terus busuk",16
+K092,A016,cabai,Lalat buah,Hama,"cabai muncul titik hitam kecil di pangkal buah, bekas tusukan, ada belatung di dalam",16
+K093,A016,cabai,Lalat buah,Hama,"buah cabai busuk dan ada belatung, awalnya titik hitam di pangkal",16
+K094,A016,cabai,Lalat buah,Hama,titik hitam di pangkal buah cabai terus rontok,16
+K095,A016,cabai,Lalat buah,Hama,"Cabai merah banyak yang busuk ada ulat kecil putih di dalam buah, awalnya titik hitam",16
+K096,A016,cabai,Lalat buah,Hama,"ada lalat yang menusuk buah cabai saya, bagaimana memberantasnya?",16
+K097,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,"Cabai saya daun pucuk tulang daunnya menjernih, lalu menguning",17
+K098,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,"daun cabai menguning dimulai dari pucuk, tulang daun terlihat bening",17
+K099,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,"Cabai saya kuning dari daun atas, tulang daun bening, kerdil",17
+K100,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,"tanaman cabai daun mudanya kuning dan keriting, banyak kutu kebul",17
+K101,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,cabai daun pucuk jernih tulang daunnya lalu kuning semua,17
+K102,A017,cabai,Virus kuning (gemini virus),Penyakit Virus,obat cabai yang daun atasnya kuning dan tulang daunnya bening?,17
+K103,A018,cabai,Layu bakteri,Penyakit Bakteri,"Cabai saya tiba-tiba layu, lalu daunnya layu semua dan tidak bangun lagi",18
+K104,A018,cabai,Layu bakteri,Penyakit Bakteri,tanaman cabai layu mendadak dan permanen padahal tanah lembab,18
+K105,A018,cabai,Layu bakteri,Penyakit Bakteri,"Cabai layu cepat dalam beberapa hari, seluruh daun layu",18
+K106,A018,cabai,Layu bakteri,Penyakit Bakteri,"cabai layu tiba-tiba satu rumpun, tidak segar lagi walau disiram",18
+K107,A018,cabai,Layu bakteri,Penyakit Bakteri,Cabai yang tadinya sehat tiba-tiba layu semua daunnya,18
+K108,A018,cabai,Layu bakteri,Penyakit Bakteri,ada obat cabai yang layu mendadak dan mati?,18
+K109,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,"Daun bawang merah saya berlubang-lubang dari tepi, ada bercak putih bening",19
+K110,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,"Bawang merah daunnya bolong banyak, ada ulat hijau",19
+K111,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,daun bawang merah ada lubang dan bercak putih transparan,19
+K112,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,"Ulat makan daun bawang merah dari pinggir, lubang di mana-mana",19
+K113,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,"bawang merah daunnya digerogoti ulat, obatnya apa?",19
+K114,A019,bawang merah,Ulat bawang (ulat grayak eksigua),Hama,"ulat grayak di bawang merah banyak, daunnya berlubang",19
+K115,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,Daun bawang merah ada bercak kecil yang melekuk ke dalam,20
+K116,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,"bawang merah bercak kecil cekung di daun, apa itu trotol?",20
+K117,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,"Daun bawang merah bercak melekuk, lama-lama patah",20
+K118,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,bawang merah saya banyak bercak kecil di daun yang cekung,20
+K119,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,"Bercak kecil cekung di daun bawang merah makin banyak, bagaimana obatnya?",20
+K120,A020,bawang merah,Bercak ungu (trotol),Penyakit Jamur,daun bawang merah ada bercak lonjong cekung dan jadi kering,20
+K121,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,Daun bawang merah bercak putih lalu ada lekukan ke arah dalam,21
+K122,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,"bawang merah ada bercak putih di daun terus melekuk, apa otomatis?",21
+K123,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,Bercak putih di daun bawang merah membentuk lekukan ke dalam,21
+K124,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,"daun bawang merah ada bercak putih cekung, banyak di musim hujan",21
+K125,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,"Bawang merah saya penyakit otomatis, bercak putih di daun",21
+K126,A021,bawang merah,Antraknosa (otomatis),Penyakit Jamur,"bawang merah bercak putih, daunnya terbenam di bercaknya",21
+K127,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,"Bawang merah saya daunnya kuning dan terpelintir, akar membusuk",22
+K128,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,"bawang merah moler, daun kuning terpelintir dan pangkal umbi keputihan",22
+K129,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,"daun bawang merah menguning terpelintir, bawahnya akar busuk",22
+K130,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,"Tanaman bawang merah saya layu, dasar umbi putih-putih dan akar busuk",22
+K131,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,"bawang merah daun terpelintir kuning, umbinya busuk di bawah",22
+K132,A022,bawang merah,Moler (layu fusarium),Penyakit Jamur,obat bawang merah moler yang daunnya kuning dan terpuntir?,22
+K133,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,"Daun bawang merah hijau pucat, tumbuh terhambat, banyak bintik putih keunguan",23
+K134,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,bawang merah ada bulu halus keunguan di daun waktu pagi lembab,23
+K135,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,"Daun bawang merah pucat, tumbuh lambat dan akhirnya mati",23
+K136,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,"bawang merah daunnya pucat, ada bintik ungu di daun saat lembab",23
+K137,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,Bawang merah saya kena embun bulu? daunnya pucat dan berbintik ungu,23
+K138,A023,bawang merah,Embun bulu (downy mildew),Penyakit Jamur,"daun bawang merah pucat, kalau pagi ada serbuk keunguan",23
+K139,A024,bawang merah,Trips bawang,Hama,Daun bawang merah saya keperak-perakan dan ada bercak putih,24
+K140,A024,bawang merah,Trips bawang,Hama,"bawang merah daun perak berbercak putih, ada serangga kecil di sela daun",24
+K141,A024,bawang merah,Trips bawang,Hama,"Daun bawang merah ada bercak putih keperakan, banyak serangga kecil",24
+K142,A024,bawang merah,Trips bawang,Hama,"bawang merah daun keperakan, lama-lama jadi bercak ungu",24
+K143,A024,bawang merah,Trips bawang,Hama,"serangga kecil di daun bawang merah bikin daun berbercak putih keperakan, apa itu trips?",24
+K144,A024,bawang merah,Trips bawang,Hama,"obat trips di bawang merah, daunnya keperakan",24
+K145,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,"Daun kubis saya tinggal kulit tipis, ulatnya di bawah daun lalu daun berlubang",25
+K146,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,"Kubis saya daun bolong-bolong, ulat kecil hijau banyak di bawah daun",25
+K147,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,Ulat memakan permukaan daun kubis dan sisanya kulit tipis,25
+K148,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,daun kubis tinggal selaput putih tipis lalu berlubang,25
+K149,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,"kubis diserang ulat daun, bolong-bolong, obatnya apa?",25
+K150,A025,Kubis,Ulat daun kubis (ulat tritip),Hama,"Ulat tritip di kubis saya banyak, daunnya jadi berlubang",25
+K151,A026,Kubis,Ulat krop kubis,Hama,"Kubis saya ada bercak putih di daun, ulat kecil bergerombol di bawahnya",26
+K152,A026,Kubis,Ulat krop kubis,Hama,"ulat di kubis saya masuk ke dalam krop, daunnya rusak",26
+K153,A026,Kubis,Ulat krop kubis,Hama,"Ulat kecil bergerombol di bawah daun kubis dan bercak putih, ulat besarnya masuk krop",26
+K154,A026,Kubis,Ulat krop kubis,Hama,"kubis krop berlubang, ada ulat di dalam",26
+K155,A026,Kubis,Ulat krop kubis,Hama,"Ulat krop merusak kubis saya, kropnya bolong-bolong",26
+K156,A026,Kubis,Ulat krop kubis,Hama,obat ulat krop kubis yang bergerombol?,26
+K157,A027,Kubis,Ulat tanah,Hama,"Kubis baru tanam saya dipotong pangkal batangnya, rebah",27
+K158,A027,Kubis,Ulat tanah,Hama,"bibit kubis saya rebah dipotong di pangkal batang, ada ulat di tanah",27
+K159,A027,Kubis,Ulat tanah,Hama,tanaman kubis muda dipotong pangkalnya waktu malam,27
+K160,A027,Kubis,Ulat tanah,Hama,"kubis baru pindah tanam patah pangkal batangnya, ulat tanah ya?",27
+K161,A027,Kubis,Ulat tanah,Hama,"kubis muda saya putus di pangkal, tanaman rebah",27
+K162,A027,Kubis,Ulat tanah,Hama,obat ulat tanah di kubis yang baru ditanam?,27
+K163,A028,Kubis,Akar gada,Penyakit Jamur,"Kubis saya layu seperti kekurangan air, padahal disiram, pas dicabut akarnya bengkak membesar",28
+K164,A028,Kubis,Akar gada,Penyakit Jamur,"tanaman kubis layu siang hari, akarnya membesar bergumpal seperti gada",28
+K165,A028,Kubis,Akar gada,Penyakit Jamur,"kubis kerdil dan layu, akarnya benjol besar-besar",28
+K166,A028,Kubis,Akar gada,Penyakit Jamur,"Kubis saya layu terus walau tanahnya basah, akarnya membengkak berbentuk gada",28
+K167,A028,Kubis,Akar gada,Penyakit Jamur,"pas dicabut, akar kubis membengkak dan bentuknya aneh, tanaman layu",28
+K168,A028,Kubis,Akar gada,Penyakit Jamur,apa obat kubis yang akarnya bengkak bergada dan layu?,28
+K169,A029,Kubis,Busuk hitam,Penyakit Bakteri,"Daun kubis saya ada bercak kuning berbentuk V dari pinggir, tulang daun menguning",29
+K170,A029,Kubis,Busuk hitam,Penyakit Bakteri,"kubis bercak kuning bentuk huruf V dari tepi daun, terus tulang daun hitam",29
+K171,A029,Kubis,Busuk hitam,Penyakit Bakteri,"daun kubis menguning bentuk V di pinggir, lama-lama busuk",29
+K172,A029,Kubis,Busuk hitam,Penyakit Bakteri,"Kubis saya kuning berbentuk V di tepi daun, tulang daun menghitam",29
+K173,A029,Kubis,Busuk hitam,Penyakit Bakteri,"bercak V di daun kubis, tulang daunnya kuning",29
+K174,A029,Kubis,Busuk hitam,Penyakit Bakteri,obat kubis yang daunnya kuning bentuk V dan tulang daunnya menghitam?,29
+K175,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,"Daun kubis saya bercak cokelat kecil bulat menyebar, daunnya jadi berlubang",30
+K176,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,"kubis banyak bercak bulat cokelat kecil di seluruh daun, lalu berlubang",30
+K177,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,"Bercak kecokelatan bulat kecil di daun kubis, banyak sekali",30
+K178,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,daun kubis berbintik cokelat bulat dan bolong di tengahnya,30
+K179,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,"kubis bercak cokelat bulat menyebar di daun, obatnya apa?",30
+K180,A030,Kubis,Bercak daun Alternaria,Penyakit Jamur,Daun kubis saya berlubang-lubang karena bercak bulat cokelat,30
+K181,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,"Wortel saya kerdil dan jarang, pas dicabut umbinya bercabang dan benjol",31
+K182,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,"umbi wortel bercabang dan berpuru banyak, tanamannya kerdil",31
+K183,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,"Wortel tumbuh jarang dan kecil, akar bercabang dan bengkak-bengkak",31
+K184,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,"wortel kerdil, akarnya benjol dan bercabang aneh",31
+K185,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,"Wortel saya umbinya bercabang banyak dan berbenjol, kenapa ya?",31
+K186,A031,Wortel,Puru akar / umbi bercabang (nematoda),Nematoda,obat wortel yang akarnya bercabang berbenjol dan kerdil?,31
+K187,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,Daun wortel saya ada bercak cokelat kehitaman,32
+K188,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,"wortel bercak cokelat kehitaman di daun, lembab terus",32
+K189,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,Daun wortel bercak hitam kecokelatan makin banyak,32
+K190,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,"wortel daunnya bercak cokelat tua, apa obatnya?",32
+K191,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,bercak cokelat kehitaman di daun wortel saya menyebar,32
+K192,A032,Wortel,Bercak daun Cercospora,Penyakit Jamur,"daun wortel berbintik cokelat hitam, lahan lagi lembab",32
+K193,A033,Wortel,Busuk lunak,Penyakit Bakteri,"Umbi wortel saya lunak, berair, dan bau",33
+K194,A033,Wortel,Busuk lunak,Penyakit Bakteri,wortel busuk lembek berair dan bau tak sedap,33
+K195,A033,Wortel,Busuk lunak,Penyakit Bakteri,Wortel yang baru panen jadi lunak dan berbau,33
+K196,A033,Wortel,Busuk lunak,Penyakit Bakteri,umbi wortel melunak berair dan berbau busuk di lahan,33
+K197,A033,Wortel,Busuk lunak,Penyakit Bakteri,"wortel saya lembek berair bau busuk, apa itu?",33
+K198,A033,Wortel,Busuk lunak,Penyakit Bakteri,obat wortel busuk lunak berair dan bau?,33
+K199,A034,Wortel,Lalat wortel,Hama,Umbi wortel saya ada terowongan kecil di dalamnya terus busuk,34
+K200,A034,Wortel,Lalat wortel,Hama,"wortel berlubang kayak terowongan dalam umbi, ada larva",34
+K201,A034,Wortel,Lalat wortel,Hama,Wortel bagian dalamnya berterowongan dan membusuk,34
+K202,A034,Wortel,Lalat wortel,Hama,"ada larva di umbi wortel bikin terowongan, umbi jadi busuk",34
+K203,A034,Wortel,Lalat wortel,Hama,"wortel saya dimakan larva, ada lorong di dalam umbi",34
+K204,A034,Wortel,Lalat wortel,Hama,obat lalat wortel yang larvanya membuat terowongan di umbi?,34
+K205,A035,Wortel,Gulma (persaingan),Gulma,"Wortel saya kalah sama gulma, rumputnya tinggi, hasilnya turun",35
+K206,A035,Wortel,Gulma (persaingan),Gulma,"lahan wortel banyak rumput liar, wortel jadi kecil",35
+K207,A035,Wortel,Gulma (persaingan),Gulma,"Gulma menutupi tanaman wortel saya, panennya berkurang",35
+K208,A035,Wortel,Gulma (persaingan),Gulma,"wortel tidak disiangi, gulma banyak bersaing",35
+K209,A035,Wortel,Gulma (persaingan),Gulma,"rumput liar di bedengan wortel makin banyak, apa yang bisa dipakai?",35
+K210,A035,Wortel,Gulma (persaingan),Gulma,"wortel ditutupi gulma, hasil turun, bagaimana mengendalikannya?",35

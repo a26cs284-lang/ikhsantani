@@ -472,7 +472,7 @@ export default function PosIndex({
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:max-h-[640px] lg:overflow-y-auto lg:pr-1">
+                        <div className="grid grid-cols-1 gap-3 overscroll-contain sm:grid-cols-2 lg:max-h-[640px] lg:overflow-y-auto lg:pr-1">
                             {filteredProducts.map((product) => {
                                 const inCart = cart.find(
                                     (item) => item.product.id === product.id,
@@ -620,7 +620,7 @@ export default function PosIndex({
                             )}
                         </div>
 
-                        <div className="space-y-2 divide-y divide-[#EFEAE0] lg:max-h-[280px] lg:overflow-y-auto lg:pr-1 dark:divide-white/10">
+                        <div className="scrollbar-sleek space-y-2 divide-y divide-[#EFEAE0] overscroll-contain lg:max-h-[280px] lg:overflow-y-auto lg:pr-1 dark:divide-white/10">
                             {cart.length === 0 ? (
                                 <div className="py-10 text-center">
                                     <ShoppingCart className="mx-auto mb-2 h-8 w-8 text-[#C8A96A]/50" />
@@ -1103,7 +1103,7 @@ export default function PosIndex({
                                 </button>
                             </div>
 
-                            <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-4 text-xs">
+                            <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain p-4 text-xs">
                                 {recentTransactions.length === 0 ? (
                                     <p className="py-8 text-center text-[#626A65] dark:text-[#9BA9A2]">
                                         Belum ada riwayat transaksi.

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { FormEvent } from 'react';
 import { useEffect, useRef, useState } from 'react';
+import { ChatMarkdown } from '@/components/chat-markdown';
 import {
     GoldHairline,
     ModalPortal,
@@ -51,6 +52,12 @@ type StoredChatState = {
     sessionId: string;
     mode: ChatbotMode | null;
     messages: ChatbotMessage[];
+};
+
+type ChatbotHealthStatus = {
+    status: string;
+    driver: string;
+    reachable: boolean;
 };
 
 function generateClientId(): string {
@@ -129,6 +136,9 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
     const [chatState, setChatState] = useState<StoredChatState>(() =>
         readStoredChatState(),
     );
+    const [liveHealth, setLiveHealth] = useState<ChatbotHealthStatus | null>(
+        null,
+    );
     const [inputValue, setInputValue] = useState('');
     const [isSending, setIsSending] = useState(false);
 
@@ -191,6 +201,27 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
             return;
         }
 
+        const controller = new AbortController();
+        fetch(chatbot.health.url(), {
+            credentials: 'same-origin',
+            headers: {
+                Accept: 'application/json',
+                'X-Requested-With': 'XMLHttpRequest',
+            },
+            signal: controller.signal,
+        })
+            .then((res) =>
+                res.ok ? (res.json() as Promise<ChatbotHealthStatus>) : null,
+            )
+            .then((data) => {
+                if (data) {
+                    setLiveHealth(data);
+                }
+            })
+            .catch(() => {
+                // Abaikan jika dibatalkan atau jaringan offline.
+            });
+
         const handleKeyDown = (event: KeyboardEvent) => {
             if (event.key === 'Escape') {
                 onClose();
@@ -204,6 +235,7 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
         }, 180);
 
         return () => {
+            controller.abort();
             window.removeEventListener('keydown', handleKeyDown);
             window.clearTimeout(timer);
         };
@@ -399,6 +431,15 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
             ? chatState.messages[chatState.messages.length - 1].id
             : null;
 
+    const activeDriver = liveHealth?.driver ?? chatState.mode;
+    const isFastApiOffline =
+        liveHealth?.driver === 'fastapi' && !liveHealth.reachable;
+    const badgeLabel = isFastApiOffline
+        ? 'FastAPI Offline'
+        : activeDriver === 'fastapi'
+          ? 'AI Aktif'
+          : 'Simulasi';
+
     return (
         <ModalPortal>
             <div
@@ -417,14 +458,14 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                     role="dialog"
                     aria-modal="true"
                     aria-labelledby="pest-chatbot-title"
-                    className={`${luxuryStyles.modalCard} my-0 flex h-[min(84dvh,640px)] w-full max-w-lg origin-bottom flex-col transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:origin-bottom-right ${
+                    className={`${luxuryStyles.modalCard} my-0 flex h-[min(88dvh,690px)] w-full origin-bottom flex-col transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:max-w-[540px] sm:origin-bottom-right ${
                         isVisible
                             ? 'translate-y-0 scale-100 opacity-100'
                             : 'pointer-events-none translate-y-6 scale-95 opacity-0'
                     }`}
                 >
                     {/* Header */}
-                    <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3.5 text-[#FAF7F0] sm:px-5">
+                    <div className="relative flex shrink-0 items-center justify-between gap-3 border-b border-[#C8A96A]/25 bg-[#0B1B15] px-4 py-3 text-[#FAF7F0] sm:px-5">
                         <GoldHairline />
 
                         <div className="flex min-w-0 items-center gap-3">
@@ -439,10 +480,26 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                     >
                                         Chatbot Solusi Hama
                                     </h2>
-                                    <span className="shrink-0 rounded-full border border-[#C8A96A]/35 bg-[#C8A96A]/15 px-2 py-0.5 text-[10px] font-semibold text-[#E8D2A0]">
-                                        {chatState.mode === 'fastapi'
-                                            ? 'AI Aktif'
-                                            : 'Simulasi'}
+                                    <span
+                                        className={`inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                                            isFastApiOffline
+                                                ? 'border-amber-400/45 bg-amber-500/20 text-amber-200'
+                                                : activeDriver === 'fastapi'
+                                                  ? 'border-emerald-400/40 bg-emerald-500/15 text-emerald-200'
+                                                  : 'border-[#C8A96A]/35 bg-[#C8A96A]/15 text-[#E8D2A0]'
+                                        }`}
+                                    >
+                                        <span
+                                            aria-hidden="true"
+                                            className={`h-1.5 w-1.5 rounded-full ${
+                                                isFastApiOffline
+                                                    ? 'bg-amber-400'
+                                                    : activeDriver === 'fastapi'
+                                                      ? 'bg-emerald-400'
+                                                      : 'bg-[#E8D2A0]'
+                                            }`}
+                                        />
+                                        {badgeLabel}
                                     </span>
                                 </div>
                                 <p className="truncate text-[11px] text-[#B6C2BC]">
@@ -480,7 +537,22 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                     </div>
 
                     {/* Message Feed */}
-                    <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-4 sm:p-5">
+                    <div className="min-h-0 flex-1 space-y-3.5 overflow-y-auto overscroll-contain p-3.5 sm:p-5">
+                        {isFastApiOffline && (
+                            <div className="rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-900 dark:border-amber-400/35 dark:bg-amber-400/10 dark:text-amber-200">
+                                Mode <strong>FastAPI</strong> aktif, tetapi
+                                server AI di{' '}
+                                <code className="font-mono">
+                                    127.0.0.1:8001
+                                </code>{' '}
+                                belum berjalan. Jalankan{' '}
+                                <code className="font-mono">
+                                    uvicorn app.main:app --port 8001
+                                </code>{' '}
+                                di folder{' '}
+                                <code className="font-mono">ai_service</code>.
+                            </div>
+                        )}
                         {chatState.messages.length === 0 ? (
                             <div className="space-y-4">
                                 <div
@@ -533,7 +605,7 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                             key={msg.id}
                                             className="flex justify-end"
                                         >
-                                            <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-[#0B1B15] px-4 py-2.5 text-xs leading-relaxed text-[#FAF7F0] shadow-xs sm:text-sm dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20">
+                                            <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-[#0B1B15] px-3.5 py-2.5 text-[13px] leading-relaxed text-[#FAF7F0] shadow-xs sm:text-[13.5px] dark:border dark:border-[#C8A96A]/35 dark:bg-[#C8A96A]/20">
                                                 <p className="whitespace-pre-line">
                                                     {msg.content}
                                                 </p>
@@ -556,24 +628,27 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                 return (
                                     <div
                                         key={msg.id}
-                                        className="flex items-start gap-2.5"
+                                        className={`${luxuryStyles.subCard} space-y-3 p-3.5 sm:p-4 ${
+                                            msg.isError
+                                                ? 'border-rose-500/35 bg-rose-500/8 dark:border-rose-400/35 dark:bg-rose-400/10'
+                                                : ''
+                                        }`}
                                     >
-                                        <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0B1B15] text-[#E8D2A0]">
-                                            <Bot className="h-3.5 w-3.5" />
-                                        </div>
+                                        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFEAE0]/90 pb-2.5 dark:border-white/10">
+                                            <div className="flex items-center gap-2">
+                                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B1B15] text-[#E8D2A0]">
+                                                    <Bot className="h-3.5 w-3.5" />
+                                                </div>
+                                                <span className="text-[11px] font-semibold tracking-tight text-[#3E4742] dark:text-[#C5CFC9]">
+                                                    Asisten {store.name}
+                                                </span>
+                                            </div>
 
-                                        <div
-                                            className={`${luxuryStyles.subCard} min-w-0 flex-1 space-y-3 p-3.5 sm:p-4 ${
-                                                msg.isError
-                                                    ? 'border-rose-500/35 bg-rose-500/8 dark:border-rose-400/35 dark:bg-rose-400/10'
-                                                    : ''
-                                            }`}
-                                        >
                                             {hasAnalysis && (
                                                 <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                                                     {msg.analysis
                                                         ?.detected_crop && (
-                                                        <span className="rounded-full border border-[#C8A96A]/35 bg-[#C8A96A]/12 px-2.5 py-0.5 font-semibold text-[#7A6234] dark:text-[#E5C98E]">
+                                                        <span className="rounded-full border border-[#C8A96A]/40 bg-[#C8A96A]/15 px-2.5 py-0.5 font-semibold text-[#7A6234] dark:text-[#E5C98E]">
                                                             {
                                                                 msg.analysis
                                                                     .detected_crop
@@ -582,7 +657,7 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                                     )}
                                                     {msg.analysis
                                                         ?.detected_problem && (
-                                                        <span className="rounded-full border border-emerald-700/20 bg-emerald-500/10 px-2.5 py-0.5 font-medium text-[#0F3327] dark:border-emerald-400/25 dark:text-emerald-300">
+                                                        <span className="rounded-full border border-emerald-700/20 bg-emerald-500/12 px-2.5 py-0.5 font-medium text-[#0F3327] dark:border-emerald-400/25 dark:text-emerald-300">
                                                             {
                                                                 msg.analysis
                                                                     .detected_problem
@@ -591,7 +666,7 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                                     )}
                                                     {msg.analysis
                                                         ?.problem_type && (
-                                                        <span className="text-[#626A65] dark:text-[#9BA9A2]">
+                                                        <span className="rounded-full border border-[#DFD8CA] bg-[#FAF7F1] px-2.5 py-0.5 font-medium text-[#555F5A] dark:border-white/12 dark:bg-white/[0.06] dark:text-[#B6C2BC]">
                                                             {
                                                                 msg.analysis
                                                                     .problem_type
@@ -600,174 +675,170 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                                     )}
                                                 </div>
                                             )}
+                                        </div>
 
-                                            <div className="text-xs leading-relaxed whitespace-pre-line text-[#1E2622] sm:text-sm dark:text-[#EAE6DC]">
-                                                {msg.content}
-                                            </div>
+                                        <ChatMarkdown content={msg.content} />
 
-                                            {products.length > 0 && (
-                                                <div className="space-y-2 border-t border-[#EFEAE0] pt-3 dark:border-white/10">
-                                                    <p className="text-[11px] font-bold tracking-[0.06em] text-[#626A65] uppercase dark:text-[#9BA9A2]">
-                                                        Produk Tersedia di{' '}
-                                                        {store.name}
-                                                    </p>
-                                                    <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                                                        {products.map(
-                                                            (product) => {
-                                                                const isAvailable =
-                                                                    product.stock >
-                                                                    0;
-                                                                const ingredientsText =
-                                                                    formatArrayText(
-                                                                        product.activeIngredient,
-                                                                    );
+                                        {products.length > 0 && (
+                                            <div className="space-y-2 border-t border-[#EFEAE0] pt-3 dark:border-white/10">
+                                                <p className="text-[11px] font-bold tracking-[0.06em] text-[#626A65] uppercase dark:text-[#9BA9A2]">
+                                                    Produk Tersedia di{' '}
+                                                    {store.name}
+                                                </p>
+                                                <div
+                                                    className={`grid grid-cols-1 gap-2.5 ${
+                                                        products.length > 1
+                                                            ? 'sm:grid-cols-2'
+                                                            : ''
+                                                    }`}
+                                                >
+                                                    {products.map((product) => {
+                                                        const isAvailable =
+                                                            product.stock > 0;
+                                                        const ingredientsText =
+                                                            formatArrayText(
+                                                                product.activeIngredient,
+                                                            );
 
-                                                                return (
-                                                                    <div
-                                                                        key={
-                                                                            product.id
-                                                                        }
-                                                                        className="flex flex-col justify-between rounded-xl border border-[#E5DFD2] bg-white p-3 shadow-2xs dark:border-white/10 dark:bg-white/[0.03]"
-                                                                    >
-                                                                        <div className="space-y-1">
-                                                                            <div className="flex items-start justify-between gap-2">
-                                                                                <span className="line-clamp-2 text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                                                                    {
-                                                                                        product.name
-                                                                                    }
-                                                                                </span>
-                                                                                <span
-                                                                                    className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
-                                                                                        isAvailable
-                                                                                            ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
-                                                                                            : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
-                                                                                    }`}
-                                                                                >
-                                                                                    {isAvailable
-                                                                                        ? `Stok ${product.stock}`
-                                                                                        : 'Habis'}
-                                                                                </span>
-                                                                            </div>
-
-                                                                            <div className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                                                                {
-                                                                                    product.unit
-                                                                                }
-                                                                            </div>
-
-                                                                            {ingredientsText !==
-                                                                                '' && (
-                                                                                <p className="line-clamp-1 text-[11px] text-[#4E5752] dark:text-[#B6C2BC]">
-                                                                                    Bahan
-                                                                                    aktif:{' '}
-                                                                                    {
-                                                                                        ingredientsText
-                                                                                    }
-                                                                                </p>
-                                                                            )}
-
-                                                                            {product.reason !==
-                                                                                '' && (
-                                                                                <p className="text-[11px] leading-snug text-[#626A65] dark:text-[#9BA9A2]">
-                                                                                    {
-                                                                                        product.reason
-                                                                                    }
-                                                                                </p>
-                                                                            )}
-                                                                        </div>
-
-                                                                        <div className="mt-2.5 flex items-center justify-between border-t border-[#EFEAE0] pt-2 dark:border-white/10">
-                                                                            <span className="font-mono text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
-                                                                                {formatRupiah(
-                                                                                    product.sellingPrice,
-                                                                                )}
-                                                                            </span>
-
-                                                                            {isAvailable && (
-                                                                                <button
-                                                                                    type="button"
-                                                                                    onClick={() =>
-                                                                                        handleAddToCashier(
-                                                                                            product,
-                                                                                        )
-                                                                                    }
-                                                                                    className={`${luxuryStyles.primaryBtn} min-h-[32px] px-2.5 py-1 text-[11px]`}
-                                                                                >
-                                                                                    <ShoppingCart className="h-3 w-3" />
-                                                                                    <span>
-                                                                                        Ke
-                                                                                        Kasir
-                                                                                    </span>
-                                                                                </button>
-                                                                            )}
-                                                                        </div>
+                                                        return (
+                                                            <div
+                                                                key={product.id}
+                                                                className="flex flex-col justify-between rounded-xl border border-[#E5DFD2] bg-white p-3 shadow-2xs dark:border-white/10 dark:bg-white/[0.03]"
+                                                            >
+                                                                <div className="space-y-1.5">
+                                                                    <div className="flex items-start justify-between gap-2">
+                                                                        <span className="line-clamp-2 text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                                            {
+                                                                                product.name
+                                                                            }
+                                                                        </span>
+                                                                        <span
+                                                                            className={`shrink-0 rounded-md px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                                                                                isAvailable
+                                                                                    ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300'
+                                                                                    : 'bg-rose-500/15 text-rose-700 dark:text-rose-300'
+                                                                            }`}
+                                                                        >
+                                                                            {isAvailable
+                                                                                ? `Stok ${product.stock}`
+                                                                                : 'Habis'}
+                                                                        </span>
                                                                     </div>
-                                                                );
-                                                            },
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            )}
 
-                                            {sources.length > 0 && (
-                                                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
-                                                    <span>Sumber:</span>
-                                                    {sources.map(
-                                                        (source, index) =>
-                                                            source.url &&
-                                                            isSafeHttpUrl(
-                                                                source.url,
-                                                            ) ? (
-                                                                <a
-                                                                    key={`${source.title}-${index}`}
-                                                                    href={
-                                                                        source.url
-                                                                    }
-                                                                    target="_blank"
-                                                                    rel="noopener noreferrer"
-                                                                    className="inline-flex items-center gap-1 font-medium text-[#0F3327] underline decoration-[#C8A96A]/60 hover:text-[#164234] dark:text-[#E5C98E]"
-                                                                >
-                                                                    <span>
+                                                                    <div className="text-[11px] text-[#626A65] dark:text-[#9BA9A2]">
                                                                         {
-                                                                            source.title
+                                                                            product.unit
                                                                         }
+                                                                    </div>
+
+                                                                    {ingredientsText !==
+                                                                        '' && (
+                                                                        <p className="line-clamp-1 text-[11px] text-[#4E5752] dark:text-[#B6C2BC]">
+                                                                            Bahan
+                                                                            aktif:{' '}
+                                                                            {
+                                                                                ingredientsText
+                                                                            }
+                                                                        </p>
+                                                                    )}
+
+                                                                    {product.reason !==
+                                                                        '' && (
+                                                                        <p className="text-[11px] leading-snug text-[#626A65] dark:text-[#9BA9A2]">
+                                                                            {
+                                                                                product.reason
+                                                                            }
+                                                                        </p>
+                                                                    )}
+                                                                </div>
+
+                                                                <div className="mt-2.5 flex items-center justify-between border-t border-[#EFEAE0] pt-2 dark:border-white/10">
+                                                                    <span className="font-mono text-xs font-bold text-[#111815] dark:text-[#FAF7F0]">
+                                                                        {formatRupiah(
+                                                                            product.sellingPrice,
+                                                                        )}
                                                                     </span>
-                                                                    <ExternalLink className="h-3 w-3" />
-                                                                </a>
-                                                            ) : (
-                                                                <span
-                                                                    key={`${source.title}-${index}`}
-                                                                    className="font-medium text-[#2A322E] dark:text-[#DFDBD0]"
-                                                                >
-                                                                    {
-                                                                        source.title
-                                                                    }
-                                                                </span>
-                                                            ),
-                                                    )}
-                                                </div>
-                                            )}
 
-                                            {msg.needsHumanConsultation && (
-                                                <div className="pt-1">
-                                                    <a
-                                                        href={consultationHref}
-                                                        target="_blank"
-                                                        rel="noopener noreferrer"
-                                                        className="inline-flex min-h-[36px] items-center gap-2 rounded-xl border border-emerald-700/25 bg-emerald-600/10 px-3 py-1.5 text-xs font-semibold text-[#0F3327] transition-colors hover:bg-emerald-600/20 dark:border-emerald-400/30 dark:text-emerald-300 dark:hover:bg-emerald-400/15"
-                                                    >
-                                                        <MessageCircle className="h-3.5 w-3.5" />
-                                                        <span>
-                                                            Konsultasi WhatsApp
-                                                            Pak Usman (
-                                                            {store.phone})
+                                                                    {isAvailable && (
+                                                                        <button
+                                                                            type="button"
+                                                                            onClick={() =>
+                                                                                handleAddToCashier(
+                                                                                    product,
+                                                                                )
+                                                                            }
+                                                                            className={`${luxuryStyles.primaryBtn} min-h-[32px] px-2.5 py-1 text-[11px]`}
+                                                                        >
+                                                                            <ShoppingCart className="h-3 w-3" />
+                                                                            <span>
+                                                                                Ke
+                                                                                Kasir
+                                                                            </span>
+                                                                        </button>
+                                                                    )}
+                                                                </div>
+                                                            </div>
+                                                        );
+                                                    })}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        {sources.length > 0 && (
+                                            <div className="flex flex-wrap items-center gap-1.5 border-t border-[#EFEAE0]/80 pt-2.5 text-[11px] text-[#626A65] dark:border-white/8 dark:text-[#9BA9A2]">
+                                                <span>Sumber:</span>
+                                                {sources.map((source, index) =>
+                                                    source.url &&
+                                                    isSafeHttpUrl(
+                                                        source.url,
+                                                    ) ? (
+                                                        <a
+                                                            key={`${source.title}-${index}`}
+                                                            href={source.url}
+                                                            target="_blank"
+                                                            rel="noopener noreferrer"
+                                                            className="inline-flex items-center gap-1 rounded-md border border-[#E5DFD2] bg-white px-2 py-0.5 font-medium text-[#0F3327] transition-colors hover:border-[#C8A96A] hover:text-[#164234] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#E5C98E]"
+                                                        >
+                                                            <span>
+                                                                {source.title}
+                                                            </span>
+                                                            <ExternalLink className="h-2.5 w-2.5" />
+                                                        </a>
+                                                    ) : (
+                                                        <span
+                                                            key={`${source.title}-${index}`}
+                                                            className="rounded-md border border-[#E5DFD2] bg-white px-2 py-0.5 font-medium text-[#2A322E] dark:border-white/12 dark:bg-white/[0.04] dark:text-[#DFDBD0]"
+                                                        >
+                                                            {source.title}
                                                         </span>
-                                                    </a>
-                                                </div>
-                                            )}
+                                                    ),
+                                                )}
+                                            </div>
+                                        )}
 
-                                            {followUps.length > 0 && (
-                                                <div className="flex flex-wrap gap-1.5 pt-1">
+                                        {msg.needsHumanConsultation && (
+                                            <div className="pt-0.5">
+                                                <a
+                                                    href={consultationHref}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="inline-flex min-h-[36px] items-center gap-2 rounded-xl border border-emerald-700/25 bg-emerald-600/10 px-3 py-1.5 text-xs font-semibold text-[#0F3327] transition-colors hover:bg-emerald-600/20 dark:border-emerald-400/30 dark:text-emerald-300 dark:hover:bg-emerald-400/15"
+                                                >
+                                                    <MessageCircle className="h-3.5 w-3.5" />
+                                                    <span>
+                                                        Konsultasi WhatsApp Pak
+                                                        Usman ({store.phone})
+                                                    </span>
+                                                </a>
+                                            </div>
+                                        )}
+
+                                        {followUps.length > 0 && (
+                                            <div className="space-y-1.5 pt-0.5">
+                                                <p className="text-[10px] font-semibold tracking-[0.04em] text-[#737B75] uppercase dark:text-[#8E9B95]">
+                                                    Tanya Lanjutan ke Asisten
+                                                </p>
+                                                <div className="flex flex-wrap gap-1.5">
                                                     {followUps.map((prompt) => (
                                                         <button
                                                             key={prompt}
@@ -778,33 +849,30 @@ export function PestChatbotModal({ open, onClose }: PestChatbotModalProps) {
                                                                     prompt,
                                                                 )
                                                             }
-                                                            className="rounded-lg border border-[#DFD8CA] bg-white px-2.5 py-1 text-[11px] font-medium text-[#2A322E] transition-colors hover:border-[#C8A96A] hover:bg-[#FAF7F1] disabled:opacity-50 dark:border-white/12 dark:bg-white/[0.04] dark:text-[#DFDBD0] dark:hover:border-[#C8A96A]/45"
+                                                            className="rounded-lg border border-[#DFD8CA] bg-white px-2.5 py-1 text-left text-[11px] font-medium text-[#2A322E] transition-colors hover:border-[#C8A96A] hover:bg-[#FAF7F1] disabled:opacity-50 dark:border-white/12 dark:bg-white/[0.04] dark:text-[#DFDBD0] dark:hover:border-[#C8A96A]/45"
                                                         >
                                                             {prompt}
                                                         </button>
                                                     ))}
                                                 </div>
-                                            )}
-                                        </div>
+                                            </div>
+                                        )}
                                     </div>
                                 );
                             })
                         )}
 
                         {isSending && (
-                            <div className="flex items-start gap-2.5">
-                                <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#0B1B15] text-[#E8D2A0]">
+                            <div
+                                className={`${luxuryStyles.subCard} inline-flex items-center gap-2.5 px-3.5 py-2.5 text-xs text-[#626A65] dark:text-[#9BA9A2]`}
+                            >
+                                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-[#0B1B15] text-[#E8D2A0]">
                                     <Bot className="h-3.5 w-3.5" />
                                 </div>
-                                <div
-                                    className={`${luxuryStyles.subCard} inline-flex items-center gap-2 px-3.5 py-2.5 text-xs text-[#626A65] dark:text-[#9BA9A2]`}
-                                >
-                                    <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0F3327] dark:text-[#E5C98E]" />
-                                    <span>
-                                        Mencari solusi &amp; mengecek stok
-                                        toko...
-                                    </span>
-                                </div>
+                                <Loader2 className="h-3.5 w-3.5 animate-spin text-[#0F3327] dark:text-[#E5C98E]" />
+                                <span>
+                                    Mencari solusi &amp; mengecek stok toko...
+                                </span>
                             </div>
                         )}
 

@@ -1,0 +1,372 @@
+{
+    "ds_problem_type_evaluation": {
+        "dataset": "keluhan_petani_uji.csv (6 classes: problem_type)",
+        "total_samples": 210,
+        "raw_class_distribution": {
+            "Penyakit Jamur": 78,
+            "Hama": 72,
+            "Penyakit Bakteri": 30,
+            "Nematoda": 12,
+            "Penyakit Virus": 12,
+            "Gulma": 6
+        },
+        "train_distribution_before_balancing": {
+            "Penyakit Jamur": 58,
+            "Penyakit Bakteri": 22,
+            "Hama": 54,
+            "Nematoda": 9,
+            "Penyakit Virus": 9,
+            "Gulma": 5
+        },
+        "train_distribution_after_balancing": {
+            "Penyakit Jamur": 58,
+            "Penyakit Bakteri": 58,
+            "Hama": 58,
+            "Nematoda": 58,
+            "Penyakit Virus": 58,
+            "Gulma": 58
+        },
+        "baseline_imbalanced_nb": {
+            "test_f1_macro": 0.4148,
+            "test_accuracy": 0.7925
+        },
+        "balanced_tuned_models": [
+            {
+                "model": "TF-IDF + LogisticRegression (Balanced + Tuned)",
+                "best_params": {
+                    "clf__C": 8.0,
+                    "tfidf__min_df": 1,
+                    "tfidf__ngram_range": [1, 1]
+                },
+                "cv_f1_macro": 0.9775,
+                "test_f1_macro": 0.9727,
+                "test_accuracy": 0.9623
+            },
+            {
+                "model": "TF-IDF + LinearSVC (Balanced + Tuned)",
+                "best_params": {
+                    "clf__C": 1.0,
+                    "tfidf__ngram_range": [1, 1]
+                },
+                "cv_f1_macro": 0.9801,
+                "test_f1_macro": 0.929,
+                "test_accuracy": 0.9434
+            },
+            {
+                "model": "TF-IDF + ComplementNB (Balanced + Tuned)",
+                "best_params": {
+                    "clf__alpha": 0.1,
+                    "tfidf__ngram_range": [1, 2]
+                },
+                "cv_f1_macro": 0.9484,
+                "test_f1_macro": 0.8584,
+                "test_accuracy": 0.9245
+            }
+        ]
+    },
+    "intent_classifier_evaluation": {
+        "dataset": "intent_dataset.csv (5 intents)",
+        "total_samples": 322,
+        "test_samples": 65,
+        "raw_class_distribution": {
+            "konsultasi_hama": 210,
+            "tanya_produk": 36,
+            "cek_stok_harga": 28,
+            "out_of_scope": 26,
+            "keluhan": 22
+        },
+        "train_distribution_before_balancing": {
+            "out_of_scope": 21,
+            "konsultasi_hama": 168,
+            "tanya_produk": 29,
+            "cek_stok_harga": 22,
+            "keluhan": 17
+        },
+        "train_distribution_after_balancing": {
+            "out_of_scope": 168,
+            "konsultasi_hama": 168,
+            "tanya_produk": 168,
+            "cek_stok_harga": 168,
+            "keluhan": 168
+        },
+        "baseline": {
+            "model": "Baseline TF-IDF + MultinomialNB (Unbalanced, unigram)",
+            "test_accuracy": 0.7077,
+            "test_f1_macro": 0.3464,
+            "test_f1_weighted": 0.6154
+        },
+        "models_comparison": [
+            {
+                "model": "TF-IDF + LogisticRegression (Balanced + Tuned)",
+                "best_params": {
+                    "clf__C": 4.0,
+                    "tfidf__min_df": 1,
+                    "tfidf__ngram_range": [1, 2]
+                },
+                "cv_f1_macro": 0.9988,
+                "test_accuracy": 0.8615,
+                "test_f1_macro": 0.7585,
+                "test_f1_weighted": 0.8475
+            },
+            {
+                "model": "TF-IDF + LinearSVC Calibrated (Balanced + Tuned)",
+                "best_params": {
+                    "clf__C": 0.5,
+                    "tfidf__ngram_range": [1, 2]
+                },
+                "cv_f1_macro": 0.9988,
+                "test_accuracy": 0.8462,
+                "test_f1_macro": 0.7207,
+                "test_f1_weighted": 0.8272
+            },
+            {
+                "model": "TF-IDF + ComplementNB (Balanced + Tuned)",
+                "best_params": {
+                    "clf__alpha": 0.1,
+                    "tfidf__ngram_range": [1, 2]
+                },
+                "cv_f1_macro": 0.994,
+                "test_accuracy": 0.8308,
+                "test_f1_macro": 0.7134,
+                "test_f1_weighted": 0.812
+            }
+        ],
+        "selected_model": "TF-IDF + LogisticRegression (Balanced + Tuned)",
+        "classification_report": {
+            "cek_stok_harga": {
+                "precision": 0.7142857142857143,
+                "recall": 0.8333333333333334,
+                "f1-score": 0.7692307692307693,
+                "support": 6.0
+            },
+            "keluhan": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5.0
+            },
+            "konsultasi_hama": {
+                "precision": 0.8571428571428571,
+                "recall": 1.0,
+                "f1-score": 0.9230769230769231,
+                "support": 42.0
+            },
+            "out_of_scope": {
+                "precision": 1.0,
+                "recall": 0.6,
+                "f1-score": 0.75,
+                "support": 5.0
+            },
+            "tanya_produk": {
+                "precision": 1.0,
+                "recall": 0.42857142857142855,
+                "f1-score": 0.6,
+                "support": 7.0
+            },
+            "accuracy": 0.8615384615384616,
+            "macro avg": {
+                "precision": 0.9142857142857143,
+                "recall": 0.6923809523809524,
+                "f1-score": 0.7584615384615385,
+                "support": 65.0
+            },
+            "weighted avg": {
+                "precision": 0.8813186813186813,
+                "recall": 0.8615384615384616,
+                "f1-score": 0.8474556213017752,
+                "support": 65.0
+            }
+        }
+    },
+    "sentiment_classifier_evaluation": {
+        "dataset": "ulasan_pelanggan.csv (2 classes: positif, negatif)",
+        "total_samples": 120,
+        "test_samples": 30,
+        "class_distribution": {
+            "positif": 60,
+            "negatif": 60
+        },
+        "models_comparison": [
+            {
+                "model": "TF-IDF + LogisticRegression",
+                "best_params": {
+                    "clf__C": 5.0,
+                    "tfidf__ngram_range": [1, 1]
+                },
+                "cv_f1_macro": 0.7997,
+                "test_accuracy": 0.8,
+                "test_f1_macro": 0.7991
+            },
+            {
+                "model": "TF-IDF + MultinomialNB",
+                "best_params": {
+                    "clf__alpha": 1.0,
+                    "tfidf__ngram_range": [1, 2]
+                },
+                "cv_f1_macro": 0.7877,
+                "test_accuracy": 0.8,
+                "test_f1_macro": 0.7991
+            }
+        ],
+        "selected_model": "TF-IDF + LogisticRegression",
+        "classification_report": {
+            "negatif": {
+                "precision": 0.8461538461538461,
+                "recall": 0.7333333333333333,
+                "f1-score": 0.7857142857142857,
+                "support": 15.0
+            },
+            "positif": {
+                "precision": 0.7647058823529411,
+                "recall": 0.8666666666666667,
+                "f1-score": 0.8125,
+                "support": 15.0
+            },
+            "accuracy": 0.8,
+            "macro avg": {
+                "precision": 0.8054298642533937,
+                "recall": 0.8,
+                "f1-score": 0.7991071428571428,
+                "support": 30.0
+            },
+            "weighted avg": {
+                "precision": 0.8054298642533937,
+                "recall": 0.8,
+                "f1-score": 0.7991071428571428,
+                "support": 30.0
+            }
+        }
+    },
+    "rag_retrieval_evaluation": {
+        "evaluation_queries": 210,
+        "models": [
+            {
+                "model": "Baseline Sparse TF-IDF (Unigram, raw text)",
+                "precision_at_1": 0.8333,
+                "recall_at_3": 0.9571,
+                "mrr_at_3": 0.8937
+            },
+            {
+                "model": "Hybrid FAISS Vector RAG (Sastrawi + Word/Char Embeddings + Overlap)",
+                "precision_at_1": 0.8619,
+                "recall_at_3": 0.981,
+                "mrr_at_3": 0.9175
+            }
+        ]
+    },
+    "out_of_scope_evaluation": {
+        "total_queries": 12,
+        "passed_rejections": 12,
+        "rejection_rate": 1.0,
+        "cases": [
+            {
+                "query": "Siapa presiden Indonesia saat ini?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.825,
+                "rag_score": 0.3421,
+                "rejected_politely": true
+            },
+            {
+                "query": "Tolong buatkan kode Python untuk sorting data mahasiswa",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.4313,
+                "rag_score": 0.4941,
+                "rejected_politely": true
+            },
+            {
+                "query": "Resep nasi goreng spesial pedas yang enak gimana?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9059,
+                "rag_score": 0.0034,
+                "rejected_politely": true
+            },
+            {
+                "query": "Berapa skor pertandingan sepak bola timnas semalam?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9369,
+                "rag_score": 0.5493,
+                "rejected_politely": true
+            },
+            {
+                "query": "Kapan jadwal film bioskop malam ini di Garut?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.8958,
+                "rag_score": 0.5095,
+                "rejected_politely": true
+            },
+            {
+                "query": "Harga bitcoin dan saham perbankan hari ini berapa?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.5456,
+                "rag_score": 0.4426,
+                "rejected_politely": true
+            },
+            {
+                "query": "Bagaimana cara install ulang Windows 11 di laptop?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9425,
+                "rag_score": 0.4525,
+                "rejected_politely": true
+            },
+            {
+                "query": "Ceritakan sejarah berdirinya kerajaan Majapahit",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9238,
+                "rag_score": 0.0025,
+                "rejected_politely": true
+            },
+            {
+                "query": "Tolong terjemahkan kalimat bahasa Inggris ini ke bahasa Jepang",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.8172,
+                "rag_score": 0.0029,
+                "rejected_politely": true
+            },
+            {
+                "query": "Rekomendasi tempat wisata pantai paling bagus di Bali",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9077,
+                "rag_score": 0.003,
+                "rejected_politely": true
+            },
+            {
+                "query": "Bagaimana cara membuat kue bolu pandan kukus yang lembut?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.9081,
+                "rag_score": 0.4614,
+                "rejected_politely": true
+            },
+            {
+                "query": "Berapa jumlah provinsi di pulau Kalimantan saat ini?",
+                "http_status": 200,
+                "status": "out_of_scope",
+                "intent": "out_of_scope",
+                "confidence": 0.95,
+                "rag_score": 0.3775,
+                "rejected_politely": true
+            }
+        ]
+    }
+}

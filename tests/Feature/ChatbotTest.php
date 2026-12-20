@@ -262,6 +262,32 @@ test('fastapi chatbot driver returns 503 gracefully when service is unconfigured
         ]);
 });
 
+test('fastapi chatbot driver surfaces 429 quota error message gracefully', function (): void {
+    config()->set('services.ai.driver', 'fastapi');
+    config()->set('services.ai.url', 'http://127.0.0.1:8001');
+
+    $user = User::factory()->create();
+
+    Http::fake([
+        'http://127.0.0.1:8001/api/chat' => Http::response([
+            'status' => 'error',
+            'code' => 'AI_QUOTA_EXCEEDED',
+            'message' => 'Kuota gratis Groq sedang penuh.',
+        ], 429),
+    ]);
+
+    $this->actingAs($user)
+        ->postJson(route('chatbot.messages.store'), [
+            'session_id' => 'sess-err-429',
+            'message' => 'Tomat layu',
+        ])
+        ->assertServiceUnavailable()
+        ->assertJson([
+            'status' => 'error',
+            'message' => 'Kuota gratis Groq sedang penuh.',
+        ]);
+});
+
 test('fastapi chatbot driver respects custom chat path configuration', function (): void {
     config()->set('services.ai.driver', 'fastapi');
     config()->set('services.ai.url', 'http://127.0.0.1:8001');

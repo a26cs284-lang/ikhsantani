@@ -510,14 +510,14 @@ class MockPestChatbotGateway implements PestChatbotGateway
     {
         if ($hasRecommendations && $detectedCrop !== null) {
             return [
-                "Apakah ada kendala lain pada {$detectedCrop}?",
-                'Ada produk alternatif jika stok habis?',
+                "Cek produk {$detectedCrop} lain yang ready stok",
+                'Ada bahan aktif alternatif jika stok habis?',
             ];
         }
 
         return [
-            'Ada produk alternatif yang ready stok?',
-            'Bagaimana gejala awal yang perlu dicek?',
+            'Produk apa saja yang ready stok di toko?',
+            'Cara pencegahan agar tidak menular ke tanaman lain?',
         ];
     }
 }

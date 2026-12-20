@@ -21,7 +21,7 @@ export const luxuryStyles = {
     heroGhostBtn:
         'inline-flex items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] font-medium text-[#F5F2EB] backdrop-blur-md transition-colors hover:border-[#C8A96A]/45 hover:bg-white/[0.1]',
     modalBackdrop:
-        'fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#060E0B]/70 pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] backdrop-blur-sm sm:p-4',
+        'fixed inset-0 z-50 flex items-center justify-center overflow-y-auto overscroll-contain bg-[#060E0B]/70 pt-[max(0.75rem,env(safe-area-inset-top))] pr-[max(0.75rem,env(safe-area-inset-right))] pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-[max(0.75rem,env(safe-area-inset-left))] backdrop-blur-sm sm:p-4',
     modalCard:
         'relative my-auto overflow-hidden rounded-2xl border border-[#C8A96A]/25 bg-white/98 shadow-[0_28px_70px_-15px_rgba(0,0,0,0.45)] backdrop-blur-xl dark:border-white/12 dark:bg-[#111715]/96 dark:text-[#F4F1EA]',
     tableHeaderRow:
