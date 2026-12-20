@@ -52,6 +52,23 @@ class ServiceContainer:
         rag_meta_path = self.settings.artifacts_dir / "rag_metadata.joblib"
         rag_faiss_path = self.settings.artifacts_dir / "rag_index.faiss"
 
+        if not intent_path.exists():
+            from .data_builder import build_intent_dataset
+            from .intent_model import train_intent_classifier
+
+            intent_csv = self.settings.data_dir / "intent_dataset.csv"
+            if not intent_csv.exists():
+                intent_csv = build_intent_dataset(self.settings)
+            train_intent_classifier(intent_csv, intent_path)
+
+        if not sentiment_path.exists():
+            from .data_builder import build_sentiment_dataset
+            from .sentiment_model import train_sentiment_classifier
+
+            if not sentiment_csv.exists():
+                sentiment_csv = build_sentiment_dataset(self.settings)
+            train_sentiment_classifier(sentiment_csv, sentiment_path)
+
         if intent_path.exists():
             self.intent_service = IntentClassifierService(intent_path)
         if sentiment_path.exists() and sentiment_csv.exists():
@@ -61,6 +78,7 @@ class ServiceContainer:
         else:
             catalog = load_catalog_with_laravel_sync(self.settings)
             self.rag_engine = FaissRagEngine(catalog)
+            self.rag_engine.save(self.settings.artifacts_dir)
 
     def refresh_catalog(self) -> dict[str, Any]:
         catalog = load_catalog_with_laravel_sync(self.settings)
