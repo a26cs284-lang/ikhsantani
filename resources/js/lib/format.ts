@@ -7,6 +7,40 @@ export function formatRupiah(num: number): string {
     }).format(num);
 }
 
+export function formatIdrNumber(
+    value: number | string | null | undefined,
+): string {
+    if (value === null || value === undefined || value === '') {
+        return '';
+    }
+
+    const rawDigits =
+        typeof value === 'number'
+            ? Number.isFinite(value)
+                ? String(Math.max(0, Math.trunc(value)))
+                : ''
+            : value.replace(/\D/g, '');
+
+    if (rawDigits === '') {
+        return '';
+    }
+
+    const normalizedDigits = rawDigits.replace(/^0+(?=\d)/, '');
+
+    return normalizedDigits.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+export function parseIdrNumber(raw: string): number | null {
+    const digits = raw.replace(/\D/g, '').slice(0, 15);
+    if (digits === '') {
+        return null;
+    }
+
+    const parsed = Number.parseInt(digits, 10);
+
+    return Number.isSafeInteger(parsed) ? parsed : null;
+}
+
 export function normalizeWhatsAppPhone(
     phone: string | null | undefined,
 ): string {

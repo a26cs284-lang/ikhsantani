@@ -14,8 +14,9 @@ import {
     Trash2,
     X,
 } from 'lucide-react';
-import type { FormEvent } from 'react';
+import type { FormEvent, KeyboardEvent } from 'react';
 import { useMemo, useState } from 'react';
+import { IdrCurrencyInput } from '@/components/idr-currency-input';
 import InputError from '@/components/input-error';
 import {
     GoldHairline,
@@ -44,13 +45,28 @@ type ProductFormState = {
     category: ProductCategory;
     unit: string;
     cost_price: number | null;
-    selling_price: number;
-    stock: number;
-    min_stock: number;
+    selling_price: number | null;
+    stock: number | null;
+    min_stock: number | null;
     active_ingredient: string;
     target_pests: string;
     product_info_source: string;
     is_cost_price_estimated: boolean;
+};
+
+const EMPTY_PRODUCT_FORM: ProductFormState = {
+    sku: '',
+    name: '',
+    category: '',
+    unit: '',
+    cost_price: null,
+    selling_price: null,
+    stock: null,
+    min_stock: null,
+    active_ingredient: '',
+    target_pests: '',
+    product_info_source: '',
+    is_cost_price_estimated: false,
 };
 
 function calculateMargin(
@@ -95,20 +111,7 @@ export default function InventoryIndex({
     );
     const [isPrintPriceListOpen, setIsPrintPriceListOpen] = useState(false);
 
-    const form = useForm<ProductFormState>({
-        sku: '',
-        name: '',
-        category: categories[0] ?? 'Fungisida',
-        unit: 'Bungkus 500 gr',
-        cost_price: 30000,
-        selling_price: 35000,
-        stock: 10,
-        min_stock: 5,
-        active_ingredient: '',
-        target_pests: '',
-        product_info_source: '',
-        is_cost_price_estimated: false,
-    });
+    const form = useForm<ProductFormState>(EMPTY_PRODUCT_FORM);
 
     const categoryTabs = useMemo(() => ['Semua', ...categories], [categories]);
 
@@ -130,22 +133,30 @@ export default function InventoryIndex({
 
     const openAddModal = () => {
         form.clearErrors();
-        form.setData({
-            sku: `PRD-${Date.now().toString().slice(-4)}`,
-            name: '',
-            category: categories[0] ?? 'Fungisida',
-            unit: 'Bungkus 500 gr',
-            cost_price: null,
-            selling_price: 35000,
-            stock: 10,
-            min_stock: 5,
-            active_ingredient: '',
-            target_pests: '',
-            product_info_source: '',
-            is_cost_price_estimated: false,
-        });
+        form.setData(EMPTY_PRODUCT_FORM);
         setEditingProduct(null);
         setIsAddModalOpen(true);
+    };
+
+    const handlePlainIntegerChange = (
+        field: 'stock' | 'min_stock',
+        rawValue: string,
+    ) => {
+        if (rawValue === '') {
+            form.setData(field, null);
+            return;
+        }
+
+        const parsed = Number.parseInt(rawValue, 10);
+        if (Number.isFinite(parsed) && parsed >= 0) {
+            form.setData(field, parsed);
+        }
+    };
+
+    const preventNonIntegerKey = (e: KeyboardEvent<HTMLInputElement>) => {
+        if (['e', 'E', '+', '-', '.', ','].includes(e.key)) {
+            e.preventDefault();
+        }
     };
 
     const openEditModal = (product: Product) => {
@@ -964,6 +975,7 @@ export default function InventoryIndex({
                                         <input
                                             type="text"
                                             required
+                                            placeholder="Contoh: PRD-0001"
                                             value={form.data.sku}
                                             onChange={(e) =>
                                                 form.setData(
@@ -1102,25 +1114,16 @@ export default function InventoryIndex({
 
                                     <div>
                                         <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                            Harga Modal / Kulakan (Rp, opsional)
+                                            Harga Modal / Kulakan (IDR,
+                                            opsional)
                                         </label>
-                                        <input
-                                            type="number"
-                                            inputMode="numeric"
-                                            min="0"
-                                            placeholder="Kosongkan jika belum ada"
-                                            value={form.data.cost_price ?? ''}
-                                            onChange={(e) =>
-                                                form.setData(
-                                                    'cost_price',
-                                                    e.target.value === ''
-                                                        ? null
-                                                        : Number(
-                                                              e.target.value,
-                                                          ),
-                                                )
+                                        <IdrCurrencyInput
+                                            placeholder="Opsional, contoh: 85.000"
+                                            value={form.data.cost_price}
+                                            onChange={(val) =>
+                                                form.setData('cost_price', val)
                                             }
-                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
+                                            className="min-h-[42px] py-2 font-mono text-base sm:min-h-[38px] sm:text-xs"
                                         />
                                         <InputError
                                             className="mt-1"
@@ -1130,23 +1133,22 @@ export default function InventoryIndex({
 
                                     <div>
                                         <label className="mb-1 block font-medium text-[#2A322E] dark:text-[#DFDBD0]">
-                                            Harga Jual Resmi Toko (Rp)
+                                            Harga Jual Resmi Toko (IDR)
                                         </label>
-                                        <input
-                                            type="number"
-                                            inputMode="numeric"
-                                            min="0"
+                                        <IdrCurrencyInput
                                             required
+                                            placeholder="Contoh: 100.000"
                                             value={form.data.selling_price}
-                                            onChange={(e) =>
+                                            onChange={(val) =>
                                                 form.setData(
                                                     'selling_price',
-                                                    Number(e.target.value),
+                                                    val,
                                                 )
                                             }
-                                            className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base font-bold text-[#0F3327] sm:min-h-[38px] sm:text-xs dark:text-[#E5C98E]`}
+                                            className="min-h-[42px] py-2 font-mono text-base font-bold text-[#0F3327] sm:min-h-[38px] sm:text-xs dark:text-[#E5C98E]"
                                         />
                                         {form.data.cost_price !== null &&
+                                            form.data.selling_price !== null &&
                                             form.data.selling_price <
                                                 form.data.cost_price && (
                                                 <p className="mt-1 text-[11px] font-medium text-rose-600 dark:text-rose-400">
@@ -1169,12 +1171,15 @@ export default function InventoryIndex({
                                             type="number"
                                             inputMode="numeric"
                                             min="0"
+                                            step={1}
                                             required
-                                            value={form.data.stock}
+                                            placeholder="Contoh: 10"
+                                            value={form.data.stock ?? ''}
+                                            onKeyDown={preventNonIntegerKey}
                                             onChange={(e) =>
-                                                form.setData(
+                                                handlePlainIntegerChange(
                                                     'stock',
-                                                    Number(e.target.value),
+                                                    e.target.value,
                                                 )
                                             }
                                             className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
@@ -1193,12 +1198,15 @@ export default function InventoryIndex({
                                             type="number"
                                             inputMode="numeric"
                                             min="0"
+                                            step={1}
                                             required
-                                            value={form.data.min_stock}
+                                            placeholder="Contoh: 5"
+                                            value={form.data.min_stock ?? ''}
+                                            onKeyDown={preventNonIntegerKey}
                                             onChange={(e) =>
-                                                form.setData(
+                                                handlePlainIntegerChange(
                                                     'min_stock',
-                                                    Number(e.target.value),
+                                                    e.target.value,
                                                 )
                                             }
                                             className={`${luxuryStyles.input} min-h-[42px] px-3 py-2 font-mono text-base sm:min-h-[38px] sm:text-xs`}
